@@ -115,7 +115,17 @@
                         </a>
                     </div>
                     <div id="home-airline-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
+                    <div class="pt-1 border-t border-obsidian/[0.06]">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[10px] font-bold text-obsidian/50">出發時間（有綠點代表該月偵測到 Big Sale）</span>
+                            <span id="home-month-active-label" class="text-[10px] font-black text-[#006564]">全部月份</span>
+                        </div>
+                        <div id="home-month-strip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+                    </div>
                 </div>
+
+                <!-- Monthly Big Sale Highlight Section (Auto-shown when selected month has real Big Sales) -->
+                <div id="month-bigsale-highlight" class="hidden"></div>
 
                 <!-- Real Flight Prices (SerpApi Google Flights + Amadeus API) -->
                 <div id="real-prices-section" class="space-y-2">
@@ -532,6 +542,7 @@
             activeTab: 'home',
             homeDest: 'ALL',
             homeAirline: 'ALL',
+            homeMonth: '全部月份',
             airportDirRegion: '全部',
             cxDirectOnly: false,
             milesSubTab: 'feed',
@@ -565,9 +576,56 @@
         function getCabinInfo(code) {
             return CABINS[code] || CABINS.Y;
         }
-        function buildGoogleFlightsUrl(dest) {
+        function buildGoogleFlightsUrl(dest, month = state.homeMonth) {
             const target = dest && dest !== 'ALL' ? dest : 'TYO';
+            if (month && month !== '全部月份') {
+                const parts = String(month).split('-').map(s => parseInt(s.trim(), 10));
+                if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+                    const y = parts[0], m = parts[1];
+                    const now = new Date();
+                    let depDay = 15;
+                    if (y === now.getFullYear() && m === now.getMonth() + 1) {
+                        depDay = Math.min(28, now.getDate() + 5);
+                    }
+                    const dep = new Date(Date.UTC(y, m - 1, depDay));
+                    const ret = new Date(dep);
+                    ret.setUTCDate(ret.getUTCDate() + 5);
+                    const fmt = d => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+                    return `https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20${encodeURIComponent(target)}%20from%20HKG%20on%20${fmt(dep)}%20through%20${fmt(ret)}`;
+                }
+            }
             return `https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20${encodeURIComponent(target)}%20from%20HKG`;
+        }
+        function isItemBigSale(item) {
+            if (!item) return false;
+            if (typeof item.isBigSale === 'boolean') return item.isBigSale;
+            if (typeof item.totalPrice === 'number') {
+                const isLcc = item.airline === 'UO' || item.airline === 'MM' || item.airline === 'HB';
+                return isLcc ? item.totalPrice <= 1600 : item.totalPrice <= 2600;
+            }
+            return /mega sale|big sale|快閃|限時|突發|低至|8折|半價|促銷|平機票|聖誕優惠|減高達/i.test(String(item.title || ''));
+        }
+        function getItemMonth(item) {
+            if (item && item.month) return item.month;
+            if (item && item.dates) {
+                const m = String(item.dates).match(/(202[67])-(\d{1,2})/);
+                if (m) return `${m[1]} - ${parseInt(m[2], 10)}`;
+            }
+            return '2026 - 12';
+        }
+        function getBigSaleMonthsSet() {
+            const set = new Set();
+            state.realPrices.forEach(p => {
+                if (state.homeDest !== 'ALL' && p.dest !== state.homeDest) return;
+                if (state.homeAirline !== 'ALL' && p.airline !== state.homeAirline) return;
+                if (isItemBigSale(p)) set.add(getItemMonth(p));
+            });
+            state.liveDeals.forEach(d => {
+                if (state.homeDest !== 'ALL' && d.dest !== state.homeDest) return;
+                if (state.homeAirline !== 'ALL' && d.airline !== state.homeAirline) return;
+                if (isItemBigSale(d)) set.add(getItemMonth(d));
+            });
+            return set;
         }
         function airlineBadgeHTML(code) {
             const a = AIRLINES[code] || AIRLINES.CX;
@@ -613,7 +671,8 @@
             document.getElementById('home-dest-label').textContent = state.homeDest === 'ALL'
                 ? '全日本 (28 航點)'
                 : `${state.homeDest} ${getAirportInfo(state.homeDest).name}`;
-            document.getElementById('home-gflights-btn').href = buildGoogleFlightsUrl(state.homeDest);
+            document.getElementById('home-gflights-btn').href = buildGoogleFlightsUrl(state.homeDest, state.homeMonth);
+            document.getElementById('home-month-active-label').textContent = state.homeMonth;
 
             const chips = [{ code: 'ALL', label: '全部航空' }, ...AIRLINE_ORDER.map(c => ({ code: c, label: AIRLINES[c].short }))];
             document.getElementById('home-airline-chips').innerHTML = chips.map(ch => {
@@ -623,8 +682,97 @@
                 </button>`;
             }).join('');
 
+            const saleMonths = getBigSaleMonthsSet();
+            const mList = ['全部月份', ...ALL_MONTHS];
+            document.getElementById('home-month-strip').innerHTML = mList.map(m => {
+                const active = state.homeMonth === m;
+                const hasSale = m === '全部月份' ? saleMonths.size > 0 : saleMonths.has(m);
+                const label = m === '全部月份' ? '全部' : m;
+                return `<button onclick="state.homeMonth='${m}'; renderHome();" class="relative shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-black tabular-nums flex items-center gap-1 transition ${active ? 'bg-obsidian text-mintNeon shadow-sm' : (hasSale ? 'bg-mintTop text-obsidian border border-emerald-500/35' : 'bg-offWhite text-obsidian/65')}">
+                    ${hasSale ? `<span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-mintNeon' : 'bg-emerald-600'}"></span>` : ''}
+                    <span>${label}</span>
+                </button>`;
+            }).join('');
+
+            renderBigSaleHighlight();
             renderRealPrices();
             renderLiveDeals();
+        }
+
+        function renderBigSaleHighlight() {
+            const el = document.getElementById('month-bigsale-highlight');
+            const matchMonth = item => state.homeMonth === '全部月份' || getItemMonth(item) === state.homeMonth;
+
+            const salePrices = state.realPrices.filter(p => {
+                if (state.homeDest !== 'ALL' && p.dest !== state.homeDest) return false;
+                if (state.homeAirline !== 'ALL' && p.airline !== state.homeAirline) return false;
+                return matchMonth(p) && isItemBigSale(p);
+            });
+            const saleDeals = state.liveDeals.filter(d => {
+                if (state.homeDest !== 'ALL' && d.dest !== state.homeDest) return false;
+                if (state.homeAirline !== 'ALL' && d.airline !== state.homeAirline) return false;
+                return matchMonth(d) && isItemBigSale(d);
+            });
+
+            if (!salePrices.length && !saleDeals.length) {
+                el.classList.add('hidden');
+                el.innerHTML = '';
+                return;
+            }
+
+            const titleText = state.homeMonth === '全部月份'
+                ? '現正進行 BIG SALE 特價焦點'
+                : `${state.homeMonth} BIG SALE 特價焦點`;
+
+            const priceCards = salePrices.slice(0, 3).map(p => {
+                const a = AIRLINES[p.airline] || AIRLINES.CX;
+                const ap = getAirportInfo(p.dest);
+                const href = (p.bookingUrl && String(p.bookingUrl).startsWith('https://')) ? escapeHTML(p.bookingUrl) : buildGoogleFlightsUrl(p.dest, state.homeMonth);
+                return `
+                    <a href="${href}" target="_blank" rel="noopener noreferrer" class="block bg-white/10 hover:bg-white/15 rounded-2xl p-3 border border-mintNeon/25 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                ${airlineBadgeHTML(a.code)}
+                                <span class="text-xs font-black text-white truncate">HKG ✈ ${escapeHTML(p.dest)} ${escapeHTML(ap.name)}</span>
+                            </div>
+                            <span class="text-sm font-black text-mintNeon tabular-nums shrink-0">HK$${Number(p.totalPrice).toLocaleString()}</span>
+                        </div>
+                        <p class="text-[10px] text-white/65 mt-1 tabular-nums">${escapeHTML(p.dates || getItemMonth(p))} • ${escapeHTML(p.source || '真實實價')} ↗</p>
+                    </a>
+                `;
+            }).join('');
+
+            const dealCards = saleDeals.slice(0, 3).map(d => {
+                const a = AIRLINES[d.airline] || AIRLINES.HB;
+                const ap = getAirportInfo(d.dest);
+                const href = (d.link && String(d.link).startsWith('https://')) ? escapeHTML(d.link) : buildGoogleFlightsUrl(d.dest, state.homeMonth);
+                return `
+                    <a href="${href}" target="_blank" rel="noopener noreferrer" class="block bg-white/10 hover:bg-white/15 rounded-2xl p-3 border border-white/10 transition">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                ${airlineBadgeHTML(a.code)}
+                                <span class="text-[10px] font-black text-mintNeon truncate">${escapeHTML(a.short)} • ${escapeHTML(d.dest)} ${escapeHTML(ap.name)}</span>
+                            </div>
+                            ${d.priceEst ? `<span class="text-[10px] font-black bg-mintNeon text-obsidian px-2 py-0.5 rounded-full shrink-0">HK$${Number(d.priceEst).toLocaleString()}</span>` : `<span class="text-[10px] font-bold text-white/50 shrink-0">${escapeHTML(d.time || '')}</span>`}
+                        </div>
+                        <p class="text-xs font-bold text-white leading-snug line-clamp-2">${escapeHTML(d.title)}</p>
+                    </a>
+                `;
+            }).join('');
+
+            el.classList.remove('hidden');
+            el.innerHTML = `
+                <div class="bg-obsidian text-white rounded-[26px] p-4 shadow-xl border border-mintNeon/40 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs">🔥</span>
+                            <h2 class="text-xs font-black text-mintNeon tracking-wide">${escapeHTML(titleText)}</h2>
+                        </div>
+                        <span class="text-[10px] font-black bg-mintNeon/20 text-mintNeon px-2 py-0.5 rounded-full tabular-nums">${salePrices.length + saleDeals.length} 項特價</span>
+                    </div>
+                    <div class="space-y-2">${priceCards}${dealCards}</div>
+                </div>
+            `;
         }
 
         function renderRealPrices() {
@@ -638,14 +786,15 @@
                 badgeEl.textContent = '待啟用';
                 badgeEl.className = 'text-[9px] font-black bg-amber-500 text-white px-2 py-0.5 rounded-full';
                 dotEl.className = 'w-2 h-2 rounded-full bg-amber-500';
-                const gfUrl = buildGoogleFlightsUrl(state.homeDest);
+                const gfUrl = buildGoogleFlightsUrl(state.homeDest, state.homeMonth);
+                const mText = state.homeMonth === '全部月份' ? '即時' : `${state.homeMonth} `;
                 listEl.innerHTML = `
                     <div class="bg-white rounded-2xl p-3.5 shadow-card border border-amber-500/25 space-y-2.5">
                         <p class="text-[11px] font-bold text-obsidian/85 leading-relaxed">
                             每日實價抓取已就緒！只要喺 GitHub Repo Secrets 加入免費 <code class="bg-offWhite px-1.5 py-0.5 rounded">SERPAPI_KEY</code>（或 <code class="bg-offWhite px-1.5 py-0.5 rounded">AMADEUS_CLIENT_ID</code>），就會每日自動更新 6 間航空真實來回票價。
                         </p>
                         <a href="${gfUrl}" target="_blank" rel="noopener noreferrer" class="block text-center bg-obsidian text-mintNeon text-xs font-black py-2.5 rounded-xl">
-                            即時去 Google Flights 查實價 ↗
+                            去 Google Flights 查 ${escapeHTML(mText)}實價 ↗
                         </a>
                     </div>
                 `;
@@ -666,14 +815,15 @@
             const filtered = state.realPrices.filter(p => {
                 if (state.homeDest !== 'ALL' && p.dest !== state.homeDest) return false;
                 if (state.homeAirline !== 'ALL' && p.airline !== state.homeAirline) return false;
+                if (state.homeMonth !== '全部月份' && getItemMonth(p) !== state.homeMonth) return false;
                 return true;
             });
 
             if (!filtered.length) {
                 listEl.innerHTML = `
                     <div class="bg-white rounded-2xl p-3.5 text-center space-y-1.5">
-                        <p class="text-xs font-bold text-obsidian/55">此篩選條件暫未輪換到快取實價</p>
-                        <a href="${buildGoogleFlightsUrl(state.homeDest)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-black text-[#006564] underline">去 Google Flights 即時查 ↗</a>
+                        <p class="text-xs font-bold text-obsidian/55">此月份／航點暫未輪換到快取實價</p>
+                        <a href="${buildGoogleFlightsUrl(state.homeDest, state.homeMonth)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-black text-[#006564] underline">去 Google Flights 查 ${escapeHTML(state.homeMonth === '全部月份' ? '即時' : state.homeMonth)}實價 ↗</a>
                     </div>
                 `;
                 return;
@@ -682,14 +832,15 @@
             listEl.innerHTML = filtered.map(p => {
                 const a = AIRLINES[p.airline] || AIRLINES.CX;
                 const ap = getAirportInfo(p.dest);
-                const safeHref = (p.bookingUrl && String(p.bookingUrl).startsWith('https://')) ? escapeHTML(p.bookingUrl) : buildGoogleFlightsUrl(p.dest);
+                const safeHref = (p.bookingUrl && String(p.bookingUrl).startsWith('https://')) ? escapeHTML(p.bookingUrl) : buildGoogleFlightsUrl(p.dest, state.homeMonth);
+                const bigSale = isItemBigSale(p);
                 return `
-                    <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-[22px] p-3.5 shadow-card border border-emerald-600/20 hover:border-mintNeon transition">
+                    <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-[22px] p-3.5 shadow-card border ${bigSale ? 'border-mintNeon ring-1 ring-mintNeon/50' : 'border-emerald-600/20'} hover:border-mintNeon transition">
                         <div class="flex items-center justify-between mb-1.5">
                             <div class="flex items-center gap-1.5">
                                 ${airlineBadgeHTML(a.code)}
                                 <span class="text-xs font-extrabold text-obsidian">${escapeHTML(a.short)}</span>
-                                <span class="text-[9px] font-black bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-full">${escapeHTML(p.source || '實價')}</span>
+                                ${bigSale ? `<span class="text-[9px] font-black bg-obsidian text-mintNeon px-1.5 py-0.5 rounded-full">BIG SALE</span>` : `<span class="text-[9px] font-black bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-full">${escapeHTML(p.source || '實價')}</span>`}
                             </div>
                             <span class="text-[10px] font-bold text-obsidian/45 tabular-nums">${escapeHTML(p.flightNo || '')}</span>
                         </div>
@@ -717,31 +868,34 @@
             const filtered = state.liveDeals.filter(d => {
                 if (state.homeDest !== 'ALL' && d.dest !== state.homeDest) return false;
                 if (state.homeAirline !== 'ALL' && d.airline !== state.homeAirline) return false;
+                if (state.homeMonth !== '全部月份' && getItemMonth(d) !== state.homeMonth) return false;
                 return true;
             });
             cntEl.textContent = filtered.length;
 
             if (!filtered.length) {
-                listEl.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs font-bold text-obsidian/50">暫無符合條件嘅網上即時快訊</div>`;
+                listEl.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs font-bold text-obsidian/50">此月份／篩選條件暫無網上即時快訊</div>`;
                 return;
             }
             listEl.innerHTML = filtered.map(d => {
                 const a = AIRLINES[d.airline] || AIRLINES.UO;
                 const ap = getAirportInfo(d.dest);
                 const safeHref = (d.link && String(d.link).startsWith('https://')) ? escapeHTML(d.link) : '#';
+                const bigSale = isItemBigSale(d);
                 return `
-                    <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-3.5 shadow-card border border-obsidian/[0.05] hover:border-mintNeon transition">
+                    <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-3.5 shadow-card border ${bigSale ? 'border-emerald-500/35' : 'border-obsidian/[0.05]'} hover:border-mintNeon transition">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 ${airlineBadgeHTML(a.code)}
                                 <span class="text-[11px] font-black text-obsidian truncate">${escapeHTML(a.short)} • ${escapeHTML(d.dest)} ${escapeHTML(ap.name)}</span>
+                                ${bigSale ? `<span class="text-[9px] font-black bg-obsidian text-mintNeon px-1.5 py-0.5 rounded-full shrink-0">SALE</span>` : ''}
                                 ${d.priceEst ? `<span class="text-[10px] font-black bg-mintNeon/45 text-obsidian px-1.5 py-0.5 rounded-full shrink-0">HK$${Number(d.priceEst).toLocaleString()}</span>` : ''}
                             </div>
                             <span class="text-[10px] font-bold text-obsidian/45 shrink-0">${escapeHTML(d.time || '')}</span>
                         </div>
                         <p class="text-xs font-bold text-obsidian leading-snug">${escapeHTML(d.title)}</p>
                         <div class="flex items-center justify-between mt-2 text-[10px] font-bold text-obsidian/45">
-                            <span>${escapeHTML(d.publisher || '公開來源')}</span>
+                            <span>${escapeHTML(d.publisher || '公開來源')} • ${escapeHTML(getItemMonth(d))}</span>
                             <span class="text-[#006564]">睇原文 ↗</span>
                         </div>
                     </a>
@@ -1139,7 +1293,7 @@
                     const mCount = Array.isArray(data.milesFeed) ? data.milesFeed.length : 0;
                     statusEl.textContent = `已同步 ${dCount} 則快訊 / ${mCount} 則里數消息（${state.ghFeedUpdatedAt || '剛剛'}）`;
                 }
-                if (state.activeTab === 'home') renderLiveDeals();
+                if (state.activeTab === 'home') renderHome();
                 if (state.activeTab === 'miles') renderMilesTab();
                 updateBadges();
                 if (showFeedback) showToast('已更新網上即時快訊');
@@ -1157,13 +1311,13 @@
                 state.realPricesStatus = data.status || 'empty';
                 state.realPricesUpdatedAt = data.updatedAtHK || '';
                 state.realPrices = Array.isArray(data.prices) ? data.prices : [];
-                if (state.activeTab === 'home') renderRealPrices();
+                if (state.activeTab === 'home') renderHome();
                 if (showFeedback) {
                     showToast(state.realPrices.length ? `已載入 ${state.realPrices.length} 筆真實實價` : '尚未設定 API Key Secret');
                 }
             } catch {
                 state.realPricesStatus = 'awaiting_api_key';
-                if (state.activeTab === 'home') renderRealPrices();
+                if (state.activeTab === 'home') renderHome();
                 if (showFeedback) showToast('暫未讀到 data/prices.json');
             }
         }

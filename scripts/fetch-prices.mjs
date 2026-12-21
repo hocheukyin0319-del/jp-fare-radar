@@ -89,6 +89,11 @@ async function fetchJsonWithTimeout(url, options = {}, ms = 20000) {
   }
 }
 
+function isBigSaleFare(code, totalPrice) {
+  const isLcc = code === 'UO' || code === 'MM' || code === 'HB';
+  return isLcc ? totalPrice <= 1600 : totalPrice <= 2600;
+}
+
 async function fetchFromSerpApi(apiKey, dest, dates) {
   const params = new URLSearchParams({
     engine: 'google_flights',
@@ -114,6 +119,7 @@ async function fetchFromSerpApi(apiKey, dest, dates) {
     if (!code) continue;
     const price = Number(offer.price);
     if (!Number.isFinite(price) || price <= 0) continue;
+    const rounded = Math.round(price);
 
     results.push({
       id: `live_serp_${code}_${dest}_${dates.outbound}`,
@@ -125,7 +131,8 @@ async function fetchFromSerpApi(apiKey, dest, dates) {
       dep: String(leg.departure_airport?.time || '').slice(11, 16) || '--:--',
       arr: String(leg.arrival_airport?.time || '').slice(11, 16) || '--:--',
       dur: formatDuration(offer.total_duration || leg.duration),
-      totalPrice: Math.round(price),
+      totalPrice: rounded,
+      isBigSale: isBigSaleFare(code, rounded),
       source: 'Google Flights (SerpApi)',
       bookingUrl: googleFlightsUrl(dest, dates.outbound, dates.returnDate),
       fetchedAt: new Date().toISOString()
@@ -191,6 +198,7 @@ async function fetchFromAmadeus(token, baseUrl, dest, dates) {
       arr: String(seg.arrival?.at || '').slice(11, 16) || '--:--',
       dur: String(offer?.itineraries?.[0]?.duration || '').replace('PT', '').replace('H', 'h ').replace('M', 'm').toLowerCase() || '約 4h',
       totalPrice: price,
+      isBigSale: isBigSaleFare(code, price),
       source: 'Amadeus API',
       bookingUrl: googleFlightsUrl(dest, dates.outbound, dates.returnDate),
       fetchedAt: new Date().toISOString()

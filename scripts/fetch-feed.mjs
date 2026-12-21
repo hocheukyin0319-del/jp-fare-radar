@@ -204,10 +204,13 @@ async function main() {
             ts
           });
         } else if (isFlightDeal) {
+          const isBigSale = /mega sale|big sale|快閃|限時|突發|低至|8折|半價|促銷|平機票|聖誕優惠|減高達/i.test(cleanTitle);
           dealsFeed.push({
             id: `ghd_${Buffer.from(dedupKey).toString('base64url').slice(0, 12)}`,
             airline: detectedAirline,
             dest: detectedDest || 'NRT',
+            month: detectMonth(combined, item.pubDate),
+            isBigSale,
             title: cleanTitle,
             priceEst: detectPriceHKD(combined),
             publisher,
