@@ -227,6 +227,21 @@
                 <!-- Strictly 6 Airlines Chips -->
                 <div id="home-airline-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3"></div>
 
+                <!-- Real Flight Prices (SerpApi Google Flights + Amadeus API) -->
+                <div id="real-prices-section" class="mb-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <span id="real-prices-dot" class="w-2 h-2 rounded-full bg-mintNeon"></span>
+                            <h2 class="text-[14px] font-black text-obsidian">真實機票實價</h2>
+                            <span id="real-prices-badge" class="text-[9px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">Google Flights</span>
+                        </div>
+                        <button onclick="loadRealPrices(true)" class="text-[10px] font-bold text-obsidian/60 hover:text-obsidian bg-white px-2.5 py-1 rounded-full border border-obsidian/10 transition">
+                            ↻ <span id="real-prices-updated">讀取中</span>
+                        </button>
+                    </div>
+                    <div id="real-prices-list" class="space-y-2"></div>
+                </div>
+
                 <!-- Live GitHub Actions Feed (Auto-synced every 2h) -->
                 <div id="live-deals-section" class="hidden mb-4">
                     <div class="flex items-center justify-between mb-2">
@@ -872,6 +887,10 @@
                         <span>前往航空公司官網</span>
                         <span>↗</span>
                     </a>
+                    <a id="dm-gflights-link" href="https://www.google.com/travel/flights?hl=zh-HK&curr=HKD" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-500/20 hover:bg-emerald-500/30 text-mintNeon font-bold text-xs py-3 rounded-2xl border border-mintNeon/25 flex items-center justify-center gap-1.5 transition">
+                        <span>去 Google Flights 查即時實價</span>
+                        <span>↗</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1137,6 +1156,9 @@
             browserNotif: lsGet(KEYS.browserNotif, false),
             liveDeals: [],
             ghFeedUpdatedAt: '',
+            realPrices: [],
+            realPricesStatus: 'loading',
+            realPricesUpdatedAt: '',
             lastPushAction: null
         };
 
@@ -1330,7 +1352,93 @@
                 `;
             }).join('');
         }
+        function buildGoogleFlightsUrl(dest) {
+            const target = dest && dest !== 'ALL' ? dest : 'TYO';
+            return `https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20${encodeURIComponent(target)}%20from%20HKG`;
+        }
+        function renderRealPrices() {
+            const listEl = document.getElementById('real-prices-list');
+            const updEl = document.getElementById('real-prices-updated');
+            const badgeEl = document.getElementById('real-prices-badge');
+            const dotEl = document.getElementById('real-prices-dot');
+
+            if (state.realPricesStatus === 'awaiting_api_key' && !state.realPrices.length) {
+                updEl.textContent = '待填入 API Key';
+                badgeEl.textContent = '待啟用';
+                badgeEl.className = 'text-[9px] font-black bg-amber-500 text-white px-2 py-0.5 rounded-full';
+                dotEl.className = 'w-2 h-2 rounded-full bg-amber-500';
+                const gfUrl = buildGoogleFlightsUrl(state.homeDest);
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-3.5 shadow-card border border-amber-500/25 space-y-2">
+                        <p class="text-[11px] font-bold text-obsidian leading-relaxed">
+                            已備妥每日自動抓取流程！只要喺 GitHub Repo Secrets 填入免費 <code class="bg-offWhite px-1 rounded">SERPAPI_KEY</code>（或 <code class="bg-offWhite px-1 rounded">AMADEUS_CLIENT_ID</code>），就會每日自動更新真實來回實價。
+                        </p>
+                        <a href="${gfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-obsidian text-mintNeon text-[11px] font-black px-3 py-1.5 rounded-xl">
+                            <span>立即去 Google Flights 查實價</span><span>↗</span>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!state.realPrices.length) {
+                updEl.textContent = state.realPricesUpdatedAt || '讀取中';
+                listEl.innerHTML = `<div class="bg-white/80 rounded-2xl p-3 text-center text-[11px] font-bold text-obsidian/50">暫未有真實價錢快取</div>`;
+                return;
+            }
+
+            updEl.textContent = state.realPricesUpdatedAt || '每日自動更新';
+            badgeEl.textContent = '真實實價';
+            badgeEl.className = 'text-[9px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full';
+            dotEl.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+
+            const filtered = state.realPrices.filter(p => {
+                if (state.homeDest !== 'ALL' && p.dest !== state.homeDest) return false;
+                if (state.homeAirline !== 'ALL' && p.airline !== state.homeAirline) return false;
+                return true;
+            });
+
+            if (!filtered.length) {
+                const gfUrl = buildGoogleFlightsUrl(state.homeDest);
+                listEl.innerHTML = `
+                    <div class="bg-white/85 rounded-2xl p-3 text-center space-y-1.5">
+                        <p class="text-[11px] font-bold text-obsidian/55">此篩選條件暫未輪換到快取實價</p>
+                        <a href="${gfUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-[10px] font-black text-[#006564] underline">去 Google Flights 即時查 ↗</a>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.slice(0, 6).map(p => {
+                const a = AIRLINES[p.airline] || AIRLINES.CX;
+                const ap = getAirportInfo(p.dest);
+                const safeHref = (p.bookingUrl && String(p.bookingUrl).startsWith('https://')) ? escapeHTML(p.bookingUrl) : buildGoogleFlightsUrl(p.dest);
+                return `
+                    <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-[22px] p-3.5 shadow-card border border-emerald-600/20 hover:border-mintNeon transition">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <div class="flex items-center gap-1.5">
+                                ${airlineBadgeHTML(a.code)}
+                                <span class="text-xs font-extrabold text-obsidian">${escapeHTML(a.short)}</span>
+                                <span class="text-[9px] font-black bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-full">${escapeHTML(p.source || '實價')}</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-obsidian/45 tabular-nums">${escapeHTML(p.flightNo || '')}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[14px] font-black text-obsidian">HKG ✈ ${escapeHTML(p.dest)} <span class="text-xs font-bold text-obsidian/65">${escapeHTML(ap.name)}</span></p>
+                                <p class="text-[10px] font-bold text-obsidian/45 mt-0.5 tabular-nums">${escapeHTML(p.dates || '')} • ${escapeHTML(p.dur || '')}</p>
+                            </div>
+                            <div class="text-right tabular-nums">
+                                <p class="text-[9px] font-bold text-emerald-700">來回實價</p>
+                                <p class="text-lg font-black text-obsidian leading-tight">HK$${Number(p.totalPrice).toLocaleString()}</p>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
         function renderHomeDeals() {
+            renderRealPrices();
             renderLiveDeals();
             document.getElementById('saved-count-pill').textContent = state.bookmarks.size;
             let list = DEALS.filter(d => {
@@ -1456,6 +1564,7 @@
             else pBox.classList.add('hidden');
 
             document.getElementById('dm-official-link').href = a.url;
+            document.getElementById('dm-gflights-link').href = buildGoogleFlightsUrl(d.dest);
             const widths = [2,1,3,1,2,1,1,3,2,1,2,3,1,1,2,1,3,1,2,1,2,3,1,1,2,2,1,3,1,2];
             document.getElementById('dm-barcode').innerHTML = widths.map(w => `<div class="bg-obsidian h-full" style="width:${w*2}px"></div>`).join('');
 
@@ -2154,11 +2263,31 @@
             }
         }
 
+        async function loadRealPrices(showFeedback = false) {
+            try {
+                const res = await fetch(`./data/prices.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                state.realPricesStatus = data.status || 'empty';
+                state.realPricesUpdatedAt = data.updatedAtHK || '';
+                state.realPrices = Array.isArray(data.prices) ? data.prices : [];
+                if (state.activeTab === 'home') renderRealPrices();
+                if (showFeedback) {
+                    showToast(state.realPrices.length ? `已載入 ${state.realPrices.length} 筆真實機票實價` : '尚未設定 API Key，請先加入 GitHub Secrets');
+                }
+            } catch {
+                state.realPricesStatus = 'awaiting_api_key';
+                if (state.activeTab === 'home') renderRealPrices();
+                if (showFeedback) showToast('暫未讀到 data/prices.json');
+            }
+        }
+
         // ---------- INIT ----------
         window.onload = function () {
             renderHome();
             updateBadges();
             loadGitHubFeed(false);
+            loadRealPrices(false);
         };
     </script>
 </body>

@@ -1,0 +1,41 @@
+name: Daily Real Flight Prices (SerpApi + Amadeus)
+
+on:
+  schedule:
+    # Run once daily at 01:00 UTC (09:00 HKT) to stay within free API quotas
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch real Japan flight prices
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
+          AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
+        run: node scripts/fetch-prices.mjs
+
+      - name: Commit and push updated data/prices.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/prices.json 2>/dev/null && [ -z "$(git status --porcelain data/prices.json)" ]; then
+            echo "No changes to data/prices.json"
+            exit 0
+          fi
+          git add data/prices.json
+          git commit -m "chore: update real flight prices"
+          git push

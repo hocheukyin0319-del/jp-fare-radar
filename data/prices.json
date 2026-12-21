@@ -1,0 +1,13 @@
+{
+  "status": "awaiting_api_key",
+  "updatedAt": "2026-12-21T16:06:48.258Z",
+  "updatedAtHK": "22/12/2026 00:06",
+  "targetDates": {
+    "outbound": "2027-02-04",
+    "returnDate": "2027-02-09",
+    "monthLabel": "2027 - 2"
+  },
+  "sources": [],
+  "prices": [],
+  "errors": []
+}
