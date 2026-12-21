@@ -177,11 +177,19 @@ async function main() {
         const cleanTitle = item.title.replace(/\s*-\s*[^-]+$/, '').trim();
         const publisher = item.source || '公開消息';
 
-        if (q.kind === 'miles' || /asia miles|里數|放位|兌換/i.test(combined)) {
-          const destRaw = detectByKeywords(combined, DEST_KEYWORDS, 'NRT');
-          const dest = CX_HUBS.includes(destRaw) ? destRaw : 'NRT';
+        // Exclude shopping coupon / credit card listicle noise
+        if (/唐吉訶德|松本清|BIC CAMERA|藥妝|必辦.*卡|推薦信用卡|信用卡總整理|飯店.*折扣碼/i.test(cleanTitle)) continue;
+
+        const detectedAirline = detectByKeywords(combined, AIRLINE_KEYWORDS, null);
+        const detectedDest = detectByKeywords(combined, DEST_KEYWORDS, null);
+        const isMilesNews = /asia miles|亞洲萬里通|國泰.*里數|里數.*(放位|兌換|換機票)|獎勵機票/i.test(combined);
+        const isFlightDeal = Boolean(detectedAirline) && /機票|平飛|航線|直航|mega sale|big sale|快閃|促銷|減價|單程|來回|飛日本/i.test(combined);
+
+        if (q.kind === 'miles' || isMilesNews) {
+          if (!isMilesNews) continue;
+          const dest = (detectedDest && CX_HUBS.includes(detectedDest)) ? detectedDest : 'NRT';
           const cabin = detectByKeywords(combined, CABIN_KEYWORDS, 'Y');
-          const isHot = /放位|最新|快閃|即搶|大量/i.test(combined);
+          const isHot = /放位|最新|快閃|即搶|大量|加推/i.test(combined);
           milesFeed.push({
             id: `ghm_${Buffer.from(dedupKey).toString('base64url').slice(0, 12)}`,
             dest,
@@ -195,13 +203,11 @@ async function main() {
             link: item.link,
             ts
           });
-        } else {
-          const airline = detectByKeywords(combined, AIRLINE_KEYWORDS, 'UO');
-          const dest = detectByKeywords(combined, DEST_KEYWORDS, 'NRT');
+        } else if (isFlightDeal) {
           dealsFeed.push({
             id: `ghd_${Buffer.from(dedupKey).toString('base64url').slice(0, 12)}`,
-            airline,
-            dest,
+            airline: detectedAirline,
+            dest: detectedDest || 'NRT',
             title: cleanTitle,
             priceEst: detectPriceHKD(combined),
             publisher,
