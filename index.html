@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="日本機票雷達">
+    <meta name="theme-color" content="#d6eedc">
+    <title>日本機票雷達 | JP Fare Radar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        mintTop: '#d6eedc',
+                        mintMid: '#edf6ef',
+                        offWhite: '#f5f7f4',
+                        obsidian: '#111714',
+                        obsidianCard: '#17201b',
+                        mintNeon: '#6ee799',
+                        mintDeep: '#52d681',
+                    },
+                    boxShadow: {
+                        'phone': '0 28px 65px -15px rgba(17, 23, 20, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.25) inset',
+                        'card': '0 8px 24px -6px rgba(17, 23, 20, 0.06), 0 2px 6px -1px rgba(17, 23, 20, 0.03)',
+                        'pill': '0 6px 16px -4px rgba(17, 23, 20, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background: radial-gradient(circle at top left, #68c984 0%, #4da869 50%, #3d8e56 100%);
+        }
+
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        /* Signature mint-green gradient hero fading into clean off-white */
+        .bg-hero-fade {
+            background: linear-gradient(180deg, #d6eedc 0%, #edf6ef 26%, #f5f7f4 58%, #f5f7f4 100%);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Hatched / striped pattern for Peak Season */
+        .bg-hatched {
+            background-color: #e8ece9;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(17, 23, 20, 0.08),
+                rgba(17, 23, 20, 0.08) 3.5px,
+                transparent 3.5px,
+                transparent 7px
+            );
+        }
+
+        /* Boarding Pass Semicircular Side Cutouts */
+        .ticket-cutout-left, .ticket-cutout-right {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: #111714;
+            border-radius: 9999px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .ticket-cutout-left { left: -12px; }
+        .ticket-cutout-right { right: -12px; }
+
+        @keyframes slideUpModal {
+            from { transform: translateY(100%); opacity: 0.6; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUpModal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideDownBanner {
+            0% { transform: translate(-50%, -130%); opacity: 0; }
+            12% { transform: translate(-50%, 0); opacity: 1; }
+            88% { transform: translate(-50%, 0); opacity: 1; }
+            100% { transform: translate(-50%, -130%); opacity: 0; }
+        }
+        .animate-push-banner {
+            animation: slideDownBanner 5.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Range Slider */
+        input[type=range].mint-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range].mint-slider::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 9999px;
+            background: #dfe7e1;
+        }
+        input[type=range].mint-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #111714;
+            border: 3px solid #6ee799;
+            margin-top: -7px;
+            box-shadow: 0 2px 8px rgba(17, 23, 20, 0.25);
+        }
+
+        @media (max-width: 639px) {
+            body { background: #f5f7f4; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-4 sm:px-4 selection:bg-mintNeon selection:text-obsidian">
+
+    <!-- Mobile-First App Shell -->
+    <div id="app-frame" class="relative w-full sm:max-w-[430px] h-[100dvh] sm:h-[876px] bg-hero-fade sm:rounded-[40px] sm:shadow-phone overflow-hidden flex flex-col">
+
+        <!-- ======================================================== -->
+        <!-- iOS-STYLE IN-APP PUSH NOTIFICATION BANNER (TOAST)        -->
+        <!-- ======================================================== -->
+        <div id="push-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 w-[92%] z-[80] bg-obsidian/95 backdrop-blur-md text-white p-3.5 rounded-2xl shadow-2xl border border-mintNeon/50 cursor-pointer" onclick="onPushBannerClick()">
+            <div class="flex items-start gap-3">
+                <div id="push-icon-wrap" class="w-10 h-10 rounded-xl bg-mintNeon/20 border border-mintNeon/50 flex items-center justify-center shrink-0">
+                    <span id="push-icon" class="text-mintNeon text-lg font-black">✈</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="push-title" class="text-xs font-extrabold text-mintNeon tracking-wide truncate">網址內即時提示</span>
+                        <span class="text-[10px] text-white/50 shrink-0">剛剛</span>
+                    </div>
+                    <p id="push-body" class="text-[12px] text-white/95 font-medium mt-0.5 leading-snug"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- LIGHTWEIGHT FEEDBACK TOAST                               -->
+        <!-- ======================================================== -->
+        <div id="toast" class="hidden absolute bottom-[88px] left-1/2 -translate-x-1/2 z-[75] bg-obsidian text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-mintNeon/30 whitespace-nowrap">
+            <span id="toast-text">已完成</span>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- MAIN SCROLLABLE AREA                                     -->
+        <!-- ======================================================== -->
+        <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-[90px]">
+
+            <!-- ==================== TAB 1: 主頁 (現金 Big Sale) ==================== -->
+            <section id="tab-home" class="px-4 pt-5 pb-4">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-full bg-obsidian text-mintNeon flex items-center justify-center font-black text-sm shadow-sm">JP</div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[11px] font-semibold text-obsidian/60">香港出發・6間指定航空</span>
+                            </div>
+                            <p class="text-[10px] font-bold text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded-full inline-block mt-0.5">模擬示範數據</p>
+                        </div>
+                    </div>
+                    <button onclick="openNotifDrawer()" class="relative w-10 h-10 rounded-2xl bg-white/85 hover:bg-white border border-obsidian/5 shadow-sm flex items-center justify-center text-obsidian transition active:scale-95" aria-label="通知中心">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                        <span id="bell-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center ring-2 ring-white tabular-nums">0</span>
+                    </button>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-[28px] font-black text-obsidian tracking-tight leading-tight mb-3">日本機票雷達</h1>
+
+                <!-- Mode Toggle -->
+                <div class="grid grid-cols-3 gap-1 bg-obsidian/[0.06] p-1 rounded-full mb-3.5">
+                    <button onclick="setTripMode('roundtrip')" id="pill-roundtrip" class="py-2 text-xs font-extrabold rounded-full transition-all bg-obsidian text-white shadow-sm">來回</button>
+                    <button onclick="setTripMode('oneway')" id="pill-oneway" class="py-2 text-xs font-extrabold rounded-full transition-all text-obsidian/60 hover:text-obsidian">單程</button>
+                    <button onclick="setTripMode('saved')" id="pill-saved" class="py-2 text-xs font-extrabold rounded-full transition-all text-obsidian/60 hover:text-obsidian">已收藏 (<span id="saved-count-pill">0</span>)</button>
+                </div>
+
+                <!-- Route Selector Card -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-[24px] p-3.5 shadow-card border border-white mb-3.5">
+                    <div class="flex items-center gap-3">
+                        <div class="flex flex-col items-center shrink-0 py-0.5">
+                            <span class="w-2.5 h-2.5 rounded-full border-[2.5px] border-mintNeon bg-white"></span>
+                            <span class="w-0 h-7 border-l-2 border-dashed border-mintNeon/80 my-1"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-mintDeep shadow-[0_0_8px_rgba(110,231,153,0.9)]"></span>
+                        </div>
+                        <div class="flex-1 min-w-0 divide-y divide-obsidian/[0.06]">
+                            <div class="pb-2">
+                                <p class="text-[10px] font-semibold text-obsidian/45">出發地 From</p>
+                                <p class="text-[15px] font-extrabold text-obsidian">HKG 香港</p>
+                            </div>
+                            <button onclick="openAirportPicker('home')" class="w-full pt-2 text-left flex items-center justify-between group">
+                                <div class="min-w-0">
+                                    <p class="text-[10px] font-semibold text-obsidian/45">目的地 To (搜尋全日本 28 機場)</p>
+                                    <p id="home-dest-label" class="text-[15px] font-extrabold text-obsidian truncate group-hover:text-emerald-700 transition">全日本 (28 航點)</p>
+                                </div>
+                                <span class="w-8 h-8 rounded-xl bg-offWhite group-hover:bg-mintTop text-obsidian flex items-center justify-center shrink-0 transition ml-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month Strip: 2026 - 12 to 2027 - 12 -->
+                <div id="home-month-strip" class="flex gap-2 overflow-x-auto no-scrollbar py-1 mb-3 -mx-1 px-1"></div>
+
+                <!-- Strictly 6 Airlines Chips -->
+                <div id="home-airline-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3"></div>
+
+                <!-- Section Header + Sorting -->
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-1.5">
+                        <h2 class="text-[15px] font-black text-obsidian">現金 Big Sale</h2>
+                        <span id="home-result-count" class="text-[10px] font-extrabold bg-mintNeon/35 text-obsidian px-2 py-0.5 rounded-full tabular-nums">0</span>
+                    </div>
+                    <div class="flex items-center bg-white rounded-full p-0.5 border border-obsidian/5 shadow-sm text-[10px] font-bold">
+                        <button onclick="setSort('price')" id="sort-price" class="px-2.5 py-1 rounded-full bg-obsidian text-mintNeon transition">最抵</button>
+                        <button onclick="setSort('drop')" id="sort-drop" class="px-2.5 py-1 rounded-full text-obsidian/55 hover:text-obsidian transition">跌幅</button>
+                        <button onclick="setSort('latest')" id="sort-latest" class="px-2.5 py-1 rounded-full text-obsidian/55 hover:text-obsidian transition">最新</button>
+                    </div>
+                </div>
+
+                <!-- Featured Dark Obsidian Promo Card -->
+                <div id="featured-dark-slot" class="mb-3.5"></div>
+
+                <!-- Deal List -->
+                <div id="home-deals-list" class="space-y-3"></div>
+
+                <p class="text-[10px] text-center text-obsidian/45 mt-5 px-2 leading-relaxed">
+                    預設價錢、稅項及里數機位均屬模擬示範數據，出票或轉分前請以官網即時查詢為準。
+                </p>
+            </section>
+
+            <!-- ==================== TAB 2: 航點 (全日本 28 機場) ==================== -->
+            <section id="tab-airports" class="hidden px-4 pt-5 pb-4">
+                <div class="flex items-center justify-between mb-1">
+                    <h1 class="text-[26px] font-black text-obsidian tracking-tight">全日本航點</h1>
+                    <span class="text-[10px] font-bold bg-obsidian text-mintNeon px-2.5 py-1 rounded-full">8區 • 28機場</span>
+                </div>
+                <p class="text-[11px] font-medium text-obsidian/55 mb-3">只顯示 6 間指定航空；國泰直航核心航點可一鍵跳至里數兌換。</p>
+
+                <!-- Search -->
+                <div class="relative mb-2.5">
+                    <svg class="w-4 h-4 text-obsidian/40 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <input id="airport-dir-search" type="text" oninput="renderAirportDirectory()" placeholder="搜尋中文名 / 英文城市 / IATA (例: 函館, KIX, Sapporo)" class="w-full bg-white rounded-2xl pl-10 pr-4 py-3 text-xs font-bold text-obsidian placeholder:text-obsidian/35 shadow-sm border border-obsidian/5 focus:outline-none focus:ring-2 focus:ring-mintNeon">
+                </div>
+
+                <!-- Quick Filter: CX Direct (7) -->
+                <div class="flex items-center gap-2 mb-2.5">
+                    <button id="cx-direct-toggle" onclick="toggleCxDirectFilter()" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-white text-obsidian border border-obsidian/10 shadow-sm flex items-center gap-1.5 transition">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#006564]"></span>
+                        <span>只睇國泰直航 (7)</span>
+                    </button>
+                    <span class="text-[10px] text-obsidian/45">部分航班或受季節調整</span>
+                </div>
+
+                <!-- Region Chips -->
+                <div id="region-filter-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3.5"></div>
+
+                <!-- Directory List -->
+                <div id="airport-dir-list" class="space-y-4"></div>
+
+                <p class="text-[10px] text-center text-obsidian/45 mt-5 leading-relaxed">
+                    預設價錢、稅項及里數機位均屬模擬示範數據，出票或轉分前請以官網即時查詢為準。
+                </p>
+            </section>
+
+            <!-- ==================== TAB 3: 里數近況 (國泰 Asia Miles 專欄) ==================== -->
+            <section id="tab-miles" class="hidden px-4 pt-5 pb-6">
+                <!-- Title -->
+                <div class="flex items-center justify-between mb-2">
+                    <div>
+                        <h1 class="text-[26px] font-black text-obsidian tracking-tight">里數近況</h1>
+                        <p class="text-[11px] font-medium text-obsidian/55">國泰 Asia Miles 日本線兌換動態專欄</p>
+                    </div>
+                    <button onclick="openAddMilesModal()" class="bg-obsidian text-mintNeon text-xs font-black px-3 py-2 rounded-2xl shadow-sm active:scale-95 transition shrink-0">
+                        + 手動記錄
+                    </button>
+                </div>
+
+                <!-- Fixed User Preset Pills -->
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <span class="text-[10px] font-black bg-[#006564] text-white px-2.5 py-1 rounded-full">國泰航空 CX 專用</span>
+                    <span class="text-[10px] font-extrabold bg-white text-obsidian px-2.5 py-1 rounded-full border border-obsidian/10">1 位成人</span>
+                    <span class="text-[10px] font-extrabold bg-white text-obsidian px-2.5 py-1 rounded-full border border-obsidian/10">全部 4 個艙等</span>
+                    <span class="text-[10px] font-extrabold bg-white text-obsidian px-2.5 py-1 rounded-full border border-obsidian/10">全年追蹤 (2026 - 12 至 2027 - 12)</span>
+                </div>
+
+                <!-- In-App Alert Banner (shown when unread open/low seats exist) -->
+                <div id="miles-inapp-banner" class="hidden mb-3 bg-obsidian text-white rounded-2xl p-3.5 shadow-lg border border-mintNeon/40">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span class="w-2 h-2 rounded-full bg-mintNeon animate-pulse"></span>
+                                <span class="text-[10px] font-black text-mintNeon">最新放位網址內提示</span>
+                            </div>
+                            <p id="miles-banner-text" class="text-xs font-bold leading-snug text-white/95"></p>
+                        </div>
+                        <button onclick="markAllMilesRead()" class="text-[10px] font-bold text-white/60 hover:text-white underline shrink-0">全部已讀</button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2.5">
+                        <button onclick="jumpToLatestUnreadMiles()" class="bg-mintNeon text-obsidian text-[10px] font-black px-3 py-1.5 rounded-xl active:scale-95 transition">立即查看</button>
+                        <button onclick="triggerSimulatedMilesPush()" class="bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold px-3 py-1.5 rounded-xl active:scale-95 transition">模擬新放位彈窗提示</button>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-4 gap-2 mb-3">
+                    <div class="bg-white rounded-2xl p-2.5 text-center shadow-sm border border-obsidian/5">
+                        <p id="ms-just" class="text-lg font-black text-emerald-600 tabular-nums">0</p>
+                        <p class="text-[9px] font-bold text-obsidian/55">剛放位</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-2.5 text-center shadow-sm border border-obsidian/5">
+                        <p id="ms-avail" class="text-lg font-black text-obsidian tabular-nums">0</p>
+                        <p class="text-[9px] font-bold text-obsidian/55">有位/少量</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-2.5 text-center shadow-sm border border-obsidian/5">
+                        <p class="text-lg font-black text-obsidian tabular-nums">7</p>
+                        <p class="text-[9px] font-bold text-obsidian/55">監測航點</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-2.5 text-center shadow-sm border border-obsidian/5 flex flex-col justify-center">
+                        <p id="ms-mode" class="text-[10px] font-black text-amber-700 leading-tight">模擬示範</p>
+                        <p class="text-[9px] font-bold text-obsidian/45 mt-0.5">資料模式</p>
+                    </div>
+                </div>
+
+                <!-- Sub-tabs -->
+                <div class="grid grid-cols-4 gap-1 bg-obsidian/[0.06] p-1 rounded-2xl mb-3">
+                    <button onclick="setMilesSubTab('feed')" id="msub-feed" class="py-2 text-[11px] font-extrabold rounded-xl bg-obsidian text-mintNeon transition">動態牆</button>
+                    <button onclick="setMilesSubTab('heatmap')" id="msub-heatmap" class="py-2 text-[11px] font-extrabold rounded-xl text-obsidian/60 hover:text-obsidian transition">熱度圖</button>
+                    <button onclick="setMilesSubTab('calc')" id="msub-calc" class="py-2 text-[11px] font-extrabold rounded-xl text-obsidian/60 hover:text-obsidian transition">值唔值計</button>
+                    <button onclick="setMilesSubTab('sync')" id="msub-sync" class="py-2 text-[11px] font-extrabold rounded-xl text-obsidian/60 hover:text-obsidian transition">免費同步</button>
+                </div>
+
+                <!-- ---- SUB-TAB A: 兌換動態牆 ---- -->
+                <div id="miles-view-feed">
+                    <!-- Direction + Filters -->
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex bg-white rounded-full p-0.5 border border-obsidian/5 shadow-sm text-[10px] font-extrabold">
+                            <button onclick="setMilesDir('oneway')" id="mdir-ow" class="px-3 py-1.5 rounded-full bg-obsidian text-mintNeon transition">單程</button>
+                            <button onclick="setMilesDir('roundtrip')" id="mdir-rt" class="px-3 py-1.5 rounded-full text-obsidian/55 transition">來回 (×2)</button>
+                        </div>
+                        <span class="text-[10px] font-bold text-obsidian/50">2026/5/1 類別2標準表</span>
+                    </div>
+
+                    <!-- Route filter -->
+                    <div id="miles-route-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-2"></div>
+                    <!-- Cabin filter -->
+                    <div id="miles-cabin-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-2"></div>
+                    <!-- Status filter -->
+                    <div id="miles-status-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3"></div>
+
+                    <!-- Note about First Class -->
+                    <div class="bg-mintTop/70 border border-mintDeep/30 rounded-2xl px-3 py-2 text-[10px] text-obsidian/80 font-medium mb-3">
+                        💡 單程每位：經濟 <b>13,000</b>・特選經濟 <b>23,000</b>・商務 <b>33,000</b>・頭等 <b>50,000</b> 里（頭等視乎機型與航線，主要為部分東京長機型航班）。
+                    </div>
+
+                    <!-- Feed Cards List -->
+                    <div id="miles-feed-list" class="space-y-3"></div>
+                </div>
+
+                <!-- ---- SUB-TAB B: 全年放位熱度圖 (12 個月) ---- -->
+                <div id="miles-view-heatmap" class="hidden">
+                    <div class="bg-white rounded-[24px] p-3.5 shadow-card border border-obsidian/5 mb-3">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="text-xs font-black text-obsidian">選擇國泰直航航點</h3>
+                            <span class="text-[9px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">模擬熱度</span>
+                        </div>
+                        <div id="hm-route-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3"></div>
+
+                        <div class="grid grid-cols-5 gap-1 text-center text-[10px] font-black text-obsidian/50 mb-1.5 px-0.5">
+                            <span class="text-left pl-1">月份</span>
+                            <span>經濟<br><span class="text-[8px] font-bold">13k</span></span>
+                            <span>特選<br><span class="text-[8px] font-bold">23k</span></span>
+                            <span>商務<br><span class="text-[8px] font-bold">33k</span></span>
+                            <span>頭等<br><span class="text-[8px] font-bold">50k</span></span>
+                        </div>
+                        <div id="miles-heatmap-rows" class="space-y-1.5"></div>
+                        <div class="flex items-center justify-center gap-3 mt-3 text-[9px] font-bold text-obsidian/60">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-mintNeon"></span>充足</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-200"></span>少量</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-hatched border border-gray-300"></span>旺季/候補</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-gray-100 border border-gray-200"></span>暫無/無設艙</span>
+                        </div>
+                    </div>
+                    <!-- Selected Heatmap Cell Detail -->
+                    <div id="hm-detail-card" class="hidden bg-obsidian text-white rounded-[24px] p-4 shadow-lg"></div>
+                </div>
+
+                <!-- ---- SUB-TAB C: 現金 vs 里數計算機 ---- -->
+                <div id="miles-view-calc" class="hidden">
+                    <div class="bg-white rounded-[24px] p-4 shadow-card border border-obsidian/5 space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-black text-obsidian">現金 vs 里數抵換計算機</h3>
+                            <span class="text-[9px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">客觀參考</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold text-obsidian/55 mb-1">國泰航點</label>
+                                <select id="mc-route" onchange="recalcMilesValue()" class="w-full bg-offWhite rounded-xl px-3 py-2.5 text-xs font-extrabold text-obsidian border border-obsidian/5">
+                                    <option value="NRT">NRT 東京成田</option>
+                                    <option value="HND">HND 東京羽田</option>
+                                    <option value="KIX">KIX 大阪關西</option>
+                                    <option value="FUK">FUK 福岡</option>
+                                    <option value="CTS">CTS 札幌新千歲</option>
+                                    <option value="NGO">NGO 名古屋</option>
+                                    <option value="OKA">OKA 沖繩那霸</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-obsidian/55 mb-1">艙等</label>
+                                <select id="mc-cabin" onchange="recalcMilesValue()" class="w-full bg-offWhite rounded-xl px-3 py-2.5 text-xs font-extrabold text-obsidian border border-obsidian/5">
+                                    <option value="Y">經濟 (13,000/程)</option>
+                                    <option value="PY">特選經濟 (23,000/程)</option>
+                                    <option value="J" selected>商務 (33,000/程)</option>
+                                    <option value="F">頭等 (50,000/程)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="setMcDir('oneway')" id="mc-dir-ow" class="flex-1 py-2 rounded-xl text-xs font-extrabold bg-obsidian text-mintNeon transition">單程</button>
+                            <button onclick="setMcDir('roundtrip')" id="mc-dir-rt" class="flex-1 py-2 rounded-xl text-xs font-extrabold bg-offWhite text-obsidian/60 transition">來回 (×2)</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-obsidian/65">國泰現金票總價 (HK$)</span>
+                                <span class="font-black text-obsidian tabular-nums">HK$ <span id="mc-cash-val">6,200</span></span>
+                            </div>
+                            <input id="mc-cash-input" type="range" min="1000" max="28000" step="100" value="6200" oninput="recalcMilesValue()" class="mint-slider w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-obsidian/65">估算稅項及燃油附加費 (約 HK$)</span>
+                                <span class="font-black text-obsidian tabular-nums">HK$ <span id="mc-tax-val">420</span></span>
+                            </div>
+                            <input id="mc-tax-input" type="range" min="200" max="2400" step="20" value="420" oninput="recalcMilesValue()" class="mint-slider w-full">
+                        </div>
+
+                        <!-- Result Obsidian Card -->
+                        <div class="bg-obsidian text-white rounded-2xl p-4 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-white/60">所需里數（1 位）</span>
+                                <span id="mc-miles-needed" class="text-base font-black text-white tabular-nums">33,000 里</span>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-white/10 pt-2">
+                                <span class="text-[11px] font-bold text-white/60">每里現金價值</span>
+                                <span id="mc-cpm" class="text-2xl font-black text-mintNeon tabular-nums">HK$0.175</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-white/60">淨慳現金差額</span>
+                                <span id="mc-diff" class="font-black text-white tabular-nums">HK$5,780</span>
+                            </div>
+                            <div id="mc-verdict" class="text-[11px] font-black bg-mintNeon/20 text-mintNeon px-3 py-2 rounded-xl text-center">
+                                ≥ HK$0.12/里：現金價偏高，用里數兌換相對抵！
+                            </div>
+                        </div>
+
+                        <!-- Reference Scale -->
+                        <div class="grid grid-cols-3 gap-1.5 text-[9px] font-bold text-center">
+                            <div class="bg-offWhite rounded-xl p-2 text-obsidian/65">&lt; HK$0.08/里<br>買現金較靈活</div>
+                            <div class="bg-amber-50 rounded-xl p-2 text-amber-800">HK$0.08–0.12<br>視乎里數庫存</div>
+                            <div class="bg-mintTop rounded-xl p-2 text-emerald-900">≥ HK$0.12/里<br>抵換參考區</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---- SUB-TAB D: 免費自動同步 (Gmail + Sheet) ---- -->
+                <div id="miles-view-sync" class="hidden space-y-3">
+                    <div class="bg-white rounded-[24px] p-4 shadow-card border border-obsidian/5 space-y-3">
+                        <div>
+                            <h3 class="text-sm font-black text-obsidian">Google Apps Script 免費同步</h3>
+                            <p class="text-[11px] text-obsidian/60 mt-0.5 leading-relaxed">貼上你私人部署的 Google Apps Script Web App JSON 網址，即可把 Google Sheet 記錄同步到「兌換動態牆」。</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-obsidian/55 mb-1">Web App JSON URL</label>
+                            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/..../exec" class="w-full bg-offWhite rounded-xl px-3.5 py-2.5 text-xs font-semibold text-obsidian border border-obsidian/10 focus:outline-none focus:ring-2 focus:ring-mintNeon">
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="syncFromGas()" class="flex-1 bg-obsidian text-mintNeon text-xs font-black py-3 rounded-xl shadow-sm active:scale-95 transition">測試連線並同步</button>
+                            <button onclick="clearGasUrl()" class="bg-offWhite text-obsidian/70 text-xs font-bold px-4 py-3 rounded-xl hover:bg-gray-200 transition">清除返回示範</button>
+                        </div>
+                        <p id="gas-sync-status" class="text-[11px] font-bold text-obsidian/55 bg-offWhite rounded-xl px-3 py-2">目前使用：模擬示範模式</p>
+                    </div>
+
+                    <!-- Browser Notification API Toggle -->
+                    <div class="bg-white rounded-[24px] p-4 shadow-card border border-obsidian/5 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-black text-obsidian">瀏覽器系統提示 (Notification API)</p>
+                            <p id="browser-notif-status" class="text-[10px] text-obsidian/55 mt-0.5">只會在開啟網頁期間彈出系統通知</p>
+                        </div>
+                        <button onclick="toggleBrowserNotif()" id="browser-notif-btn" class="w-12 h-6 rounded-full p-0.5 bg-gray-200 transition-colors shrink-0">
+                            <div id="browser-notif-knob" class="w-5 h-5 rounded-full bg-white shadow transform transition-transform"></div>
+                        </button>
+                    </div>
+
+                    <!-- Gmail Notification Email Preview Card -->
+                    <div class="bg-white rounded-[24px] p-4 shadow-card border border-obsidian/5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xs font-black text-obsidian">Gmail 通知信件即時預覽</h3>
+                            <span class="text-[9px] font-bold bg-mintTop text-emerald-900 px-2 py-0.5 rounded-full">HTML 範本</span>
+                        </div>
+                        <div id="gmail-preview-box" class="border border-obsidian/10 rounded-2xl overflow-hidden text-xs">
+                            <div class="bg-obsidian text-white px-3.5 py-2.5">
+                                <p class="text-[10px] text-mintNeon font-bold">Asia Miles 放位提示 • JP Fare Radar</p>
+                                <p class="font-black text-sm mt-0.5">CX 東京羽田 HND 商務艙 33,000 里</p>
+                            </div>
+                            <div class="p-3.5 space-y-1.5 bg-[#fafcfb]">
+                                <p class="text-obsidian/80">偵測到 <b>2027 - 4</b> 有模擬放位紀錄：</p>
+                                <div class="bg-white rounded-xl p-2.5 border border-obsidian/10 space-y-1 text-[11px] tabular-nums">
+                                    <div class="flex justify-between"><span class="text-obsidian/55">航線 / 艙等</span><span class="font-black">HKG → HND (商務)</span></div>
+                                    <div class="flex justify-between"><span class="text-obsidian/55">所需里數 (1位)</span><span class="font-black text-emerald-700">33,000 里</span></div>
+                                    <div class="flex justify-between"><span class="text-obsidian/55">估算稅項</span><span class="font-bold">約 HK$420</span></div>
+                                </div>
+                                <p class="text-[10px] text-obsidian/45 pt-1">註：實際空位與稅項請以國泰官網為準。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-[10px] text-center text-obsidian/45 mt-5 leading-relaxed">
+                    預設價錢、稅項及里數機位均屬模擬示範數據，出票或轉分前請以官網即時查詢為準。
+                </p>
+            </section>
+
+            <!-- ==================== TAB 4: 雷達 (現金目標價 + 連稅計算機) ==================== -->
+            <section id="tab-radar" class="hidden px-4 pt-5 pb-28">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h1 class="text-[25px] font-black text-obsidian tracking-tight">現金雷達</h1>
+                        <p class="text-[11px] font-medium text-obsidian/55">連稅計算機 &amp; 平飛日子熱度格仔</p>
+                    </div>
+                    <span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-2 py-1 rounded-full">約數估算</span>
+                </div>
+
+                <!-- Route Selector -->
+                <button onclick="openAirportPicker('radar')" class="w-full bg-white rounded-2xl p-3.5 shadow-card border border-obsidian/5 flex items-center justify-between mb-3 text-left hover:border-mintNeon transition">
+                    <div>
+                        <p class="text-[10px] font-semibold text-obsidian/45">監察航線（點擊切換 28 機場）</p>
+                        <p id="radar-route-title" class="text-[16px] font-black text-obsidian mt-0.5">HKG 香港 — NRT 東京成田</p>
+                    </div>
+                    <span class="text-xs font-extrabold bg-mintTop text-obsidian px-2.5 py-1.5 rounded-xl shrink-0">切換航點</span>
+                </button>
+
+                <!-- 2-Option LCC / FSC Cards -->
+                <div class="grid grid-cols-2 gap-2.5 mb-3">
+                    <button onclick="setRadarGroup('LCC')" id="radar-grp-lcc" class="text-left p-3.5 rounded-2xl transition-all bg-obsidian text-white shadow-md border-2 border-obsidian">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-extrabold">廉航優先</span>
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-mintNeon/20 text-mintNeon">LCC</span>
+                        </div>
+                        <p class="text-[10px] opacity-70 mb-1">UO / MM / HB</p>
+                        <p id="radar-lcc-preview" class="text-lg font-black tabular-nums">HK$1,480</p>
+                    </button>
+                    <button onclick="setRadarGroup('FSC')" id="radar-grp-fsc" class="text-left p-3.5 rounded-2xl transition-all bg-white text-obsidian shadow-sm border-2 border-transparent">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-extrabold">傳統航空</span>
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-obsidian/5 text-obsidian/70">FSC</span>
+                        </div>
+                        <p class="text-[10px] opacity-60 mb-1">CX / NH / JL</p>
+                        <p id="radar-fsc-preview" class="text-lg font-black tabular-nums">HK$2,880</p>
+                    </button>
+                </div>
+
+                <!-- 6 Airlines Toggle -->
+                <div id="radar-airline-toggles" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3"></div>
+                <!-- Months -->
+                <div id="radar-month-strip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3"></div>
+
+                <!-- Seat-Map Style Date Heatmap Grid -->
+                <div class="bg-white rounded-[24px] p-3.5 shadow-card border border-obsidian/5 mb-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h3 class="text-xs font-extrabold text-obsidian">平飛日子熱度格仔</h3>
+                            <p id="radar-selected-date-label" class="text-[10px] font-bold text-emerald-700 mt-0.5">已選：2027 - 2 - 10</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-[9px] font-bold text-obsidian/60">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-mintNeon"></span>平</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-hatched border border-gray-300"></span>旺</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-obsidian"></span>選</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-bold text-obsidian/40 mb-1">
+                        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                    </div>
+                    <div id="radar-heatmap-grid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <!-- Options -->
+                <div class="space-y-2.5">
+                    <label class="flex items-center justify-between bg-white p-3.5 rounded-2xl shadow-sm border border-obsidian/5 cursor-pointer">
+                        <div>
+                            <p class="text-xs font-extrabold text-obsidian">20kg 寄艙行李 (來回約數)</p>
+                            <p id="radar-luggage-sub" class="text-[10px] text-obsidian/50">UO/MM/HB 模擬加購 HK$380/程</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="radar-luggage-fee" class="text-xs font-black text-obsidian tabular-nums">+HK$760</span>
+                            <input type="checkbox" id="radar-opt-luggage" checked onchange="recalcRadar()" class="w-5 h-5 accent-obsidian">
+                        </div>
+                    </label>
+
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-obsidian/5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold text-obsidian">目標連稅價提醒</span>
+                            <span class="text-sm font-black text-emerald-700 tabular-nums">HK$ <span id="radar-target-display">2,000</span></span>
+                        </div>
+                        <input id="radar-target-slider" type="range" min="800" max="6000" step="100" value="2000" oninput="onTargetSliderInput(this.value)" class="mint-slider w-full">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: 提醒 (統一提示中心) ==================== -->
+            <section id="tab-alerts" class="hidden px-4 pt-5 pb-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h1 class="text-[26px] font-black text-obsidian tracking-tight">提醒中心</h1>
+                        <p class="text-[11px] font-medium text-obsidian/55">統一管理現金 Big Sale 及國泰里數放位提示</p>
+                    </div>
+                    <button onclick="markAllNotificationsRead()" class="text-[11px] font-extrabold bg-white text-obsidian border border-obsidian/10 px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">全部已讀</button>
+                </div>
+
+                <!-- Two Live Push Test Buttons -->
+                <div class="bg-obsidian text-white rounded-[26px] p-4 mb-4 shadow-lg border border-mintNeon/25">
+                    <p class="text-[10px] font-extrabold text-mintNeon tracking-wide uppercase mb-1">Live In-App Push Demo</p>
+                    <p class="text-xs text-white/75 mb-3">點擊立即測試仿 iOS 頂部提示橫幅，並即時更新鈴鐺與「里數近況」未讀徽章。</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="triggerSimulatedCashPush()" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-black py-2.5 px-2 rounded-xl border border-white/15 active:scale-95 transition">
+                            測試 Big Sale 突發提示
+                        </button>
+                        <button onclick="triggerSimulatedMilesPush()" class="bg-mintNeon hover:bg-mintDeep text-obsidian text-[11px] font-black py-2.5 px-2 rounded-xl shadow active:scale-95 transition">
+                            測試 Asia Miles 放位提示
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 1: CX Asia Miles Alerts -->
+                <div class="mb-4">
+                    <div class="flex items-center justify-between px-1 mb-2">
+                        <h2 class="text-xs font-black text-obsidian flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#006564]"></span>
+                            國泰 Asia Miles 放位提示
+                        </h2>
+                        <span id="alerts-miles-count" class="text-[10px] font-bold text-obsidian/45">0 則</span>
+                    </div>
+                    <div id="alerts-miles-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Group 2: Cash Big Sale Alerts & Watchlist -->
+                <div class="mb-4">
+                    <div class="flex items-center justify-between px-1 mb-2">
+                        <h2 class="text-xs font-black text-obsidian flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-mintDeep"></span>
+                            現金 Big Sale 通知 &amp; 監測清單
+                        </h2>
+                        <span id="alerts-cash-count" class="text-[10px] font-bold text-obsidian/45">0 則</span>
+                    </div>
+                    <div id="alerts-cash-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Background Execution Disclaimer -->
+                <div class="bg-white/80 rounded-2xl p-3.5 border border-dashed border-obsidian/15 text-[11px] text-obsidian/65 leading-relaxed">
+                    <p class="font-black text-obsidian mb-1">💡 免費背景推送說明</p>
+                    <p>純前端網頁無法在關閉後於背景執行推送，需配合免費 <b>Google Apps Script</b> 定時執行並發送 <b>Gmail 通知</b>。所有設定及記錄已自動儲存在你的本機瀏覽器 (<code>localStorage</code>)。</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- ======================================================== -->
+        <!-- STICKY BOTTOM BAR FOR TAB 4 (CASH RADAR)                 -->
+        <!-- ======================================================== -->
+        <div id="radar-sticky-bar" class="hidden absolute bottom-[72px] left-0 right-0 bg-white/95 backdrop-blur-md border-t border-obsidian/[0.06] px-4 py-3 flex items-center justify-between z-20 shadow-[0_-8px_20px_rgba(17,23,20,0.06)]">
+            <div>
+                <p id="radar-sticky-sub" class="text-[10px] font-bold text-obsidian/50">1 人來回連稅約數</p>
+                <p id="radar-sticky-total" class="text-2xl font-black text-obsidian tabular-nums leading-tight">HK$2,240</p>
+            </div>
+            <button onclick="saveRadarFromCalculator()" class="bg-mintNeon hover:bg-mintDeep text-obsidian text-xs font-black px-5 py-3.5 rounded-2xl shadow-md transition active:scale-95">
+                加入監測清單
+            </button>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- FIXED 5-TAB BOTTOM NAVIGATION BAR                        -->
+        <!-- ======================================================== -->
+        <nav class="absolute bottom-0 left-0 right-0 h-[72px] bg-white/95 backdrop-blur-md border-t border-obsidian/[0.06] px-1 grid grid-cols-5 z-30">
+            <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 py-1 text-obsidian transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/><path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/></svg>
+                <span class="text-[10px] font-extrabold">主頁</span>
+            </button>
+            <button onclick="switchTab('airports')" id="nav-airports" class="flex flex-col items-center justify-center gap-1 py-1 text-obsidian/40 hover:text-obsidian transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                <span class="text-[10px] font-extrabold">航點</span>
+            </button>
+            <button onclick="switchTab('miles')" id="nav-miles" class="relative flex flex-col items-center justify-center gap-1 py-1 text-obsidian/40 hover:text-obsidian transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+                <span class="text-[10px] font-extrabold">里數近況</span>
+                <span id="nav-miles-badge" class="hidden absolute top-1 right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center ring-2 ring-white tabular-nums">0</span>
+            </button>
+            <button onclick="switchTab('radar')" id="nav-radar" class="flex flex-col items-center justify-center gap-1 py-1 text-obsidian/40 hover:text-obsidian transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+                <span class="text-[10px] font-extrabold">雷達</span>
+            </button>
+            <button onclick="switchTab('alerts')" id="nav-alerts" class="relative flex flex-col items-center justify-center gap-1 py-1 text-obsidian/40 hover:text-obsidian transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                <span class="text-[10px] font-extrabold">提醒</span>
+                <span id="nav-alert-dot" class="hidden absolute top-1.5 right-4 w-2 h-2 rounded-full bg-rose-500"></span>
+            </button>
+        </nav>
+
+        <!-- ======================================================== -->
+        <!-- MODAL: DARK BOARDING-PASS 搶飛詳情頁                      -->
+        <!-- ======================================================== -->
+        <div id="detail-modal" class="hidden absolute inset-0 z-50 bg-obsidian text-white flex flex-col overflow-y-auto no-scrollbar animate-slide-up">
+            <div class="px-4 pt-5 pb-3 flex items-center justify-between">
+                <button onclick="closeDetailModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                </button>
+                <span class="text-sm font-extrabold tracking-wide">搶飛詳情</span>
+                <button id="detail-bookmark-btn" onclick="toggleBookmarkCurrent()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white active:scale-95" aria-label="收藏"></button>
+            </div>
+
+            <div class="px-5 mb-3">
+                <p id="dm-meta" class="text-[11px] font-semibold text-white/55">模擬示範數據</p>
+                <h2 id="dm-route-title" class="text-[22px] font-black tracking-tight mt-0.5">HKG 香港 — NRT 東京成田</h2>
+            </div>
+
+            <div class="px-4 pb-6 flex-1 flex flex-col justify-between">
+                <div class="bg-white text-obsidian rounded-[28px] overflow-hidden shadow-2xl relative">
+                    <div class="p-5 pb-4">
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="flex items-center gap-2.5">
+                                <span id="dm-airline-badge" class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black">CX</span>
+                                <div>
+                                    <p id="dm-airline-name" class="text-sm font-black text-obsidian leading-tight">國泰航空</p>
+                                    <p id="dm-flight-code" class="text-[10px] font-bold text-obsidian/45">CX504 • 直航</p>
+                                </div>
+                            </div>
+                            <span id="dm-status-tag" class="bg-obsidian text-mintNeon text-[10px] font-black px-2.5 py-1 rounded-full">BIG SALE</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] font-bold text-obsidian/55 mb-1">
+                            <span id="dm-dep-time">09:10</span>
+                            <span id="dm-duration" class="text-obsidian font-extrabold">4h 15m</span>
+                            <span id="dm-arr-time">14:25</span>
+                        </div>
+                        <div class="flex items-center gap-2 my-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full border-2 border-obsidian bg-white shrink-0"></span>
+                            <div class="flex-1 border-t-2 border-dashed border-obsidian/25 flex items-center justify-center">
+                                <span class="bg-white px-1.5 text-sm">✈</span>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-obsidian shrink-0"></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-lg font-black text-obsidian">HKG</p>
+                                <p class="text-[10px] font-semibold text-obsidian/50">香港國際機場</p>
+                            </div>
+                            <div class="text-right">
+                                <p id="dm-dest-code" class="text-lg font-black text-obsidian">NRT</p>
+                                <p id="dm-dest-name" class="text-[10px] font-semibold text-obsidian/50">東京成田機場</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <div class="bg-offWhite rounded-xl px-3 py-2">
+                                <p class="text-[9px] font-bold text-obsidian/45">優惠出發期</p>
+                                <p id="dm-date-range" class="text-xs font-black text-obsidian mt-0.5 tabular-nums">2027 - 4</p>
+                            </div>
+                            <div class="bg-offWhite rounded-xl px-3 py-2">
+                                <p class="text-[9px] font-bold text-obsidian/45">票價性質（約數）</p>
+                                <p id="dm-fare-note" class="text-xs font-black text-obsidian mt-0.5">來回 • 包23kg</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3.5 bg-offWhite/80 border-t border-obsidian/[0.06] space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-bold mb-1">
+                                <span class="text-obsidian/55">歷史價格對比（模擬）</span>
+                                <span id="dm-drop-badge" class="text-emerald-700 font-black">比平日平 38%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-obsidian/10 rounded-full overflow-hidden">
+                                <div id="dm-gauge-fill" class="h-full bg-mintNeon rounded-full" style="width: 45%"></div>
+                            </div>
+                            <div class="flex justify-between text-[9px] font-bold text-obsidian/50 mt-1 tabular-nums">
+                                <span>史低 <span id="dm-low-hist">HK$1,980</span></span>
+                                <span class="text-obsidian">現價 <span id="dm-now-hist">HK$2,180</span></span>
+                                <span>均價 <span id="dm-avg-hist">HK$3,520</span></span>
+                            </div>
+                        </div>
+
+                        <div id="dm-promo-box" class="hidden flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-dashed border-obsidian/25">
+                            <div>
+                                <p class="text-[9px] font-bold text-obsidian/45">示範優惠碼 (Promo Code)</p>
+                                <p id="dm-promo-code" class="text-xs font-black tracking-wider text-obsidian">CXJP2027</p>
+                            </div>
+                            <button onclick="copyPromoCode()" class="bg-obsidian text-mintNeon text-[10px] font-extrabold px-3 py-1.5 rounded-lg active:scale-95 transition">複製</button>
+                        </div>
+                    </div>
+
+                    <div class="relative h-6 flex items-center bg-white">
+                        <div class="ticket-cutout-left"></div>
+                        <div class="w-full border-t-2 border-dashed border-obsidian/15 mx-4"></div>
+                        <div class="ticket-cutout-right"></div>
+                    </div>
+
+                    <div class="px-6 pb-5 pt-1 flex flex-col items-center bg-white">
+                        <div id="dm-barcode" class="w-full h-11 flex items-stretch justify-between gap-[2px] opacity-90"></div>
+                        <p class="text-[9px] font-mono text-obsidian/40 mt-1.5 tracking-widest">JP-FARE-RADAR-DEMO-PASS</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                    <button id="dm-miles-compare-btn" onclick="compareDealWithMiles()" class="w-full bg-mintNeon hover:bg-mintDeep text-obsidian font-black text-sm py-3.5 rounded-2xl shadow-lg transition active:scale-[0.98]">
+                        用國泰里數對比 (Asia Miles)
+                    </button>
+                    <a id="dm-official-link" href="https://www.cathaypacific.com" target="_blank" rel="noopener noreferrer" class="w-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs py-3 rounded-2xl border border-white/15 flex items-center justify-center gap-1.5 transition">
+                        <span>前往航空公司官網</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- MODAL: + 手動記錄里數近況                                  -->
+        <!-- ======================================================== -->
+        <div id="add-miles-modal" class="hidden absolute inset-0 z-[60] bg-obsidian/65 backdrop-blur-sm flex items-end" onclick="if(event.target===this) closeAddMilesModal()">
+            <div class="w-full bg-white rounded-t-[32px] p-5 pb-7 animate-slide-up space-y-3">
+                <div class="w-10 h-1 bg-obsidian/15 rounded-full mx-auto"></div>
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-black text-obsidian">手動記錄國泰里數近況</h3>
+                    <button onclick="closeAddMilesModal()" class="w-8 h-8 rounded-full bg-offWhite text-obsidian font-bold">✕</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] font-bold text-obsidian/55 mb-1">國泰航點</label>
+                        <select id="am-dest" class="w-full bg-offWhite rounded-xl px-3 py-2.5 text-xs font-extrabold text-obsidian">
+                            <option value="NRT">NRT 東京成田</option>
+                            <option value="HND">HND 東京羽田</option>
+                            <option value="KIX">KIX 大阪關西</option>
+                            <option value="FUK">FUK 福岡</option>
+                            <option value="CTS">CTS 札幌新千歲</option>
+                            <option value="NGO">NGO 名古屋</option>
+                            <option value="OKA">OKA 沖繩那霸</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-obsidian/55 mb-1">出發月份</label>
+                        <select id="am-month" class="w-full bg-offWhite rounded-xl px-3 py-2.5 text-xs font-extrabold text-obsidian"></select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-obsidian/55 mb-1">艙等</label>
+                        <select id="am-cabin" class="w-full bg-offWhite rounded-xl px-3 py-2.5 text-xs font-extrabold text-obsidian">
+                            <option value="Y">經濟 (13,000 里)</option>
+                            <option value="PY">特選經濟 (23,000 里)</option>
+                            <option value="J">商務 (33,000 里)</option>
+                            <option value="F">頭等 (50,000 里)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-obsidian/55 mb-1">放位狀態</label>
+                        <select id="am-status" class="w-full bg-offWhite rounded-xl px-3 py-2.5 text-xs font-extrabold text-obsidian">
+                            <option value="剛放位">剛放位</option>
+                            <option value="有位">有位</option>
+                            <option value="少量餘位">少量餘位</option>
+                            <option value="候補/暫無">候補/暫無</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-obsidian/55 mb-1">備註（可選）</label>
+                    <input id="am-note" type="text" placeholder="例：CX500 早機見到 1 個位" class="w-full bg-offWhite rounded-xl px-3.5 py-2.5 text-xs font-bold text-obsidian">
+                </div>
+                <button onclick="submitManualMiles()" class="w-full bg-obsidian text-mintNeon text-sm font-black py-3.5 rounded-2xl shadow active:scale-95 transition">儲存並發出網址內提示</button>
+            </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- MODAL: AIRPORT PICKER (28 AIRPORTS)                      -->
+        <!-- ======================================================== -->
+        <div id="airport-picker-modal" class="hidden absolute inset-0 z-[55] bg-obsidian/60 backdrop-blur-sm flex items-end" onclick="if(event.target===this) closeAirportPicker()">
+            <div class="w-full h-[80%] bg-offWhite rounded-t-[32px] flex flex-col overflow-hidden animate-slide-up">
+                <div class="px-5 pt-3 pb-3 bg-white border-b border-obsidian/5">
+                    <div class="w-10 h-1 bg-obsidian/15 rounded-full mx-auto mb-2.5"></div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base font-black text-obsidian">選擇日本目的地（28 機場）</h3>
+                        <button onclick="closeAirportPicker()" class="w-8 h-8 rounded-full bg-offWhite text-obsidian font-bold">✕</button>
+                    </div>
+                    <input id="picker-search" type="text" oninput="renderAirportPickerList()" placeholder="搜尋中文名 / 英文城市 / IATA" class="w-full bg-offWhite rounded-xl px-3.5 py-2.5 text-xs font-bold text-obsidian focus:outline-none focus:ring-2 focus:ring-mintNeon">
+                </div>
+                <div id="picker-list" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- DRAWER: UNIFIED IN-APP NOTIFICATION CENTER               -->
+        <!-- ======================================================== -->
+        <div id="notif-drawer" class="hidden absolute inset-0 z-[55] bg-obsidian/60 backdrop-blur-sm flex items-end" onclick="if(event.target===this) closeNotifDrawer()">
+            <div class="w-full max-h-[78%] bg-white rounded-t-[32px] p-5 pb-8 overflow-y-auto animate-slide-up">
+                <div class="w-10 h-1 bg-obsidian/15 rounded-full mx-auto mb-3"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-black text-obsidian">網址內提示中心</h3>
+                    <button onclick="markAllNotificationsRead(); renderNotifDrawer();" class="text-[11px] font-extrabold bg-mintTop text-obsidian px-2.5 py-1 rounded-full">全部已讀</button>
+                </div>
+                <div id="notif-drawer-list" class="space-y-2.5"></div>
+            </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- MODAL: GMAIL PREVIEW FOR SPECIFIC AWARD CARD             -->
+        <!-- ======================================================== -->
+        <div id="gmail-modal" class="hidden absolute inset-0 z-[65] bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeGmailModal()">
+            <div class="w-full bg-white rounded-[28px] overflow-hidden shadow-2xl animate-slide-up">
+                <div class="bg-obsidian text-white px-4 py-3.5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold text-mintNeon">Gmail 通知信預覽</p>
+                        <p id="gm-subject" class="text-sm font-black mt-0.5">CX 放位提示</p>
+                    </div>
+                    <button onclick="closeGmailModal()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+                </div>
+                <div id="gm-body" class="p-4 space-y-2.5 text-xs text-obsidian"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- JAVASCRIPT ENGINE                                        -->
+    <!-- ======================================================== -->
+    <script>
+        // ---------- CONSTANTS ----------
+        const CX_AWARD_URL = 'https://www.cathaypacific.com/cx/zh_HK/book-a-trip/redeem-flights/redeem-flight-awards.html';
+        const SEATS_AERO_URL = 'https://seats.aero/asiamiles';
+
+        // STRICTLY 6 AIRLINES
+        const AIRLINES = {
+            CX: { code: 'CX', name: '國泰航空', short: '國泰', type: 'FSC', baggageIncluded: true, luggageOneWay: 0, badgeBg: '#006564', badgeText: '#ffffff', url: 'https://www.cathaypacific.com' },
+            NH: { code: 'NH', name: 'ANA', short: 'ANA', type: 'FSC', baggageIncluded: true, luggageOneWay: 0, badgeBg: '#13448f', badgeText: '#ffffff', url: 'https://www.ana.co.jp' },
+            JL: { code: 'JL', name: 'JAL', short: 'JAL', type: 'FSC', baggageIncluded: true, luggageOneWay: 0, badgeBg: '#c8102e', badgeText: '#ffffff', url: 'https://www.jal.co.jp' },
+            UO: { code: 'UO', name: 'HK Express', short: 'HK Express', type: 'LCC', baggageIncluded: false, luggageOneWay: 380, badgeBg: '#5b2b82', badgeText: '#ffffff', url: 'https://www.hkexpress.com' },
+            MM: { code: 'MM', name: 'Peach', short: 'Peach', type: 'LCC', baggageIncluded: false, luggageOneWay: 350, badgeBg: '#c21875', badgeText: '#ffffff', url: 'https://www.flypeach.com' },
+            HB: { code: 'HB', name: '大灣區航空', short: '大灣區', type: 'LCC', baggageIncluded: false, luggageOneWay: 320, badgeBg: '#1d4ed8', badgeText: '#ffffff', url: 'https://www.greaterbay-airlines.com' }
+        };
+        const AIRLINE_ORDER = ['CX', 'NH', 'JL', 'UO', 'MM', 'HB'];
+
+        // 2026-05-01 Cathay Asia Miles Japan Zone 2 Chart (one-way per adult)
+        const CABINS = {
+            Y:  { code: 'Y',  name: '經濟',     short: '經濟 13k', milesOW: 13000, taxEst: 420, color: '#0ea5e9' },
+            PY: { code: 'PY', name: '特選經濟', short: '特選 23k', milesOW: 23000, taxEst: 420, color: '#8b5cf6' },
+            J:  { code: 'J',  name: '商務',     short: '商務 33k', milesOW: 33000, taxEst: 420, color: '#006564' },
+            F:  { code: 'F',  name: '頭等',     short: '頭等 50k', milesOW: 50000, taxEst: 420, color: '#b45309' }
+        };
+        const CX_HUBS = ['NRT', 'HND', 'KIX', 'FUK', 'CTS', 'NGO', 'OKA'];
+
+        // ALL 28 AIRPORTS across 8 REGIONS
+        const REGIONS = ['關東', '關西', '北海道', '東北', '中部・北陸', '九州', '沖繩', '中國・四國'];
+        const AIRPORTS = [
+            // 關東 (3)
+            { code: 'NRT', name: '東京成田', en: 'Tokyo Narita', region: '關東', airlines: ['CX', 'NH', 'JL', 'UO', 'HB'], cxDirect: true },
+            { code: 'HND', name: '東京羽田', en: 'Tokyo Haneda', region: '關東', airlines: ['CX', 'NH', 'JL', 'UO'], cxDirect: true },
+            { code: 'IBR', name: '茨城', en: 'Ibaraki', region: '關東', airlines: ['NH', 'JL'], cxDirect: false },
+            // 關西 (3)
+            { code: 'KIX', name: '大阪關西', en: 'Osaka Kansai', region: '關西', airlines: ['CX', 'NH', 'JL', 'UO', 'MM', 'HB'], cxDirect: true },
+            { code: 'ITM', name: '大阪伊丹', en: 'Osaka Itami', region: '關西', airlines: ['NH', 'JL'], cxDirect: false },
+            { code: 'UKB', name: '神戶', en: 'Kobe', region: '關西', airlines: ['NH', 'JL'], cxDirect: false },
+            // 北海道 (4)
+            { code: 'CTS', name: '札幌新千歲', en: 'Sapporo New Chitose', region: '北海道', airlines: ['CX', 'NH', 'JL', 'HB'], cxDirect: true },
+            { code: 'HKD', name: '函館', en: 'Hakodate', region: '北海道', airlines: ['NH', 'JL'], cxDirect: false },
+            { code: 'AKJ', name: '旭川', en: 'Asahikawa', region: '北海道', airlines: ['NH', 'JL'], cxDirect: false },
+            { code: 'OBO', name: '帶廣', en: 'Obihiro', region: '北海道', airlines: ['JL', 'NH'], cxDirect: false },
+            // 東北 (4)
+            { code: 'SDJ', name: '仙台', en: 'Sendai', region: '東北', airlines: ['UO', 'HB', 'NH', 'JL'], cxDirect: false },
+            { code: 'AOJ', name: '青森', en: 'Aomori', region: '東北', airlines: ['JL', 'NH'], cxDirect: false },
+            { code: 'AXT', name: '秋田', en: 'Akita', region: '東北', airlines: ['NH', 'JL'], cxDirect: false },
+            { code: 'HNA', name: '花卷', en: 'Hanamaki', region: '東北', airlines: ['JL'], cxDirect: false },
+            // 中部・北陸 (4)
+            { code: 'NGO', name: '名古屋中部', en: 'Nagoya Chubu', region: '中部・北陸', airlines: ['CX', 'UO', 'NH', 'JL'], cxDirect: true },
+            { code: 'KMQ', name: '小松', en: 'Komatsu', region: '中部・北陸', airlines: ['NH', 'JL'], cxDirect: false },
+            { code: 'KIJ', name: '新潟', en: 'Niigata', region: '中部・北陸', airlines: ['NH', 'JL'], cxDirect: false },
+            { code: 'FSZ', name: '靜岡', en: 'Shizuoka', region: '中部・北陸', airlines: ['UO', 'NH'], cxDirect: false },
+            // 九州 (4)
+            { code: 'FUK', name: '福岡', en: 'Fukuoka', region: '九州', airlines: ['CX', 'UO', 'NH', 'JL'], cxDirect: true },
+            { code: 'KMJ', name: '熊本', en: 'Kumamoto', region: '九州', airlines: ['NH', 'JL'], cxDirect: false },
+            { code: 'KOJ', name: '鹿兒島', en: 'Kagoshima', region: '九州', airlines: ['UO', 'NH', 'JL'], cxDirect: false },
+            { code: 'NGS', name: '長崎', en: 'Nagasaki', region: '九州', airlines: ['NH', 'JL'], cxDirect: false },
+            // 沖繩 (3)
+            { code: 'OKA', name: '沖繩那霸', en: 'Okinawa Naha', region: '沖繩', airlines: ['CX', 'UO', 'MM', 'NH', 'JL'], cxDirect: true },
+            { code: 'ISG', name: '石垣', en: 'Ishigaki', region: '沖繩', airlines: ['UO', 'MM', 'NH'], cxDirect: false },
+            { code: 'MMY', name: '宮古', en: 'Miyako', region: '沖繩', airlines: ['NH', 'JL'], cxDirect: false },
+            // 中國・四國 (3)
+            { code: 'HIJ', name: '廣島', en: 'Hiroshima', region: '中國・四國', airlines: ['UO', 'NH', 'JL'], cxDirect: false },
+            { code: 'TAK', name: '高松', en: 'Takamatsu', region: '中國・四國', airlines: ['UO', 'NH', 'JL'], cxDirect: false },
+            { code: 'MYJ', name: '松山', en: 'Matsuyama', region: '中國・四國', airlines: ['NH', 'JL'], cxDirect: false }
+        ];
+        const AIRPORT_MAP = Object.fromEntries(AIRPORTS.map(a => [a.code, a]));
+
+        const ALL_MONTHS = ['2026 - 12', ...Array.from({ length: 12 }, (_, i) => `2027 - ${i + 1}`)];
+
+        // CASH DEALS (Simulated demo data, strictly 6 airlines)
+        const DEALS = [
+            { id: 'c1', airline: 'UO', dest: 'NRT', flightNo: 'UO624', month: '2027 - 2', dates: '2027 - 2 - 14', dep: '09:15', arr: '14:30', dur: '4h 15m', base: 520, tax: 740, histLow: 1180, avg: 2380, tag: '史低', bigSale: true, promo: 'UOJP2027', countdown: '18h', updatedMins: 8 },
+            { id: 'c2', airline: 'CX', dest: 'NRT', flightNo: 'CX504', month: '2027 - 4', dates: '2027 - 4 - 28', dep: '09:10', arr: '14:25', dur: '4h 15m', base: 1440, tax: 740, histLow: 2080, avg: 3680, tag: 'BIG SALE', bigSale: true, promo: 'CXNRT27', countdown: '1d 4h', updatedMins: 18 },
+            { id: 'c3', airline: 'MM', dest: 'KIX', flightNo: 'MM068', month: '2027 - 1', dates: '2027 - 1 - 19', dep: '01:25', arr: '06:05', dur: '3h 40m', base: 540, tax: 720, histLow: 1160, avg: 2290, tag: 'BIG SALE', bigSale: true, promo: 'PEACH27', countdown: '9h', updatedMins: 32 },
+            { id: 'c4', airline: 'HB', dest: 'KIX', flightNo: 'HB340', month: '2027 - 6', dates: '2027 - 6 - 08', dep: '10:05', arr: '14:50', dur: '3h 45m', base: 680, tax: 720, histLow: 1320, avg: 2450, tag: 'BIG SALE', bigSale: true, promo: 'GBAKIX27', countdown: '2d', updatedMins: 48 },
+            { id: 'c5', airline: 'NH', dest: 'HND', flightNo: 'NH860', month: '2027 - 3', dates: '2027 - 3 - 09', dep: '14:25', arr: '19:15', dur: '3h 50m', base: 1940, tax: 740, histLow: 2580, avg: 4100, tag: '早鳥優惠', bigSale: true, promo: 'ANAHND27', countdown: '3d', updatedMins: 65 },
+            { id: 'c6', airline: 'JL', dest: 'HND', flightNo: 'JL026', month: '2027 - 5', dates: '2027 - 5 - 12', dep: '15:15', arr: '20:25', dur: '4h 10m', base: 2150, tax: 740, histLow: 2790, avg: 4350, tag: 'BIG SALE', bigSale: true, promo: 'JALTW27', countdown: '1d 12h', updatedMins: 80 },
+            { id: 'c7', airline: 'CX', dest: 'CTS', flightNo: 'CX580', month: '2027 - 2', dates: '2027 - 2 - 20', dep: '09:10', arr: '15:10', dur: '5h 00m', base: 2240, tax: 780, histLow: 2880, avg: 4880, tag: 'BIG SALE', bigSale: true, promo: 'CXSNOW27', countdown: '16h', updatedMins: 95 },
+            { id: 'c8', airline: 'UO', dest: 'FUK', flightNo: 'UO638', month: '2027 - 5', dates: '2027 - 5 - 18', dep: '12:40', arr: '17:05', dur: '3h 25m', base: 490, tax: 700, histLow: 1120, avg: 2180, tag: '史低', bigSale: true, promo: 'UOFUK27', countdown: '11h', updatedMins: 110 },
+            { id: 'c9', airline: 'UO', dest: 'OKA', flightNo: 'UO820', month: '2027 - 6', dates: '2027 - 6 - 15', dep: '08:05', arr: '11:35', dur: '2h 30m', base: 420, tax: 660, histLow: 980, avg: 1960, tag: '史低', bigSale: true, promo: 'UOOKA27', countdown: '14h', updatedMins: 130 },
+            { id: 'c10', airline: 'CX', dest: 'KIX', flightNo: 'CX506', month: '2027 - 10', dates: '2027 - 10 - 12', dep: '10:20', arr: '15:10', dur: '3h 50m', base: 1460, tax: 720, histLow: 2060, avg: 3420, tag: '紅葉早鳥', bigSale: false, promo: null, countdown: '4d', updatedMins: 155 },
+            { id: 'c11', airline: 'HB', dest: 'NRT', flightNo: 'HB320', month: '2026 - 12', dates: '2026 - 12 - 28', dep: '09:20', arr: '14:50', dur: '4h 30m', base: 740, tax: 740, histLow: 1380, avg: 2560, tag: '快閃平飛', bigSale: true, promo: 'HBNRT26', countdown: '12h', updatedMins: 170 },
+            { id: 'c12', airline: 'CX', dest: 'NGO', flightNo: 'CX536', month: '2027 - 11', dates: '2027 - 11 - 08', dep: '10:00', arr: '14:40', dur: '3h 40m', base: 1620, tax: 710, histLow: 2180, avg: 3560, tag: '早鳥優惠', bigSale: false, promo: null, countdown: '5d', updatedMins: 210 }
+        ];
+
+        // DEFAULT ASIA MILES FEED (Simulated demo data)
+        const DEFAULT_MILES_FEED = [
+            { id: 'm1', dest: 'HND', month: '2027 - 4', cabin: 'J', status: '剛放位', taxEst: 420, source: '模擬示範', time: '5 分鐘前', note: 'CX548 早機見到 1 位商務艙（模擬）', read: false, bookmarked: false },
+            { id: 'm2', dest: 'NRT', month: '2027 - 2', cabin: 'F', status: '少量餘位', taxEst: 420, source: '模擬示範', time: '22 分鐘前', note: '部分東京長機型 777-300ER 頭等艙（模擬）', read: false, bookmarked: false },
+            { id: 'm3', dest: 'KIX', month: '2027 - 5', cabin: 'Y', status: '有位', taxEst: 410, source: '模擬示範', time: '1 小時前', note: 'CX506 平日早機有多個經濟位（模擬）', read: false, bookmarked: true },
+            { id: 'm4', dest: 'CTS', month: '2027 - 1', cabin: 'PY', status: '剛放位', taxEst: 440, source: '模擬示範', time: '2 小時前', note: '札幌滑雪季特選經濟放出 1 位（模擬）', read: true, bookmarked: false },
+            { id: 'm5', dest: 'FUK', month: '2027 - 10', cabin: 'J', status: '少量餘位', taxEst: 400, source: '模擬示範', time: '4 小時前', note: '秋季九州商務艙單程（模擬）', read: true, bookmarked: false },
+            { id: 'm6', dest: 'OKA', month: '2027 - 7', cabin: 'Y', status: '有位', taxEst: 380, source: '模擬示範', time: '6 小時前', note: '暑期沖繩直航經濟位（模擬）', read: true, bookmarked: false },
+            { id: 'm7', dest: 'NGO', month: '2027 - 11', cabin: 'J', status: '候補/暫無', taxEst: 410, source: '模擬示範', time: '昨日', note: '紅葉旺季暫需候補（模擬）', read: true, bookmarked: false }
+        ];
+
+        // ---------- LOCAL STORAGE ----------
+        const KEYS = {
+            bookmarks: 'jp_radar_v3_bookmarks',
+            alerts: 'jp_radar_v3_alerts',
+            milesFeed: 'jp_radar_v3_miles_feed',
+            gasUrl: 'jp_radar_v3_gas_url',
+            browserNotif: 'jp_radar_v3_browser_notif'
+        };
+
+        function lsGet(k, fallback) {
+            try {
+                const raw = localStorage.getItem(k);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch { return fallback; }
+        }
+        function lsSet(k, v) {
+            try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+        }
+
+        const DEFAULT_CASH_ALERTS = [
+            { id: 101, dest: 'NRT', airlines: ['CX', 'UO'], tripType: '來回', includeLuggage: true, targetPrice: 2300, active: true, currentSimPrice: 2020, note: '東京春初追蹤' },
+            { id: 102, dest: 'KIX', airlines: ['MM', 'HB'], tripType: '來回', includeLuggage: false, targetPrice: 1350, active: true, currentSimPrice: 1260, note: '大阪快閃' }
+        ];
+
+        const state = {
+            activeTab: 'home',
+            tripMode: 'roundtrip',
+            homeDest: 'ALL',
+            homeMonth: '全部月份',
+            homeAirline: 'ALL',
+            sortBy: 'price',
+            // Airports tab
+            airportDirRegion: '全部',
+            cxDirectOnly: false,
+            pickerTarget: 'home',
+            // Detail modal
+            activeDetailId: null,
+            // Miles tab
+            milesSubTab: 'feed',
+            milesDir: 'oneway',
+            milesRoute: 'ALL',
+            milesCabin: 'ALL',
+            milesStatus: 'ALL',
+            hmRoute: 'NRT',
+            mcDir: 'oneway',
+            // Radar tab
+            radarDest: 'NRT',
+            radarGroup: 'LCC',
+            radarAirlines: new Set(['UO', 'MM', 'HB']),
+            radarMonth: '2027 - 2',
+            radarDay: 10,
+            radarTarget: 2000,
+            // Persisted
+            bookmarks: new Set(lsGet(KEYS.bookmarks, ['c1', 'c2'])),
+            cashAlerts: lsGet(KEYS.alerts, DEFAULT_CASH_ALERTS),
+            milesFeed: lsGet(KEYS.milesFeed, DEFAULT_MILES_FEED),
+            gasUrl: lsGet(KEYS.gasUrl, ''),
+            browserNotif: lsGet(KEYS.browserNotif, false),
+            lastPushAction: null
+        };
+
+        // ---------- HELPERS ----------
+        function dealTotal(deal, mode = state.tripMode) {
+            return Math.round((deal.base + deal.tax) * (mode === 'oneway' ? 0.55 : 1));
+        }
+        function dealDropPct(deal) {
+            return Math.max(5, Math.round((1 - (deal.base + deal.tax) / deal.avg) * 100));
+        }
+        function airlineBadgeHTML(code, size = 'sm') {
+            const a = AIRLINES[code];
+            const cls = size === 'lg' ? 'w-9 h-9 text-xs' : 'w-6 h-6 text-[9px]';
+            return `<span class="${cls} rounded-full inline-flex items-center justify-center font-black shrink-0" style="background:${a.badgeBg};color:${a.badgeText}">${a.code}</span>`;
+        }
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+        function updateBadges() {
+            const unreadMiles = state.milesFeed.filter(m => !m.read && m.status !== '候補/暫無').length;
+            const milesBadge = document.getElementById('nav-miles-badge');
+            const bellBadge = document.getElementById('bell-badge');
+            const alertDot = document.getElementById('nav-alert-dot');
+            if (unreadMiles > 0) {
+                milesBadge.textContent = unreadMiles;
+                milesBadge.classList.remove('hidden');
+                bellBadge.textContent = unreadMiles;
+                bellBadge.classList.remove('hidden');
+                alertDot.classList.remove('hidden');
+            } else {
+                milesBadge.classList.add('hidden');
+                bellBadge.classList.add('hidden');
+                alertDot.classList.add('hidden');
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        function getAirportInfo(code) {
+            return AIRPORT_MAP[code] || { code, name: code, en: code, region: '', airlines: [], cxDirect: false };
+        }
+        function getCabinInfo(code) {
+            return CABINS[code] || CABINS.Y;
+        }
+        let pushBannerTimer = null;
+        function firePushBanner(title, body, icon, action) {
+            state.lastPushAction = action;
+            document.getElementById('push-title').textContent = title;
+            document.getElementById('push-body').textContent = body;
+            document.getElementById('push-icon').textContent = icon;
+            const el = document.getElementById('push-banner');
+            el.classList.remove('hidden', 'animate-push-banner');
+            void el.offsetWidth;
+            el.classList.add('animate-push-banner');
+            clearTimeout(pushBannerTimer);
+            pushBannerTimer = setTimeout(() => {
+                el.classList.add('hidden');
+                el.classList.remove('animate-push-banner');
+            }, 5250);
+
+            // Optional browser Notification API
+            if (state.browserNotif && 'Notification' in window && Notification.permission === 'granted') {
+                try { new Notification(title, { body }); } catch {}
+            }
+        }
+        function onPushBannerClick() {
+            clearTimeout(pushBannerTimer);
+            const el = document.getElementById('push-banner');
+            el.classList.add('hidden');
+            el.classList.remove('animate-push-banner');
+            if (state.lastPushAction === 'miles') switchTab('miles');
+            else if (state.lastPushAction === 'cash') openDetailModal('c2');
+        }
+
+        // ---------- TAB SWITCH ----------
+        function switchTab(tab) {
+            state.activeTab = tab;
+            ['home', 'airports', 'miles', 'radar', 'alerts'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`nav-${t}`);
+                btn.classList.toggle('text-obsidian', t === tab);
+                btn.classList.toggle('text-obsidian/40', t !== tab);
+            });
+            document.getElementById('radar-sticky-bar').classList.toggle('hidden', tab !== 'radar');
+            document.getElementById('main-scroll').scrollTop = 0;
+
+            if (tab === 'home') renderHome();
+            if (tab === 'airports') renderAirportDirectory();
+            if (tab === 'miles') renderMilesTab();
+            if (tab === 'radar') renderRadar();
+            if (tab === 'alerts') renderAlertsTab();
+            updateBadges();
+        }
+
+        // ---------- TAB 1: HOME ----------
+        function setTripMode(mode) {
+            state.tripMode = mode;
+            ['roundtrip', 'oneway', 'saved'].forEach(m => {
+                document.getElementById(`pill-${m}`).className = m === mode
+                    ? 'py-2 text-xs font-extrabold rounded-full transition-all bg-obsidian text-white shadow-sm'
+                    : 'py-2 text-xs font-extrabold rounded-full transition-all text-obsidian/60 hover:text-obsidian';
+            });
+            renderHomeDeals();
+        }
+        function setSort(k) {
+            state.sortBy = k;
+            ['price', 'drop', 'latest'].forEach(s => {
+                document.getElementById(`sort-${s}`).className = s === k
+                    ? 'px-2.5 py-1 rounded-full bg-obsidian text-mintNeon transition'
+                    : 'px-2.5 py-1 rounded-full text-obsidian/55 hover:text-obsidian transition';
+            });
+            renderHomeDeals();
+        }
+        function renderHome() {
+            document.getElementById('saved-count-pill').textContent = state.bookmarks.size;
+            document.getElementById('home-dest-label').textContent = state.homeDest === 'ALL'
+                ? '全日本 (28 航點)'
+                : `${state.homeDest} ${AIRPORT_MAP[state.homeDest].name}`;
+
+            // Months
+            const mList = ['全部月份', ...ALL_MONTHS];
+            document.getElementById('home-month-strip').innerHTML = mList.map(m => {
+                const active = state.homeMonth === m;
+                const disp = m === '全部月份' ? '全部' : m;
+                return `<button onclick="state.homeMonth='${m}'; renderHome();" class="shrink-0 px-3 py-2 rounded-2xl text-[11px] font-black tabular-nums transition ${active ? 'bg-white shadow-pill border border-obsidian/10 text-obsidian' : 'bg-white/50 text-obsidian/60 hover:bg-white/80'}">${disp}</button>`;
+            }).join('');
+
+            // 6 Airlines
+            const chips = [{ code: 'ALL', label: '全部航空' }, ...AIRLINE_ORDER.map(c => ({ code: c, label: AIRLINES[c].short }))];
+            document.getElementById('home-airline-chips').innerHTML = chips.map(ch => {
+                const active = state.homeAirline === ch.code;
+                return `<button onclick="state.homeAirline='${ch.code}'; renderHome();" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1.5 transition ${active ? 'bg-obsidian text-mintNeon shadow-sm' : 'bg-white text-obsidian/75 border border-obsidian/5'}">
+                    ${ch.code !== 'ALL' ? `<span class="w-2.5 h-2.5 rounded-full" style="background:${AIRLINES[ch.code].badgeBg}"></span>` : ''}${ch.label}
+                </button>`;
+            }).join('');
+
+            renderHomeDeals();
+        }
+        function renderHomeDeals() {
+            document.getElementById('saved-count-pill').textContent = state.bookmarks.size;
+            let list = DEALS.filter(d => {
+                if (state.tripMode === 'saved' && !state.bookmarks.has(d.id)) return false;
+                if (state.homeDest !== 'ALL' && d.dest !== state.homeDest) return false;
+                if (state.homeMonth !== '全部月份' && d.month !== state.homeMonth) return false;
+                if (state.homeAirline !== 'ALL' && d.airline !== state.homeAirline) return false;
+                return true;
+            });
+            if (state.sortBy === 'price') list.sort((a, b) => dealTotal(a) - dealTotal(b));
+            if (state.sortBy === 'drop') list.sort((a, b) => dealDropPct(b) - dealDropPct(a));
+            if (state.sortBy === 'latest') list.sort((a, b) => a.updatedMins - b.updatedMins);
+
+            document.getElementById('home-result-count').textContent = list.length;
+            const feat = document.getElementById('featured-dark-slot');
+            const out = document.getElementById('home-deals-list');
+
+            if (list.length === 0) {
+                feat.innerHTML = '';
+                out.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center shadow-card"><p class="text-sm font-black text-obsidian mb-1">暫未有相符的模擬優惠</p><button onclick="state.homeDest='ALL';state.homeMonth='全部月份';state.homeAirline='ALL';setTripMode('roundtrip');renderHome();" class="mt-2 bg-mintNeon text-obsidian text-xs font-black px-4 py-2 rounded-xl">重設篩選</button></div>`;
+                return;
+            }
+
+            const top = list[0], ta = AIRLINES[top.airline], tap = AIRPORT_MAP[top.dest];
+            const tPrice = dealTotal(top), tOrig = Math.round(top.avg * (state.tripMode === 'oneway' ? 0.55 : 1));
+            feat.innerHTML = `
+                <div onclick="openDetailModal('${top.id}')" class="bg-obsidian text-white rounded-[28px] p-4 shadow-xl cursor-pointer border border-mintNeon/20 active:scale-[0.99] transition">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            ${airlineBadgeHTML(top.airline)}
+                            <span class="text-xs font-extrabold">${ta.name}</span>
+                            <span class="text-[9px] font-black bg-mintNeon/20 text-mintNeon px-2 py-0.5 rounded-full">${top.tag}</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-mintNeon">剩餘 ${top.countdown}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] font-bold text-white/60">
+                        <span>HKG 香港</span>
+                        <span class="text-mintNeon text-[10px]">${top.dur}</span>
+                        <span>${top.dest} ${tap.name}</span>
+                    </div>
+                    <div class="flex items-center gap-2 my-2">
+                        <span class="w-2.5 h-2.5 rounded-full border-2 border-mintNeon shrink-0"></span>
+                        <div class="flex-1 border-t-2 border-dashed border-mintNeon/45 flex items-center justify-center"><span class="bg-obsidian px-2 text-mintNeon text-xs">✈</span></div>
+                        <span class="w-2.5 h-2.5 rounded-full bg-mintNeon shrink-0"></span>
+                    </div>
+                    <div class="bg-obsidianCard rounded-2xl p-3 mt-2 flex items-center justify-between border border-mintNeon/15">
+                        <div>
+                            <p class="text-[10px] font-bold text-white/55 tabular-nums">${top.dates}</p>
+                            <p class="text-[11px] font-extrabold text-mintNeon mt-0.5">${ta.baggageIncluded ? '包23kg' : '淨機票'} • -${dealDropPct(top)}%</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-white/40 line-through tabular-nums">HK$${tOrig.toLocaleString()}</p>
+                            <p class="text-[22px] font-black text-white tabular-nums leading-none">HK$${tPrice.toLocaleString()}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            out.innerHTML = list.slice(1).map(d => {
+                const a = AIRLINES[d.airline], ap = AIRPORT_MAP[d.dest];
+                const saved = state.bookmarks.has(d.id);
+                return `
+                    <div onclick="openDetailModal('${d.id}')" class="bg-white rounded-[24px] p-4 shadow-card border border-obsidian/[0.04] cursor-pointer hover:border-mintNeon transition active:scale-[0.99]">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                ${airlineBadgeHTML(d.airline)}
+                                <span class="text-xs font-extrabold text-obsidian">${a.short}</span>
+                                <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${d.bigSale ? 'bg-obsidian text-mintNeon' : 'bg-mintTop text-obsidian'}">${d.tag}</span>
+                            </div>
+                            <button onclick="event.stopPropagation(); toggleBookmark('${d.id}')" class="p-1">
+                                <svg class="w-4 h-4" fill="${saved ? '#ef4444' : 'none'}" stroke="${saved ? '#ef4444' : '#9ca3af'}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[15px] font-black text-obsidian">HKG ✈ ${d.dest} <span class="text-xs font-bold text-obsidian/65">${ap.name}</span></p>
+                                <p class="text-[10px] font-bold text-obsidian/45 mt-0.5 tabular-nums">${d.dates} • ${a.baggageIncluded ? '包23kg' : '淨機票'}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[9px] font-black text-emerald-700 bg-mintTop px-1.5 py-0.5 rounded">-${dealDropPct(d)}%</span>
+                                <p class="text-xl font-black text-obsidian tabular-nums mt-0.5">HK$${dealTotal(d).toLocaleString()}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function toggleBookmark(id) {
+            if (state.bookmarks.has(id)) { state.bookmarks.delete(id); showToast('已移除收藏'); }
+            else { state.bookmarks.add(id); showToast('已收藏呢個優惠'); }
+            lsSet(KEYS.bookmarks, [...state.bookmarks]);
+            renderHomeDeals();
+            updateBookmarkBtn();
+        }
+
+        // ---------- DETAIL BOARDING PASS MODAL ----------
+        function openDetailModal(id) {
+            const d = DEALS.find(x => x.id === id) || DEALS[0];
+            state.activeDetailId = d.id;
+            const a = AIRLINES[d.airline], ap = AIRPORT_MAP[d.dest], total = d.base + d.tax;
+            document.getElementById('dm-meta').textContent = `模擬示範數據 • 剩餘 ${d.countdown}`;
+            document.getElementById('dm-route-title').textContent = `HKG 香港 — ${d.dest} ${ap.name}`;
+            const b = document.getElementById('dm-airline-badge');
+            b.textContent = a.code; b.style.background = a.badgeBg; b.style.color = a.badgeText;
+            document.getElementById('dm-airline-name').textContent = a.name;
+            document.getElementById('dm-flight-code').textContent = d.flightNo;
+            document.getElementById('dm-status-tag').textContent = d.tag;
+            document.getElementById('dm-dep-time').textContent = d.dep;
+            document.getElementById('dm-duration').textContent = d.dur;
+            document.getElementById('dm-arr-time').textContent = d.arr;
+            document.getElementById('dm-dest-code').textContent = d.dest;
+            document.getElementById('dm-dest-name').textContent = ap.name;
+            document.getElementById('dm-date-range').textContent = d.dates;
+            document.getElementById('dm-fare-note').textContent = `來回 • ${a.baggageIncluded ? '包23kg' : '淨機票'}`;
+            document.getElementById('dm-drop-badge').textContent = `比平日平 ${dealDropPct(d)}%`;
+            document.getElementById('dm-low-hist').textContent = `HK$${d.histLow.toLocaleString()}`;
+            document.getElementById('dm-now-hist').textContent = `HK$${total.toLocaleString()}`;
+            document.getElementById('dm-avg-hist').textContent = `HK$${d.avg.toLocaleString()}`;
+            document.getElementById('dm-gauge-fill').style.width = `${Math.max(15, Math.min(92, Math.round(total / d.avg * 100)))}%`;
+
+            const pBox = document.getElementById('dm-promo-box');
+            if (d.promo) { document.getElementById('dm-promo-code').textContent = d.promo; pBox.classList.remove('hidden'); }
+            else pBox.classList.add('hidden');
+
+            document.getElementById('dm-official-link').href = a.url;
+            const widths = [2,1,3,1,2,1,1,3,2,1,2,3,1,1,2,1,3,1,2,1,2,3,1,1,2,2,1,3,1,2];
+            document.getElementById('dm-barcode').innerHTML = widths.map(w => `<div class="bg-obsidian h-full" style="width:${w*2}px"></div>`).join('');
+
+            updateBookmarkBtn();
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+        function updateBookmarkBtn() {
+            const saved = state.bookmarks.has(state.activeDetailId);
+            document.getElementById('detail-bookmark-btn').innerHTML = `<svg class="w-5 h-5" fill="${saved ? '#6ee799' : 'none'}" stroke="${saved ? '#6ee799' : 'currentColor'}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>`;
+        }
+        function toggleBookmarkCurrent() { if (state.activeDetailId) toggleBookmark(state.activeDetailId); }
+        function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+        function copyPromoCode() {
+            const code = document.getElementById('dm-promo-code').textContent;
+            const fallbackCopy = () => {
+                const inp = document.createElement('input');
+                inp.value = code;
+                inp.setAttribute('readonly', '');
+                inp.style.position = 'fixed';
+                inp.style.opacity = '0';
+                document.body.appendChild(inp);
+                inp.select();
+                try { document.execCommand('copy'); } catch {}
+                document.body.removeChild(inp);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(fallbackCopy).finally(() => showToast(`已複製優惠碼：${code}`));
+            } else {
+                fallbackCopy();
+                showToast(`已複製優惠碼：${code}`);
+            }
+        }
+        function compareDealWithMiles() {
+            const d = DEALS.find(x => x.id === state.activeDetailId);
+            closeDetailModal();
+            state.milesSubTab = 'calc';
+            if (d) {
+                if (CX_HUBS.includes(d.dest)) document.getElementById('mc-route').value = d.dest;
+                const clampedCash = Math.min(28000, Math.max(1000, Math.round((d.base + d.tax) / 100) * 100));
+                const clampedTax = Math.min(2400, Math.max(200, Math.round(d.tax / 20) * 20));
+                document.getElementById('mc-cash-input').value = clampedCash;
+                document.getElementById('mc-tax-input').value = clampedTax;
+            }
+            setMcDir('roundtrip');
+            switchTab('miles');
+        }
+
+        // ---------- TAB 2: AIRPORTS (28) ----------
+        function toggleCxDirectFilter() {
+            state.cxDirectOnly = !state.cxDirectOnly;
+            const btn = document.getElementById('cx-direct-toggle');
+            btn.className = state.cxDirectOnly
+                ? 'px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-[#006564] text-white shadow-sm flex items-center gap-1.5 transition'
+                : 'px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-white text-obsidian border border-obsidian/10 shadow-sm flex items-center gap-1.5 transition';
+            renderAirportDirectory();
+        }
+        function renderAirportDirectory() {
+            document.getElementById('region-filter-chips').innerHTML = ['全部', ...REGIONS].map(r =>
+                `<button onclick="state.airportDirRegion='${r}'; renderAirportDirectory();" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold transition ${state.airportDirRegion===r ? 'bg-obsidian text-mintNeon' : 'bg-white text-obsidian/70 border border-obsidian/5'}">${r}</button>`
+            ).join('');
+
+            const q = (document.getElementById('airport-dir-search').value || '').trim().toLowerCase();
+            const list = AIRPORTS.filter(ap => {
+                if (state.cxDirectOnly && !ap.cxDirect) return false;
+                if (state.airportDirRegion !== '全部' && ap.region !== state.airportDirRegion) return false;
+                if (!q) return true;
+                return ap.name.toLowerCase().includes(q) || ap.en.toLowerCase().includes(q) || ap.code.toLowerCase().includes(q) || ap.region.toLowerCase().includes(q);
+            });
+
+            const out = document.getElementById('airport-dir-list');
+            if (!list.length) {
+                out.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs font-bold text-obsidian/50">找不到相符機場</div>`;
+                return;
+            }
+            const grouped = {};
+            list.forEach(ap => { (grouped[ap.region] = grouped[ap.region] || []).push(ap); });
+
+            out.innerHTML = Object.entries(grouped).map(([reg, aps]) => `
+                <div>
+                    <div class="flex items-center justify-between px-1 mb-2">
+                        <h3 class="text-xs font-black text-obsidian/70">${reg}</h3>
+                        <span class="text-[10px] font-bold text-obsidian/40">${aps.length} 機場</span>
+                    </div>
+                    <div class="space-y-2">
+                        ${aps.map(ap => {
+                            const deals = DEALS.filter(d => d.dest === ap.code);
+                            const minP = deals.length ? Math.min(...deals.map(d => d.base + d.tax)) : 2480;
+                            return `
+                                <div onclick="state.homeDest='${ap.code}'; switchTab('home');" class="bg-white rounded-2xl p-3.5 shadow-card border border-obsidian/[0.04] cursor-pointer hover:border-mintNeon transition flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-sm font-black text-obsidian">${ap.code}</span>
+                                            <span class="text-sm font-bold text-obsidian truncate">${ap.name}</span>
+                                            ${ap.cxDirect ? `<span class="text-[9px] font-black bg-[#006564]/10 text-[#006564] px-1.5 py-0.5 rounded">國泰直航</span>` : ''}
+                                        </div>
+                                        <p class="text-[10px] text-obsidian/45 mt-0.5">${ap.en}</p>
+                                        <div class="flex flex-wrap gap-1 mt-1.5">
+                                            ${ap.airlines.map(c => `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full text-white" style="background:${AIRLINES[c].badgeBg}">${c}</span>`).join('')}
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0 flex flex-col items-end gap-1.5">
+                                        <div>
+                                            <p class="text-[9px] font-bold text-obsidian/40">模擬來回低至</p>
+                                            <p class="text-base font-black text-obsidian tabular-nums">HK$${minP.toLocaleString()}</p>
+                                        </div>
+                                        ${ap.cxDirect ? `<button onclick="event.stopPropagation(); jumpToMilesRoute('${ap.code}')" class="text-[10px] font-black bg-mintTop hover:bg-mintNeon text-obsidian px-2.5 py-1 rounded-xl transition">13,000 里起</button>` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        function jumpToMilesRoute(code) {
+            state.milesSubTab = 'feed';
+            state.milesRoute = code;
+            switchTab('miles');
+        }
+
+        // ---------- TAB 3: 里數近況 (ASIA MILES) ----------
+        function setMilesSubTab(st) {
+            state.milesSubTab = st;
+            ['feed', 'heatmap', 'calc', 'sync'].forEach(s => {
+                document.getElementById(`miles-view-${s}`).classList.toggle('hidden', s !== st);
+                document.getElementById(`msub-${s}`).className = s === st
+                    ? 'py-2 text-[11px] font-extrabold rounded-xl bg-obsidian text-mintNeon transition'
+                    : 'py-2 text-[11px] font-extrabold rounded-xl text-obsidian/60 hover:text-obsidian transition';
+            });
+            if (st === 'feed') renderMilesFeed();
+            if (st === 'heatmap') renderMilesHeatmap();
+            if (st === 'calc') recalcMilesValue();
+            if (st === 'sync') renderMilesSync();
+        }
+        function setMilesDir(dir) {
+            state.milesDir = dir;
+            document.getElementById('mdir-ow').className = dir === 'oneway' ? 'px-3 py-1.5 rounded-full bg-obsidian text-mintNeon transition' : 'px-3 py-1.5 rounded-full text-obsidian/55 transition';
+            document.getElementById('mdir-rt').className = dir === 'roundtrip' ? 'px-3 py-1.5 rounded-full bg-obsidian text-mintNeon transition' : 'px-3 py-1.5 rounded-full text-obsidian/55 transition';
+            renderMilesFeed();
+        }
+        function renderMilesTab() {
+            const just = state.milesFeed.filter(m => m.status === '剛放位').length;
+            const avail = state.milesFeed.filter(m => m.status === '有位' || m.status === '少量餘位').length;
+            document.getElementById('ms-just').textContent = just;
+            document.getElementById('ms-avail').textContent = avail;
+            document.getElementById('ms-mode').textContent = state.gasUrl ? 'Sheet 同步' : '模擬示範';
+
+            const unread = state.milesFeed.find(m => !m.read && m.status !== '候補/暫無');
+            const banner = document.getElementById('miles-inapp-banner');
+            if (unread) {
+                const ap = getAirportInfo(unread.dest), cb = getCabinInfo(unread.cabin);
+                document.getElementById('miles-banner-text').textContent = `最新放位提示：CX ${ap.name} ${unread.dest} ${cb.name}艙 ${cb.milesOW.toLocaleString()} 里 (${unread.source})`;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+            setMilesSubTab(state.milesSubTab);
+        }
+        function markAllMilesRead() {
+            state.milesFeed.forEach(m => m.read = true);
+            lsSet(KEYS.milesFeed, state.milesFeed);
+            renderMilesTab();
+            updateBadges();
+            showToast('已標記全部里數提示為已讀');
+        }
+        function jumpToLatestUnreadMiles() {
+            setMilesSubTab('feed');
+            state.milesRoute = 'ALL';
+            state.milesCabin = 'ALL';
+            state.milesStatus = 'ALL';
+            renderMilesFeed();
+        }
+        function renderMilesFeed() {
+            // Route Chips
+            document.getElementById('miles-route-chips').innerHTML = ['ALL', ...CX_HUBS].map(r =>
+                `<button onclick="state.milesRoute='${r}'; renderMilesFeed();" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold transition ${state.milesRoute===r ? 'bg-[#006564] text-white' : 'bg-white text-obsidian/70 border border-obsidian/5'}">${r==='ALL'?'全部航點':r}</button>`
+            ).join('');
+            // Cabin Chips
+            document.getElementById('miles-cabin-chips').innerHTML = ['ALL', 'Y', 'PY', 'J', 'F'].map(c =>
+                `<button onclick="state.milesCabin='${c}'; renderMilesFeed();" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold transition ${state.milesCabin===c ? 'bg-obsidian text-mintNeon' : 'bg-white text-obsidian/70 border border-obsidian/5'}">${c==='ALL'?'全部艙等':CABINS[c].short}</button>`
+            ).join('');
+            // Status Chips
+            document.getElementById('miles-status-chips').innerHTML = ['ALL', '剛放位', '有位', '少量餘位', '候補/暫無'].map(s =>
+                `<button onclick="state.milesStatus='${s}'; renderMilesFeed();" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold transition ${state.milesStatus===s ? 'bg-mintNeon text-obsidian' : 'bg-white text-obsidian/70 border border-obsidian/5'}">${s==='ALL'?'全部狀態':s}</button>`
+            ).join('');
+
+            const mult = state.milesDir === 'roundtrip' ? 2 : 1;
+            const items = state.milesFeed.filter(m => {
+                if (state.milesRoute !== 'ALL' && m.dest !== state.milesRoute) return false;
+                if (state.milesCabin !== 'ALL' && m.cabin !== state.milesCabin) return false;
+                if (state.milesStatus !== 'ALL' && m.status !== state.milesStatus) return false;
+                return true;
+            });
+
+            const out = document.getElementById('miles-feed-list');
+            if (!items.length) {
+                out.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs font-bold text-obsidian/50">沒有符合條件的里數近況紀錄</div>`;
+                return;
+            }
+            out.innerHTML = items.map(m => {
+                const ap = getAirportInfo(m.dest);
+                const cb = getCabinInfo(m.cabin);
+                const miles = cb.milesOW * mult;
+                const tax = (Number(m.taxEst) || cb.taxEst) * mult;
+                const isHot = m.status === '剛放位';
+                const statusBadge = isHot
+                    ? 'bg-mintNeon text-obsidian'
+                    : (m.status === '候補/暫無' ? 'bg-gray-200 text-gray-600' : 'bg-amber-100 text-amber-800');
+                const safeId = escapeHTML(m.id);
+                const safeDest = escapeHTML(m.dest);
+                const safeApName = escapeHTML(ap.name);
+                const safeStatus = escapeHTML(m.status);
+                const safeSource = escapeHTML(m.source);
+                const safeTime = escapeHTML(m.time);
+                const safeMonth = escapeHTML(m.month);
+                const safeNote = escapeHTML(m.note);
+                return `
+                    <div class="rounded-[24px] p-4 shadow-card border ${!m.read && isHot ? 'bg-obsidian text-white border-mintNeon/40' : 'bg-white text-obsidian border-obsidian/[0.05]'}">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[9px] font-black px-2 py-0.5 rounded-full text-white" style="background:${cb.color}">${cb.name}</span>
+                                <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${statusBadge}">${safeStatus}</span>
+                                <span class="text-[9px] font-bold opacity-60">${safeSource}</span>
+                            </div>
+                            <span class="text-[10px] font-bold opacity-55">${safeTime}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[15px] font-black">HKG ✈ ${safeDest} ${safeApName}</p>
+                                <p class="text-[11px] font-bold opacity-65 mt-0.5 tabular-nums">出發月：${safeMonth}</p>
+                            </div>
+                            <div class="text-right tabular-nums">
+                                <p class="text-lg font-black ${!m.read && isHot ? 'text-mintNeon' : 'text-[#006564]'}">${miles.toLocaleString()} <span class="text-[10px]">里</span></p>
+                                <p class="text-[10px] opacity-60">約 HK$${tax.toLocaleString()} 稅</p>
+                            </div>
+                        </div>
+                        ${safeNote ? `<p class="text-[11px] opacity-75 mt-2 bg-black/5 rounded-xl px-2.5 py-1.5">${safeNote}</p>` : ''}
+                        <div class="flex flex-wrap gap-1.5 mt-3">
+                            <a href="${CX_AWARD_URL}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-black px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-mintNeon text-obsidian' : 'bg-obsidian text-mintNeon'}">國泰查位 ↗</a>
+                            <a href="${SEATS_AERO_URL}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-white/15 text-white' : 'bg-offWhite text-obsidian'}">Seats.aero ↗</a>
+                            <button onclick="openGmailModal('${safeId}')" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-white/15 text-white' : 'bg-offWhite text-obsidian'}">Gmail 預覽</button>
+                            <button onclick="toggleMilesRead('${safeId}')" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-white/15 text-white' : 'bg-offWhite text-obsidian'}">${m.read ? '已讀' : '標已讀'}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function toggleMilesRead(id) {
+            const m = state.milesFeed.find(x => x.id === id);
+            if (m) m.read = !m.read;
+            lsSet(KEYS.milesFeed, state.milesFeed);
+            renderMilesTab();
+            updateBadges();
+        }
+        function openGmailModal(id) {
+            const m = state.milesFeed.find(x => x.id === id);
+            if (!m) return;
+            const ap = getAirportInfo(m.dest), cb = getCabinInfo(m.cabin);
+            document.getElementById('gm-subject').textContent = `CX ${ap.name} ${cb.name}艙 ${cb.milesOW.toLocaleString()} 里`;
+            document.getElementById('gm-body').innerHTML = `
+                <p>你好！<b>日本機票雷達</b> 偵測到以下模擬放位近況：</p>
+                <div class="bg-offWhite rounded-2xl p-3 space-y-1.5 tabular-nums">
+                    <div class="flex justify-between"><span class="text-obsidian/55">航線</span><span class="font-black">HKG → ${escapeHTML(m.dest)} (${escapeHTML(ap.name)})</span></div>
+                    <div class="flex justify-between"><span class="text-obsidian/55">出發月份</span><span class="font-black">${escapeHTML(m.month)}</span></div>
+                    <div class="flex justify-between"><span class="text-obsidian/55">艙等 / 狀態</span><span class="font-black">${escapeHTML(cb.name)} • ${escapeHTML(m.status)}</span></div>
+                    <div class="flex justify-between"><span class="text-obsidian/55">所需里數 (1位單程)</span><span class="font-black text-[#006564]">${cb.milesOW.toLocaleString()} 里</span></div>
+                    <div class="flex justify-between"><span class="text-obsidian/55">估算稅項及燃油</span><span class="font-bold">約 HK$${Number(m.taxEst || cb.taxEst).toLocaleString()}</span></div>
+                </div>
+                <a href="${CX_AWARD_URL}" target="_blank" rel="noopener noreferrer" class="block text-center bg-obsidian text-mintNeon font-black py-3 rounded-xl">前往國泰官網即時查位 ↗</a>
+            `;
+            document.getElementById('gmail-modal').classList.remove('hidden');
+        }
+        function closeGmailModal() { document.getElementById('gmail-modal').classList.add('hidden'); }
+
+        // Manual Add Miles Modal
+        function openAddMilesModal() {
+            document.getElementById('am-month').innerHTML = ALL_MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
+            document.getElementById('am-note').value = '';
+            document.getElementById('add-miles-modal').classList.remove('hidden');
+        }
+        function closeAddMilesModal() { document.getElementById('add-miles-modal').classList.add('hidden'); }
+        function submitManualMiles() {
+            const dest = document.getElementById('am-dest').value;
+            const month = document.getElementById('am-month').value;
+            const cabin = document.getElementById('am-cabin').value;
+            const status = document.getElementById('am-status').value;
+            const note = document.getElementById('am-note').value.trim();
+            const entry = {
+                id: 'u' + Date.now(), dest, month, cabin, status,
+                taxEst: 420, source: '手動新增', time: '剛剛', note, read: false, bookmarked: false
+            };
+            state.milesFeed.unshift(entry);
+            lsSet(KEYS.milesFeed, state.milesFeed);
+            closeAddMilesModal();
+            state.milesSubTab = 'feed';
+            renderMilesTab();
+            updateBadges();
+            firePushBanner('已新增里數放位近況', `CX ${dest} ${CABINS[cabin].name}艙 ${CABINS[cabin].milesOW.toLocaleString()} 里 (${status})`, '★', 'miles');
+        }
+
+        // Sub-tab B: Heatmap (12 months x 4 cabins)
+        function getPeakTag(m) {
+            if (m.endsWith('- 3') || m.endsWith('- 4')) return '櫻花/復活';
+            if (m.endsWith('- 5')) return '黃金週';
+            if (m.endsWith('- 7') || m.endsWith('- 8')) return '暑假';
+            if (m.endsWith('- 11')) return '紅葉';
+            if (m.endsWith('- 1') || m.endsWith('- 12')) return '滑雪/聖誕';
+            return '';
+        }
+        function renderMilesHeatmap() {
+            document.getElementById('hm-route-chips').innerHTML = CX_HUBS.map(r =>
+                `<button onclick="state.hmRoute='${r}'; renderMilesHeatmap();" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold transition ${state.hmRoute===r ? 'bg-obsidian text-mintNeon' : 'bg-offWhite text-obsidian/70'}">${r} ${AIRPORT_MAP[r].name.slice(0,2)}</button>`
+            ).join('');
+
+            const isTokyo = state.hmRoute === 'NRT' || state.hmRoute === 'HND';
+            document.getElementById('miles-heatmap-rows').innerHTML = ALL_MONTHS.map((m, idx) => {
+                const peak = getPeakTag(m);
+                const cells = ['Y', 'PY', 'J', 'F'].map((c, ci) => {
+                    if (c === 'F' && !isTokyo) return `<div class="h-8 rounded-lg bg-gray-100 text-gray-400 text-[9px] font-bold flex items-center justify-center">—</div>`;
+                    const seed = (idx * 5 + ci * 7 + state.hmRoute.charCodeAt(0)) % 10;
+                    const lv = peak && seed > 3 ? 'peak' : (seed <= 3 ? 'open' : (seed <= 6 ? 'low' : 'none'));
+                    const cls = lv === 'open' ? 'bg-mintNeon text-obsidian' : (lv === 'low' ? 'bg-amber-200 text-amber-900' : (lv === 'peak' ? 'bg-hatched text-obsidian/55' : 'bg-gray-100 text-gray-400'));
+                    const txt = lv === 'open' ? '充足' : (lv === 'low' ? '少量' : (lv === 'peak' ? '旺季' : '候補'));
+                    return `<button onclick="showHmDetail('${m}','${c}','${txt}')" class="h-8 rounded-lg text-[10px] font-black transition active:scale-95 ${cls}">${txt}</button>`;
+                }).join('');
+                return `
+                    <div class="grid grid-cols-5 gap-1 items-center">
+                        <div class="pl-1">
+                            <p class="text-[10px] font-black text-obsidian tabular-nums">${m}</p>
+                            ${peak ? `<p class="text-[8px] font-bold text-rose-600 leading-none">${peak}</p>` : ''}
+                        </div>
+                        ${cells}
+                    </div>
+                `;
+            }).join('');
+        }
+        function showHmDetail(month, cabin, statusTxt) {
+            const ap = AIRPORT_MAP[state.hmRoute], cb = CABINS[cabin];
+            const el = document.getElementById('hm-detail-card');
+            el.classList.remove('hidden');
+            el.innerHTML = `
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-black text-mintNeon">${month} • ${state.hmRoute} ${ap.name}</span>
+                    <span class="text-[10px] font-bold bg-white/10 px-2 py-0.5 rounded-full">模擬熱度：${statusTxt}</span>
+                </div>
+                <p class="text-sm font-black mb-2">${cb.name}艙 • ${cb.milesOW.toLocaleString()} 里 / 單程 (1位)</p>
+                <div class="flex gap-2">
+                    <a href="${CX_AWARD_URL}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-mintNeon text-obsidian text-xs font-black py-2 rounded-xl">國泰官網查位 ↗</a>
+                    <a href="${SEATS_AERO_URL}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-white/10 text-white text-xs font-bold py-2 rounded-xl">Seats.aero ↗</a>
+                </div>
+            `;
+        }
+
+        // Sub-tab C: Cash vs Miles Calculator
+        function setMcDir(d) {
+            state.mcDir = d;
+            document.getElementById('mc-dir-ow').className = d === 'oneway' ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-obsidian text-mintNeon transition' : 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-offWhite text-obsidian/60 transition';
+            document.getElementById('mc-dir-rt').className = d === 'roundtrip' ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-obsidian text-mintNeon transition' : 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-offWhite text-obsidian/60 transition';
+            recalcMilesValue();
+        }
+        function recalcMilesValue() {
+            const cabin = document.getElementById('mc-cabin').value;
+            const cash = parseInt(document.getElementById('mc-cash-input').value, 10);
+            const tax = parseInt(document.getElementById('mc-tax-input').value, 10);
+            const mult = state.mcDir === 'roundtrip' ? 2 : 1;
+            const miles = CABINS[cabin].milesOW * mult;
+            const netCash = Math.max(0, cash - tax);
+            const cpm = netCash / miles;
+
+            document.getElementById('mc-cash-val').textContent = cash.toLocaleString();
+            document.getElementById('mc-tax-val').textContent = tax.toLocaleString();
+            document.getElementById('mc-miles-needed').textContent = `${miles.toLocaleString()} 里`;
+            document.getElementById('mc-cpm').textContent = `HK$${cpm.toFixed(3)}`;
+            document.getElementById('mc-diff').textContent = `HK$${netCash.toLocaleString()}`;
+
+            const v = document.getElementById('mc-verdict');
+            if (cpm >= 0.12) { v.textContent = '≥ HK$0.12/里：現金價偏高，用里數兌換相對抵！'; v.className = 'text-[11px] font-black bg-mintNeon/20 text-mintNeon px-3 py-2 rounded-xl text-center'; }
+            else if (cpm >= 0.08) { v.textContent = 'HK$0.08–0.12/里：屬中性區間，視乎你手上里數庫存'; v.className = 'text-[11px] font-black bg-amber-400/20 text-amber-200 px-3 py-2 rounded-xl text-center'; }
+            else { v.textContent = '< HK$0.08/里：買現金飛相對更靈活抵玩！'; v.className = 'text-[11px] font-black bg-white/10 text-white/85 px-3 py-2 rounded-xl text-center'; }
+        }
+
+        // Sub-tab D: Free Auto-Sync (GAS)
+        function renderMilesSync() {
+            document.getElementById('gas-url-input').value = state.gasUrl || '';
+            document.getElementById('gas-sync-status').textContent = state.gasUrl ? `已設定同步網址：${state.gasUrl.slice(0, 38)}...` : '目前使用：模擬示範模式';
+            updateBrowserNotifUI();
+        }
+        async function syncFromGas() {
+            const url = document.getElementById('gas-url-input').value.trim();
+            const status = document.getElementById('gas-sync-status');
+            if (!url.startsWith('https://')) { showToast('請輸入有效的 https:// GAS Web App 網址'); return; }
+            status.textContent = '正在連線測試並讀取 JSON...';
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (!Array.isArray(data)) throw new Error('格式需為 JSON 陣列');
+                state.gasUrl = url;
+                lsSet(KEYS.gasUrl, url);
+                const imported = data.slice(0, 15).map((r, i) => ({
+                    id: 'g' + Date.now() + i,
+                    dest: CX_HUBS.includes(r.dest) ? r.dest : 'NRT',
+                    month: r.month || '2027 - 4',
+                    cabin: CABINS[r.cabin] ? r.cabin : 'Y',
+                    status: r.status || '有位',
+                    taxEst: Number(r.taxEst) || 420,
+                    source: 'Google Sheet 同步',
+                    time: '剛剛同步',
+                    note: r.note || '',
+                    read: false,
+                    bookmarked: false
+                }));
+                state.milesFeed = [...imported, ...state.milesFeed.filter(m => m.source !== 'Google Sheet 同步')];
+                lsSet(KEYS.milesFeed, state.milesFeed);
+                status.textContent = `同步成功！已匯入 ${imported.length} 則紀錄`;
+                document.getElementById('ms-mode').textContent = 'Sheet 同步';
+                updateBadges();
+                showToast(`已同步 ${imported.length} 則里數紀錄`);
+            } catch (err) {
+                status.textContent = `同步失敗：${err.message}（請確認 GAS 已開放存取權限）`;
+            }
+        }
+        function clearGasUrl() {
+            state.gasUrl = '';
+            lsSet(KEYS.gasUrl, '');
+            document.getElementById('gas-url-input').value = '';
+            document.getElementById('gas-sync-status').textContent = '已清除網址，返回模擬示範模式';
+            document.getElementById('ms-mode').textContent = '模擬示範';
+            showToast('已返回模擬示範模式');
+        }
+        function updateBrowserNotifUI() {
+            if (state.browserNotif && (!('Notification' in window) || Notification.permission !== 'granted')) {
+                state.browserNotif = false;
+                lsSet(KEYS.browserNotif, false);
+            }
+            const btn = document.getElementById('browser-notif-btn');
+            const knob = document.getElementById('browser-notif-knob');
+            btn.className = `w-12 h-6 rounded-full p-0.5 transition-colors shrink-0 ${state.browserNotif ? 'bg-mintNeon' : 'bg-gray-200'}`;
+            knob.className = `w-5 h-5 rounded-full bg-white shadow transform transition-transform ${state.browserNotif ? 'translate-x-6' : 'translate-x-0'}`;
+        }
+        function toggleBrowserNotif() {
+            const txt = document.getElementById('browser-notif-status');
+            if (!('Notification' in window)) {
+                txt.textContent = '此瀏覽器環境不支援 Notification API';
+                return;
+            }
+            if (state.browserNotif) {
+                state.browserNotif = false;
+                lsSet(KEYS.browserNotif, false);
+                txt.textContent = '已關閉系統提示';
+                updateBrowserNotifUI();
+                return;
+            }
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') {
+                    state.browserNotif = true;
+                    lsSet(KEYS.browserNotif, true);
+                    txt.textContent = '已開啟系統提示（僅限網頁開啟期間）';
+                    showToast('已開啟瀏覽器系統提示');
+                } else {
+                    txt.textContent = '瀏覽器未允許通知權限（已優雅略過）';
+                }
+                updateBrowserNotifUI();
+            });
+        }
+
+        // ---------- TAB 4: CASH RADAR ----------
+        function renderRadar() {
+            const ap = AIRPORT_MAP[state.radarDest];
+            document.getElementById('radar-route-title').textContent = `HKG 香港 — ${ap.code} ${ap.name}`;
+            const isLcc = state.radarGroup === 'LCC';
+            document.getElementById('radar-grp-lcc').className = isLcc ? 'text-left p-3.5 rounded-2xl transition-all bg-obsidian text-white shadow-md border-2 border-obsidian' : 'text-left p-3.5 rounded-2xl transition-all bg-white text-obsidian shadow-sm border-2 border-transparent';
+            document.getElementById('radar-grp-fsc').className = !isLcc ? 'text-left p-3.5 rounded-2xl transition-all bg-obsidian text-white shadow-md border-2 border-obsidian' : 'text-left p-3.5 rounded-2xl transition-all bg-white text-obsidian shadow-sm border-2 border-transparent';
+
+            document.getElementById('radar-airline-toggles').innerHTML = AIRLINE_ORDER.map(c =>
+                `<button onclick="toggleRadarAirline('${c}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${state.radarAirlines.has(c) ? 'bg-mintNeon text-obsidian' : 'bg-white text-obsidian/55 border border-obsidian/10'}">${AIRLINES[c].short}</button>`
+            ).join('');
+
+            document.getElementById('radar-month-strip').innerHTML = ALL_MONTHS.map(m =>
+                `<button onclick="state.radarMonth='${m}'; renderRadar();" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-extrabold tabular-nums transition ${state.radarMonth===m ? 'bg-obsidian text-mintNeon' : 'bg-white text-obsidian/65 border border-obsidian/5'}">${m}</button>`
+            ).join('');
+
+            renderRadarHeatmap();
+            recalcRadar();
+        }
+        function setRadarGroup(g) {
+            state.radarGroup = g;
+            state.radarAirlines = g === 'LCC' ? new Set(['UO', 'MM', 'HB']) : new Set(['CX', 'NH', 'JL']);
+            renderRadar();
+        }
+        function toggleRadarAirline(c) {
+            if (state.radarAirlines.has(c)) { if (state.radarAirlines.size > 1) state.radarAirlines.delete(c); }
+            else state.radarAirlines.add(c);
+            renderRadar();
+        }
+        function getRadarDayStatus(d) {
+            const m = parseInt(state.radarMonth.split('-')[1], 10);
+            const seed = (d * 7 + m * 13 + state.radarDest.charCodeAt(0)) % 10;
+            return seed <= 3 ? 'sale' : (seed >= 8 ? 'peak' : 'normal');
+        }
+        function renderRadarHeatmap() {
+            const m = parseInt(state.radarMonth.split('-')[1], 10);
+            const days = m === 2 ? 28 : ([4,6,9,11].includes(m) ? 30 : 31);
+            if (state.radarDay > days) state.radarDay = days;
+            if (state.radarDay < 1) state.radarDay = 1;
+            let html = '';
+            for (let d = 1; d <= days; d++) {
+                const st = getRadarDayStatus(d);
+                const cls = d === state.radarDay ? 'bg-obsidian text-mintNeon scale-105' : (st === 'sale' ? 'bg-mintNeon text-obsidian' : (st === 'peak' ? 'bg-hatched text-obsidian/45' : 'bg-offWhite text-obsidian/80'));
+                html += `<button onclick="state.radarDay=${d}; renderRadarHeatmap(); recalcRadar();" class="h-9 rounded-xl text-[11px] font-black tabular-nums transition ${cls}">${d}</button>`;
+            }
+            document.getElementById('radar-heatmap-grid').innerHTML = html;
+            document.getElementById('radar-selected-date-label').textContent = `已選：${state.radarMonth} - ${state.radarDay}`;
+        }
+        function onTargetSliderInput(v) {
+            state.radarTarget = parseInt(v, 10);
+            document.getElementById('radar-target-display').textContent = state.radarTarget.toLocaleString();
+        }
+        function recalcRadar() {
+            const st = getRadarDayStatus(state.radarDay);
+            const off = st === 'sale' ? -220 : (st === 'peak' ? 580 : 0);
+            const lcc = Math.max(1180, 1480 + off), fsc = Math.max(2180, 2880 + off);
+            document.getElementById('radar-lcc-preview').textContent = `HK$${lcc.toLocaleString()}`;
+            document.getElementById('radar-fsc-preview').textContent = `HK$${fsc.toLocaleString()}`;
+            const isLcc = state.radarGroup === 'LCC';
+            const lug = (isLcc && document.getElementById('radar-opt-luggage').checked) ? 760 : 0;
+            const total = (isLcc ? lcc : fsc) + lug;
+            document.getElementById('radar-luggage-fee').textContent = isLcc ? '+HK$760' : '+$0 已包';
+            document.getElementById('radar-sticky-total').textContent = `HK$${total.toLocaleString()}`;
+            return total;
+        }
+        function saveRadarFromCalculator() {
+            const simPrice = recalcRadar();
+            state.cashAlerts.unshift({
+                id: Date.now(), dest: state.radarDest, airlines: [...state.radarAirlines],
+                tripType: '來回', includeLuggage: state.radarGroup === 'FSC' || document.getElementById('radar-opt-luggage').checked,
+                targetPrice: state.radarTarget, active: true, currentSimPrice: simPrice,
+                note: `${state.radarMonth} - ${state.radarDay}`
+            });
+            lsSet(KEYS.alerts, state.cashAlerts);
+            showToast('已加入現金監測清單');
+            switchTab('alerts');
+        }
+
+        // ---------- TAB 5: UNIFIED ALERTS CENTER ----------
+        function renderAlertsTab() {
+            const milesList = state.milesFeed.filter(m => m.status !== '候補/暫無');
+            document.getElementById('alerts-miles-count').textContent = `${milesList.length} 則`;
+            document.getElementById('alerts-miles-list').innerHTML = milesList.slice(0, 6).map(m => {
+                const ap = getAirportInfo(m.dest), cb = getCabinInfo(m.cabin);
+                return `
+                    <div onclick="jumpToMilesRoute('${escapeHTML(m.dest)}')" class="bg-white rounded-2xl p-3.5 shadow-sm border ${m.read ? 'border-obsidian/5' : 'border-mintNeon'} cursor-pointer flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-black text-obsidian">CX ${escapeHTML(m.dest)} ${escapeHTML(ap.name)} • ${escapeHTML(cb.name)}艙</p>
+                            <p class="text-[10px] text-obsidian/55 mt-0.5 tabular-nums">${escapeHTML(m.month)} • ${cb.milesOW.toLocaleString()} 里 • ${escapeHTML(m.status)}</p>
+                        </div>
+                        <span class="w-2.5 h-2.5 rounded-full ${m.read ? 'bg-gray-200' : 'bg-rose-500'}"></span>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('alerts-cash-count').textContent = `${state.cashAlerts.length} 則`;
+            document.getElementById('alerts-cash-list').innerHTML = state.cashAlerts.map(a => {
+                const ap = getAirportInfo(a.dest);
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-obsidian/5 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-black text-obsidian">HKG ✈ ${escapeHTML(a.dest)} ${escapeHTML(ap.name)}</p>
+                            <p class="text-[10px] text-obsidian/55 mt-0.5">目標 HK$${Number(a.targetPrice).toLocaleString()} • ${escapeHTML((a.airlines || []).join('/'))} • ${escapeHTML(a.note)}</p>
+                        </div>
+                        <button onclick="deleteCashAlert(${Number(a.id)})" class="text-[10px] font-bold text-rose-500 bg-rose-50 px-2.5 py-1 rounded-xl">刪除</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        function deleteCashAlert(id) {
+            state.cashAlerts = state.cashAlerts.filter(a => a.id !== id);
+            lsSet(KEYS.alerts, state.cashAlerts);
+            renderAlertsTab();
+        }
+        function markAllNotificationsRead() {
+            state.milesFeed.forEach(m => m.read = true);
+            lsSet(KEYS.milesFeed, state.milesFeed);
+            updateBadges();
+            if (state.activeTab === 'alerts') renderAlertsTab();
+            if (state.activeTab === 'miles') renderMilesTab();
+            showToast('已標記全部通知為已讀');
+        }
+        function triggerSimulatedCashPush() {
+            firePushBanner('突發 Big Sale！（模擬）', 'HKG ✈ NRT 東京成田・國泰航空來回連稅 HK$2,180', '✈', 'cash');
+        }
+        function triggerSimulatedMilesPush() {
+            const newItem = {
+                id: 'sim' + Date.now(), dest: 'HND', month: '2027 - 4', cabin: 'J', status: '剛放位',
+                taxEst: 420, source: '模擬示範', time: '剛剛', note: '系統測試推送：CX 東京羽田商務艙 33,000 里', read: false, bookmarked: false
+            };
+            state.milesFeed.unshift(newItem);
+            lsSet(KEYS.milesFeed, state.milesFeed);
+            updateBadges();
+            if (state.activeTab === 'miles') renderMilesTab();
+            if (state.activeTab === 'alerts') renderAlertsTab();
+            firePushBanner('Asia Miles 新放位！（模擬）', 'CX 東京羽田 HND 商務艙 33,000 里 (1位單程)', '★', 'miles');
+        }
+
+        // ---------- SHARED AIRPORT PICKER & NOTIF DRAWER ----------
+        function openAirportPicker(target) {
+            state.pickerTarget = target;
+            document.getElementById('picker-search').value = '';
+            renderAirportPickerList();
+            document.getElementById('airport-picker-modal').classList.remove('hidden');
+        }
+        function closeAirportPicker() { document.getElementById('airport-picker-modal').classList.add('hidden'); }
+        function renderAirportPickerList() {
+            const q = (document.getElementById('picker-search').value || '').trim().toLowerCase();
+            let html = (state.pickerTarget === 'home' && !q)
+                ? `<button onclick="pickAirport('ALL')" class="w-full text-left bg-obsidian text-mintNeon rounded-2xl p-3.5 font-black text-sm">全日本所有航點 (28 機場)</button>` : '';
+            const list = AIRPORTS.filter(a => !q || a.name.toLowerCase().includes(q) || a.en.toLowerCase().includes(q) || a.code.toLowerCase().includes(q));
+            html += list.map(a => `<button onclick="pickAirport('${a.code}')" class="w-full text-left bg-white rounded-2xl p-3 border border-obsidian/5 hover:border-mintNeon flex items-center justify-between"><span class="text-xs font-black">${a.code} ${a.name} <span class="text-obsidian/45 font-medium">${a.en}</span></span>${a.cxDirect?'<span class="text-[9px] font-black text-[#006564] bg-[#006564]/10 px-2 py-0.5 rounded-full">CX直航</span>':''}</button>`).join('');
+            document.getElementById('picker-list').innerHTML = html;
+        }
+        function pickAirport(code) {
+            if (state.pickerTarget === 'home') { state.homeDest = code; renderHome(); }
+            else { state.radarDest = code; renderRadar(); }
+            closeAirportPicker();
+        }
+        function openNotifDrawer() {
+            renderNotifDrawer();
+            document.getElementById('notif-drawer').classList.remove('hidden');
+        }
+        function closeNotifDrawer() { document.getElementById('notif-drawer').classList.add('hidden'); }
+        function renderNotifDrawer() {
+            const unreadMiles = state.milesFeed.filter(m => m.status !== '候補/暫無').slice(0, 4);
+            document.getElementById('notif-drawer-list').innerHTML = unreadMiles.map(m => {
+                const ap = getAirportInfo(m.dest), cb = getCabinInfo(m.cabin);
+                return `
+                <div onclick="closeNotifDrawer(); jumpToMilesRoute('${escapeHTML(m.dest)}');" class="p-3 rounded-2xl bg-offWhite border border-obsidian/5 cursor-pointer">
+                    <p class="text-[10px] font-black text-[#006564]">Asia Miles • ${escapeHTML(m.status)}</p>
+                    <p class="text-xs font-black text-obsidian mt-0.5">CX ${escapeHTML(m.dest)} ${escapeHTML(ap.name)} ${escapeHTML(cb.name)}艙 ${cb.milesOW.toLocaleString()} 里</p>
+                </div>
+            `;
+            }).join('') + DEALS.slice(0, 2).map(d => `
+                <div onclick="closeNotifDrawer(); openDetailModal('${d.id}');" class="p-3 rounded-2xl bg-offWhite border border-obsidian/5 cursor-pointer">
+                    <p class="text-[10px] font-black text-emerald-700">Big Sale • ${AIRLINES[d.airline].name}</p>
+                    <p class="text-xs font-black text-obsidian mt-0.5">HKG ✈ ${d.dest} ${getAirportInfo(d.dest).name} 連稅 HK$${(d.base+d.tax).toLocaleString()}</p>
+                </div>
+            `).join('');
+        }
+
+        // ---------- INIT ----------
+        window.onload = function () {
+            renderHome();
+            updateBadges();
+        };
+    </script>
+</body>
+</html>
