@@ -1,0 +1,37 @@
+name: Auto Sync Japan Flight & Asia Miles Feed
+
+on:
+  schedule:
+    # Run every 2 hours
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest public RSS flight & Asia Miles news
+        run: node scripts/fetch-feed.mjs
+
+      - name: Commit and push updated data/feed.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/feed.json 2>/dev/null && [ -z "$(git status --porcelain data/feed.json)" ]; then
+            echo "No changes to data/feed.json"
+            exit 0
+          fi
+          git add data/feed.json
+          git commit -m "chore: auto-sync flight & Asia Miles feed"
+          git push

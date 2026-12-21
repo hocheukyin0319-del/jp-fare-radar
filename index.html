@@ -227,10 +227,25 @@
                 <!-- Strictly 6 Airlines Chips -->
                 <div id="home-airline-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-3"></div>
 
+                <!-- Live GitHub Actions Feed (Auto-synced every 2h) -->
+                <div id="live-deals-section" class="hidden mb-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <h2 class="text-[14px] font-black text-obsidian">網上即時優惠快訊</h2>
+                            <span id="live-deals-count" class="text-[10px] font-extrabold bg-obsidian text-mintNeon px-2 py-0.5 rounded-full tabular-nums">0</span>
+                        </div>
+                        <button onclick="loadGitHubFeed(true)" class="text-[10px] font-bold text-obsidian/60 hover:text-obsidian bg-white px-2.5 py-1 rounded-full border border-obsidian/10 transition">
+                            ↻ <span id="live-updated-label">自動同步</span>
+                        </button>
+                    </div>
+                    <div id="live-deals-list" class="space-y-2"></div>
+                </div>
+
                 <!-- Section Header + Sorting -->
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-1.5">
-                        <h2 class="text-[15px] font-black text-obsidian">現金 Big Sale</h2>
+                        <h2 class="text-[15px] font-black text-obsidian">現金 Big Sale（示範）</h2>
                         <span id="home-result-count" class="text-[10px] font-extrabold bg-mintNeon/35 text-obsidian px-2 py-0.5 rounded-full tabular-nums">0</span>
                     </div>
                     <div class="flex items-center bg-white rounded-full p-0.5 border border-obsidian/5 shadow-sm text-[10px] font-bold">
@@ -488,11 +503,26 @@
                     </div>
                 </div>
 
-                <!-- ---- SUB-TAB D: 免費自動同步 (Gmail + Sheet) ---- -->
+                <!-- ---- SUB-TAB D: 免費自動同步 (GitHub Actions + Sheet) ---- -->
                 <div id="miles-view-sync" class="hidden space-y-3">
+                    <div class="bg-obsidian text-white rounded-[24px] p-4 shadow-card border border-mintNeon/25 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-mintNeon animate-pulse"></span>
+                                <h3 class="text-sm font-black text-mintNeon">GitHub Actions 免費全自動同步</h3>
+                            </div>
+                            <span class="text-[9px] font-black bg-mintNeon/20 text-mintNeon px-2 py-0.5 rounded-full">每 2 小時</span>
+                        </div>
+                        <p class="text-[11px] text-white/75 leading-relaxed">已啟用 GitHub Actions 定時自動上網抓取最新日本機票優惠同 Asia Miles 消息，寫入 <code class="text-mintNeon">data/feed.json</code> 並於打開網站時自動載入。</p>
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <span id="gh-sync-status" class="text-[10px] font-bold text-white/65">正在檢查最新同步資料...</span>
+                            <button onclick="loadGitHubFeed(true)" class="shrink-0 bg-mintNeon text-obsidian text-[11px] font-black px-3 py-1.5 rounded-xl active:scale-95 transition">立即重新載入</button>
+                        </div>
+                    </div>
+
                     <div class="bg-white rounded-[24px] p-4 shadow-card border border-obsidian/5 space-y-3">
                         <div>
-                            <h3 class="text-sm font-black text-obsidian">Google Apps Script 免費同步</h3>
+                            <h3 class="text-sm font-black text-obsidian">Google Apps Script 免費同步（選用）</h3>
                             <p class="text-[11px] text-obsidian/60 mt-0.5 leading-relaxed">貼上你私人部署的 Google Apps Script Web App JSON 網址，即可把 Google Sheet 記錄同步到「兌換動態牆」。</p>
                         </div>
 
@@ -1105,6 +1135,8 @@
             milesFeed: lsGet(KEYS.milesFeed, DEFAULT_MILES_FEED),
             gasUrl: lsGet(KEYS.gasUrl, ''),
             browserNotif: lsGet(KEYS.browserNotif, false),
+            liveDeals: [],
+            ghFeedUpdatedAt: '',
             lastPushAction: null
         };
 
@@ -1254,7 +1286,52 @@
 
             renderHomeDeals();
         }
+        function renderLiveDeals() {
+            const sec = document.getElementById('live-deals-section');
+            const listEl = document.getElementById('live-deals-list');
+            const cntEl = document.getElementById('live-deals-count');
+            const updEl = document.getElementById('live-updated-label');
+            if (!state.liveDeals || !state.liveDeals.length) {
+                sec.classList.add('hidden');
+                return;
+            }
+            const filtered = state.liveDeals.filter(d => {
+                if (state.homeDest !== 'ALL' && d.dest !== state.homeDest) return false;
+                if (state.homeAirline !== 'ALL' && d.airline !== state.homeAirline) return false;
+                return true;
+            });
+            sec.classList.remove('hidden');
+            cntEl.textContent = filtered.length;
+            updEl.textContent = state.ghFeedUpdatedAt ? `${state.ghFeedUpdatedAt}` : '自動同步';
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="bg-white/80 rounded-2xl p-3 text-center text-[11px] font-bold text-obsidian/50">此篩選條件暫無網上即時快訊</div>`;
+                return;
+            }
+            listEl.innerHTML = filtered.slice(0, 5).map(d => {
+                const a = AIRLINES[d.airline] || AIRLINES.UO;
+                const ap = getAirportInfo(d.dest);
+                const safeHref = (d.link && String(d.link).startsWith('https://')) ? escapeHTML(d.link) : '#';
+                return `
+                    <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-3 shadow-card border border-emerald-500/20 hover:border-mintNeon transition">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                ${airlineBadgeHTML(a.code)}
+                                <span class="text-[10px] font-black text-obsidian truncate">${escapeHTML(a.short)} • ${escapeHTML(d.dest)} ${escapeHTML(ap.name)}</span>
+                                ${d.priceEst ? `<span class="text-[9px] font-black bg-mintNeon/40 text-obsidian px-1.5 py-0.5 rounded-full shrink-0">HK$${Number(d.priceEst).toLocaleString()}起</span>` : ''}
+                            </div>
+                            <span class="text-[9px] font-bold text-obsidian/45 shrink-0">${escapeHTML(d.time || '')}</span>
+                        </div>
+                        <p class="text-xs font-bold text-obsidian leading-snug line-clamp-2">${escapeHTML(d.title)}</p>
+                        <div class="flex items-center justify-between mt-1.5 text-[10px] font-bold text-obsidian/45">
+                            <span>${escapeHTML(d.publisher || '公開來源')}</span>
+                            <span class="text-[#006564]">睇原文 ↗</span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
         function renderHomeDeals() {
+            renderLiveDeals();
             document.getElementById('saved-count-pill').textContent = state.bookmarks.size;
             let list = DEALS.filter(d => {
                 if (state.tripMode === 'saved' && !state.bookmarks.has(d.id)) return false;
@@ -1524,7 +1601,7 @@
             const avail = state.milesFeed.filter(m => m.status === '有位' || m.status === '少量餘位').length;
             document.getElementById('ms-just').textContent = just;
             document.getElementById('ms-avail').textContent = avail;
-            document.getElementById('ms-mode').textContent = state.gasUrl ? 'Sheet 同步' : '模擬示範';
+            document.getElementById('ms-mode').textContent = state.gasUrl ? 'Sheet 同步' : (state.ghFeedUpdatedAt ? 'GitHub 自動' : '模擬示範');
 
             const unread = state.milesFeed.find(m => !m.read && m.status !== '候補/暫無');
             const banner = document.getElementById('miles-inapp-banner');
@@ -1619,6 +1696,7 @@
                         <div class="flex flex-wrap gap-1.5 mt-3">
                             <a href="${CX_AWARD_URL}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-black px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-mintNeon text-obsidian' : 'bg-obsidian text-mintNeon'}">國泰查位 ↗</a>
                             <a href="${SEATS_AERO_URL}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-white/15 text-white' : 'bg-offWhite text-obsidian'}">Seats.aero ↗</a>
+                            ${m.link && String(m.link).startsWith('https://') ? `<a href="${escapeHTML(m.link)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-white/15 text-white' : 'bg-offWhite text-obsidian'}">原文 ↗</a>` : ''}
                             <button onclick="openGmailModal('${safeId}')" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-white/15 text-white' : 'bg-offWhite text-obsidian'}">Gmail 預覽</button>
                             <button onclick="toggleMilesRead('${safeId}')" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl ${!m.read && isHot ? 'bg-white/15 text-white' : 'bg-offWhite text-obsidian'}">${m.read ? '已讀' : '標已讀'}</button>
                         </div>
@@ -2026,10 +2104,61 @@
             `).join('');
         }
 
+        // ---------- GITHUB ACTIONS AUTO-SYNC ----------
+        async function loadGitHubFeed(showFeedback = false) {
+            const statusEl = document.getElementById('gh-sync-status');
+            if (statusEl && showFeedback) statusEl.textContent = '正在讀取最新 data/feed.json...';
+            try {
+                const res = await fetch(`./data/feed.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                state.ghFeedUpdatedAt = data.updatedAtHK || '';
+                if (Array.isArray(data.dealsFeed)) {
+                    state.liveDeals = data.dealsFeed;
+                }
+                if (Array.isArray(data.milesFeed) && data.milesFeed.length > 0) {
+                    const prevRead = new Map(state.milesFeed.map(m => [m.id, !!m.read]));
+                    const synced = data.milesFeed.map(m => ({
+                        id: String(m.id || ('ghm_' + Math.random().toString(36).slice(2, 10))),
+                        dest: CX_HUBS.includes(m.dest) ? m.dest : 'NRT',
+                        month: m.month || '2027 - 1',
+                        cabin: CABINS[m.cabin] ? m.cabin : 'Y',
+                        status: m.status || '有位',
+                        taxEst: Number(m.taxEst) || 420,
+                        source: m.source || 'GitHub 自動同步',
+                        time: m.time || '近期',
+                        note: m.note || '',
+                        link: m.link || '',
+                        read: prevRead.has(m.id) ? prevRead.get(m.id) : false,
+                        bookmarked: false
+                    }));
+                    const nonGh = state.milesFeed.filter(m => !String(m.source || '').startsWith('GitHub 自動同步'));
+                    state.milesFeed = [...synced, ...nonGh];
+                    lsSet(KEYS.milesFeed, state.milesFeed);
+                }
+
+                if (statusEl) {
+                    const mCount = Array.isArray(data.milesFeed) ? data.milesFeed.length : 0;
+                    const dCount = Array.isArray(data.dealsFeed) ? data.dealsFeed.length : 0;
+                    statusEl.textContent = `已同步 ${dCount} 則機票快訊 / ${mCount} 則里數消息（${state.ghFeedUpdatedAt || '剛剛'}）`;
+                }
+                if (state.activeTab === 'home') renderHomeDeals();
+                if (state.activeTab === 'miles') renderMilesTab();
+                if (state.activeTab === 'alerts') renderAlertsTab();
+                updateBadges();
+                if (showFeedback) showToast('已從 GitHub 同步最新資料');
+            } catch (err) {
+                if (statusEl) statusEl.textContent = '尚未有 GitHub 同步資料（等待首次 Actions 執行）';
+                if (showFeedback) showToast('暫未讀到 data/feed.json');
+            }
+        }
+
         // ---------- INIT ----------
         window.onload = function () {
             renderHome();
             updateBadges();
+            loadGitHubFeed(false);
         };
     </script>
 </body>
