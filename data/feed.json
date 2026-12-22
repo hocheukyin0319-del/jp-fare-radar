@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T06:50:41.570Z",
-  "updatedAtHK": "22/12/2026 14:50",
+  "updatedAt": "2026-12-22T08:46:31.756Z",
+  "updatedAtHK": "22/12/2026 16:46",
   "milesFeed": [
     {
       "id": "ghm_5rij5omT5ZyL",
@@ -65,6 +65,18 @@
   ],
   "dealsFeed": [
     {
+      "id": "ghd_5aSn54Gj5Y2A",
+      "airline": "HB",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "isBigSale": true,
+      "title": "大灣區航空GBA限時台灣機票優惠！來回連稅1千起飛台北 包20KG行李",
+      "priceEst": null,
+      "publisher": "U Travel",
+      "time": "22/12 15:24",
+      "link": "https://news.google.com/rss/articles/CBMijwNBVV95cUxNYmNQcF8wUTAxd2pUZWp3WlNmT2dvRW91cFNmelRNUWN4NUxVeG9qTmtSRzhtc3cwcThBM0RxbTQyNlBKU3J0Z19WNERQUWMwRjVqdklPUGdVaHI3cDZxTVZCSTBhRUx6Skx1UENiakJ0SjFFTDhfU2hNUjItTFZNRDhYeDRFeDRRRTgxVWpyUjdGZjI5M19mWll3THhGNXlCY1pYTGRqVjFrSWgyNFFJcEp1QVphb0NaMVpEc0w2S0VqRGVDcGJlZ1Q2X0lGNnp1UEZkdEhYRndkUDZhMjBYREFaTFN5V1VVd0pYZUVjSEt2Wk9hYjF6X1IyZDhvcUk0cHBNcFBwWkJYLW10U01FZERzWl91RlkyanJMLTcyMmNBU0FjV2pNR0Q2cjBqbTJVeGdxcXV4SmpUSERlREhENUJmb3dkLXdIczd2ZmtGOFVPb01McU1DbDY2VUI3UEpRRkZ3b0dVSGg3SWVGb0RKaXBWMUxXOXF3c0hZeTJwR2ZGVVRnWG5nTmV0WnBRMTQ?oc=5"
+    },
+    {
       "id": "ghd_SEsgRXhwcmVz",
       "airline": "UO",
       "dest": "NRT",
@@ -99,6 +111,18 @@
       "publisher": "U Travel",
       "time": "21/12 12:17",
       "link": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxNTVUyYWR5a2luY1RfMFBkUkN2WVVuUTlkVFRaREZDRFpWX3lvc1hza210SFZyaUZqMnJVZ3NfMEE1Y0kzTTRHS0lSbDVOZEFLNXl3MWxHRTF1Q2NuWHZTQXpEYXhFRjNQRlNnYkJLTFlrcm9fSTZ3Vlh1N2s0WTdaRktRZ21idzA5RWFSVWlVWHcxcVVUR2xoeFNzalJpbm5TT3lVaUlwbjUyNXZ0T2tzNi15S001VFFVdjIwZ2x3cThCWG8yd3dyQ2tkWnVhYkprbmxSYjJaaTBpckZGOGJWNlhSMXVhcnZMSEY5Q3pGd3VPUHlUOUpQR3JxdFRzSEF3eEhxTGU4bEE0Y1FxaVZxRG85ZU00U243aHVCbkZ3OElnMlpkWGlIUUVhXzZSQmZCSHZFaHlydy0zUW5tcTNEemxHUHNaZlFPTEdrRmE3Q0E2S3FLUDNueHp3?oc=5"
+    },
+    {
+      "id": "ghd_5aSn54Gj5Y2A",
+      "airline": "HB",
+      "dest": "FUK",
+      "month": "2026 - 12",
+      "isBigSale": true,
+      "title": "大灣區航空GBA突發日本平機票！來回連稅千6起飛福岡 包20KG行李",
+      "priceEst": null,
+      "publisher": "U Travel",
+      "time": "21/12 11:59",
+      "link": "https://news.google.com/rss/articles/CBMigwNBVV95cUxQdGZzRVV5UEJXVFBTak10RXNqU3hkVE15c3NIbGNLcTJVWUhXMVppUVVqTWhKcGdpZTlUM18wenVUNWItTWRaMUU0OHNITkM3OFJlVFNGYTIxNEZDdFpybXpQSTAtTW9UMHZCYk9DVnF6Ti1WX0lXMjVMQU5LOTJyR09UZWREOEt3dmpzX3lRQWlJSDA1QkhCN0luOHAwN0ZXT0poYVBXczJwWG11eldoTkJxVy1ySGVDd0czQm1sVTYxbUgxbm1lc21RZ0owTldfUEEzYVNBZ1F3WEtoV2lkQklBODVNZTBjejZXM0k4aHBUcm9uRXZxRGRsYm14RjVsMGxWaGxGTjRqbUt1ZUdsbFFoNkpaWlFkdFJsZTRENU5LRkV3NEEtYWtVZlNFblRsMXlQWW13SHRvTlBhNExzY3l1aGdrV0dsak92alVDN194a1hUZlhLNWo0OTMtczMzNkw4cHhvRXJQRTNBOEJ0X2VqTTdlMjRVQVc2c3QyeDVFQms?oc=5"
     },
     {
       "id": "ghd_5ZyL5rOwL-a4",
@@ -231,30 +255,6 @@
       "publisher": "U Travel",
       "time": "11/12 16:00",
       "link": "https://news.google.com/rss/articles/CBMipwRBVV95cUxPZmF4a2UzWTNxOGd6MExXUkIwOHpiUzVJdzk2NjJJb3o4TU1MV3RlYVJFQnV0Y0gwM3RDLTNBNWNPTEZSRlM0b2cyUzV3d0UxUUU4R1ZNLXUzZkV3VE5hZVVodWQwbDNvR1ZTdDhnaG5pVEo5dno1Zl9FSDFqR0pGWEZPNFF3empaTjJseU0tY2RyTGdrS3dfZHJsckZ2bTlRQU5hMzBGUTVWdFA0WkE5N3E1SThWQjhnblJDNXA5dEM5amJjZnpKbzBick5FbHl4aWVncjR5ck0xSEg5Q3gwRXhLOUZjZmhVWDVIR3IwVHExcjg4V2JXR2JoRHBLZ3lPMWZzN2xERDQ4VWdibm4tV1lJYk1JczBWZTJqZEx4RXlGM0dCMXJGTFp6MnFESnZxdTZHcFpSeXUxdkJUNkRnS3MtbHNxSHZSR2MzbS13UW9wN1VMNTJGaTFja0lZSWRVM2RZcHZfYmdEbWFMcXkyUi1adUd5NHhLSjlMOGg5dUVQaEUzZUZmZ0pWWWdiTDlTdlktRXF4VmNZdU9vY29hTWhDSjNfY2xUV0s4TUpVblFmTklrM2xWLVlKTkxvYjVnTE5VaG9DWGNHZWVVR055RDY4MElnaS1fVU01ekdDSlNXSUlGNEgxLVdIT29qOHB3YmJHY2tlVHp6cU5vc1YyZElOdlYtTHFxelRBMlMwLUYwb2hmemM1Rk5qMzhtTWl6Yl9ybm0wZw?oc=5"
-    },
-    {
-      "id": "ghd_5ZyL5rOw6Iiq",
-      "airline": "CX",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "isBigSale": false,
-      "title": "國泰航空減燃油附加費！短途機票降24% 長途慳171元聖誕外遊必看",
-      "priceEst": null,
-      "publisher": "香港01",
-      "time": "8/12 16:00",
-      "link": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxOSlFkQnhTemFvcy1iUXdmTFIxNHV1bXFKSk1uTzRXMF9HZGVXYzNhVnljbGNwZ3YtajN3d2RWRWpaREF6MTJvZTNiZTUyWkViTWp5NmtRdHBPdXdMUlVvWGR3cnhrTk9tdHRSb3hLTHo2NU85Uk1jSWNzd1J0SWVKNXA4RzhiV2g2VzRCWkV2ZThlSkl5YmVaU0tlMF9WNVN6X2w5aVN3MDlwd282VHBhajhKandZRjNSTXpIdzVveXl0dlJHb3FzTkZTelprdzlFTEoxbnhyaVJQa0RWcy1HbWRMeXBsN0ZaSE93SHNrNnFER1h0ampmbkFWbnlISjJ5ZENWZnpNcmhsMmVlcDdod3JBSXNaRGUzSEQzbmJTS1A1eTJCWWd1MGhKTVRiRUU3VVdqdnBjMlItengyNjhZZ0RmV3d5TF8wdTlFV3pSZlpGQW04WnppOXlOT3Y0UFB5dVROT19YbTQxT0hhakszS3VtUFhTMXJqZjhjYmliMGU0eE5hUXg3Um5YZkQxcS16ckV1ckhRQlFKX0JhNmRpMW1CSV9qYlQ3WU9R?oc=5"
-    },
-    {
-      "id": "ghd_SEsgRXhwcmVz",
-      "airline": "UO",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "isBigSale": true,
-      "title": "HK Express突發機票優惠！單程$78起飛3大熱門航點！連稅來回只需$993起",
-      "priceEst": 993,
-      "publisher": "U Travel",
-      "time": "8/12 16:00",
-      "link": "https://news.google.com/rss/articles/CBMijANBVV95cUxOZHlFSUJDcjB2cUdGeFBjdWIxZzNES2p5bzE5bVNwamRoTWtrYTdVVzVfNkVBV2hIbi1MeXBTMW5OUkxfcnJQWHhQbV9taWhCN3hzOUdlZkxZQ3JkSkdta2F5NmRJN2ozbk9EUzZkMEFub1ZYR3VPMjBieXJQLVNkODJBNFpORGlfZmV3Wk5GSkE0MmE4WjZQTzFmbUl0NXVsaFNDSG1SVTlDM1hDUEcyb2xmNS1SRkY2RGppUEE0WWRtb0lSdlZlZ1FaeEpveTF2TjlnVFFNRldGWGNmU2pBa2FxRm5rQ1ltMU9PQ2NBTWJVNzE0S3NIckJ4OXBDMWg5ZF9HbDJzMkFQbFRmMF80RXpnOUJEZmZWOEdEM3hsdmUtUlk0Ty1Bb3FOdUlvMFJpSmRvRmZ3NXNuMlA3SktBQW5raVNwNW5Fa29uNmtMNUhheC1nTnhybXR2a29fM2JYZzdRWk1QR194NEZnbTdEYTlUU2xjbld0TVpZUkRteFlVdFI0QWRjd09tYWI?oc=5"
     }
   ],
   "errors": []
