@@ -1,36 +1,21 @@
 {
   "status": "live",
-  "updatedAt": "2026-12-22T01:52:06.081Z",
-  "updatedAtHK": "22/12/2026 09:51",
+  "updatedAt": "2026-12-23T01:51:10.779Z",
+  "updatedAtHK": "23/12/2026 09:50",
   "targetDates": {
-    "outbound": "2027-02-05",
-    "returnDate": "2027-02-10",
+    "outbound": "2027-02-06",
+    "returnDate": "2027-02-11",
     "monthLabel": "2027 - 2"
   },
   "rotatedHubsToday": [
-    "KIX",
-    "FUK",
-    "HND"
+    "CTS",
+    "OKA",
+    "NGO"
   ],
   "sources": [
     "Google Flights (SerpApi)"
   ],
   "prices": [
-    {
-      "id": "live_serp_UO_OKA_2027-02-04",
-      "airline": "UO",
-      "dest": "OKA",
-      "flightNo": "UO820",
-      "month": "2027 - 2",
-      "dates": "2027-02-04 → 2027-02-09",
-      "dep": "07:30",
-      "arr": "11:00",
-      "dur": "2h 30m",
-      "totalPrice": 2839,
-      "source": "Google Flights (SerpApi)",
-      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20OKA%20from%20HKG%20on%202027-02-04%20through%202027-02-09",
-      "fetchedAt": "2026-12-21T16:13:48.559Z"
-    },
     {
       "id": "live_serp_UO_FUK_2027-02-05",
       "airline": "UO",
@@ -48,6 +33,38 @@
       "fetchedAt": "2026-12-22T01:51:49.979Z"
     },
     {
+      "id": "live_serp_UO_NGO_2027-02-06",
+      "airline": "UO",
+      "dest": "NGO",
+      "flightNo": "UO684",
+      "month": "2027 - 2",
+      "dates": "2027-02-06 → 2027-02-11",
+      "dep": "15:15",
+      "arr": "19:45",
+      "dur": "3h 30m",
+      "totalPrice": 3224,
+      "isBigSale": false,
+      "source": "Google Flights (SerpApi)",
+      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20NGO%20from%20HKG%20on%202027-02-06%20through%202027-02-11",
+      "fetchedAt": "2026-12-23T01:51:10.779Z"
+    },
+    {
+      "id": "live_serp_UO_OKA_2027-02-06",
+      "airline": "UO",
+      "dest": "OKA",
+      "flightNo": "UO824",
+      "month": "2027 - 2",
+      "dates": "2027-02-06 → 2027-02-11",
+      "dep": "15:50",
+      "arr": "19:20",
+      "dur": "2h 30m",
+      "totalPrice": 3469,
+      "isBigSale": false,
+      "source": "Google Flights (SerpApi)",
+      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20OKA%20from%20HKG%20on%202027-02-06%20through%202027-02-11",
+      "fetchedAt": "2026-12-23T01:51:08.462Z"
+    },
+    {
       "id": "live_serp_UO_NRT_2027-02-04",
       "airline": "UO",
       "dest": "NRT",
@@ -61,21 +78,6 @@
       "source": "Google Flights (SerpApi)",
       "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20NRT%20from%20HKG%20on%202027-02-04%20through%202027-02-09",
       "fetchedAt": "2026-12-21T16:13:57.343Z"
-    },
-    {
-      "id": "live_serp_UO_NGO_2027-02-04",
-      "airline": "UO",
-      "dest": "NGO",
-      "flightNo": "UO684",
-      "month": "2027 - 2",
-      "dates": "2027-02-04 → 2027-02-09",
-      "dep": "15:15",
-      "arr": "19:45",
-      "dur": "3h 30m",
-      "totalPrice": 3674,
-      "source": "Google Flights (SerpApi)",
-      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20NGO%20from%20HKG%20on%202027-02-04%20through%202027-02-09",
-      "fetchedAt": "2026-12-21T16:13:50.419Z"
     },
     {
       "id": "live_serp_UO_KIX_2027-02-05",
@@ -173,21 +175,6 @@
       "fetchedAt": "2026-12-22T01:51:46.670Z"
     },
     {
-      "id": "live_serp_CX_NGO_2027-02-04",
-      "airline": "CX",
-      "dest": "NGO",
-      "flightNo": "CX532",
-      "month": "2027 - 2",
-      "dates": "2027-02-04 → 2027-02-09",
-      "dep": "16:25",
-      "arr": "21:00",
-      "dur": "3h 35m",
-      "totalPrice": 6019,
-      "source": "Google Flights (SerpApi)",
-      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20NGO%20from%20HKG%20on%202027-02-04%20through%202027-02-09",
-      "fetchedAt": "2026-12-21T16:13:50.419Z"
-    },
-    {
       "id": "live_serp_CX_NRT_2027-02-04",
       "airline": "CX",
       "dest": "NRT",
@@ -201,6 +188,22 @@
       "source": "Google Flights (SerpApi)",
       "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20NRT%20from%20HKG%20on%202027-02-04%20through%202027-02-09",
       "fetchedAt": "2026-12-21T16:13:57.343Z"
+    },
+    {
+      "id": "live_serp_CX_NGO_2027-02-06",
+      "airline": "CX",
+      "dest": "NGO",
+      "flightNo": "CX532",
+      "month": "2027 - 2",
+      "dates": "2027-02-06 → 2027-02-11",
+      "dep": "16:25",
+      "arr": "21:00",
+      "dur": "3h 35m",
+      "totalPrice": 6999,
+      "isBigSale": false,
+      "source": "Google Flights (SerpApi)",
+      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20NGO%20from%20HKG%20on%202027-02-06%20through%202027-02-11",
+      "fetchedAt": "2026-12-23T01:51:10.779Z"
     },
     {
       "id": "live_serp_CX_KIX_2027-02-05",
@@ -251,6 +254,22 @@
       "fetchedAt": "2026-12-22T01:52:06.081Z"
     },
     {
+      "id": "live_serp_HB_CTS_2027-02-06",
+      "airline": "HB",
+      "dest": "CTS",
+      "flightNo": "HB880",
+      "month": "2027 - 2",
+      "dates": "2027-02-06 → 2027-02-11",
+      "dep": "09:15",
+      "arr": "15:00",
+      "dur": "4h 45m",
+      "totalPrice": 8567,
+      "isBigSale": false,
+      "source": "Google Flights (SerpApi)",
+      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20CTS%20from%20HKG%20on%202027-02-06%20through%202027-02-11",
+      "fetchedAt": "2026-12-23T01:50:57.930Z"
+    },
+    {
       "id": "live_serp_CX_FUK_2027-02-05",
       "airline": "CX",
       "dest": "FUK",
@@ -296,6 +315,22 @@
       "source": "Google Flights (SerpApi)",
       "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20HND%20from%20HKG%20on%202027-02-05%20through%202027-02-10",
       "fetchedAt": "2026-12-22T01:52:06.081Z"
+    },
+    {
+      "id": "live_serp_CX_CTS_2027-02-06",
+      "airline": "CX",
+      "dest": "CTS",
+      "flightNo": "CX584",
+      "month": "2027 - 2",
+      "dates": "2027-02-06 → 2027-02-11",
+      "dep": "10:25",
+      "arr": "16:00",
+      "dur": "4h 35m",
+      "totalPrice": 13553,
+      "isBigSale": false,
+      "source": "Google Flights (SerpApi)",
+      "bookingUrl": "https://www.google.com/travel/flights?hl=zh-HK&curr=HKD&q=Flights%20to%20CTS%20from%20HKG%20on%202027-02-06%20through%202027-02-11",
+      "fetchedAt": "2026-12-23T01:50:57.930Z"
     },
     {
       "id": "live_serp_NH_NRT_2027-02-04",
