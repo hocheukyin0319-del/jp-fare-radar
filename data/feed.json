@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T20:30:16.791Z",
-  "updatedAtHK": "24/12/2026 04:30",
+  "updatedAt": "2026-12-23T22:31:09.983Z",
+  "updatedAtHK": "24/12/2026 06:31",
   "milesFeed": [
     {
       "id": "ghm_5rij5omT5ZyL",
@@ -37,30 +37,6 @@
       "time": "10/12 16:00",
       "note": "2026累積「亞洲萬里通」里數攻略：國泰航空的國泰會員於日本購物享最高「三倍」里數",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9TaWlXLUNmVUZubDk4eWhQQzNPaS1TYVcxU3RFdDJHTEhLUjdsdHBuMnZhcWJHVHZPZ2ZFOFNBV2x2ZVZlLWFoMndtNFpiNnNJdFZV?oc=5"
-    },
-    {
-      "id": "ghm_5ZyL5rOw6Iiq",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "cabin": "Y",
-      "status": "有位",
-      "taxEst": 420,
-      "source": "GitHub 自動同步 • 蕃新聞",
-      "time": "8/12 16:00",
-      "note": "國泰航空日本推耶誕紅利里數 前1,400名訂票最多送1萬8千里",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TRUhxQ2lLTFdlYThIbG4xWnVpaUJyVFlQMzVrekFYM2JWai05LWhEZXM3YnVsWmRNTzhWczFzQ0hIampWTFRwVTNEOTJwRlBzZVE?oc=5"
-    },
-    {
-      "id": "ghm_SEsgRXhwcmVz",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "cabin": "Y",
-      "status": "有位",
-      "taxEst": 420,
-      "source": "GitHub 自動同步 • U Travel",
-      "time": "1/12 16:00",
-      "note": "HK Express推限時20%里數回贈！國泰會員用「里數加現金」訂機票即享優惠",
-      "link": "https://news.google.com/rss/articles/CBMiigNBVV95cUxNS2tSMkVEXzRkUGxnTVlBZklRLTlQVENVdTBRdHlnbEtFeWQyNjhTMVcxMFdjSlBRSTNsU3JJaVQ3M2ozVFVvb1E2eE5xbDg1V3RZMU1OdGFRTGJzMjRON0RKY20wNEtuYWs2LWdrYVQwa2IxdE51ak42RnVNQzdiRVpMd3pOSTdQT2J5R3FpQjZFaVJ0ZVdJX29ZdDU2bmpWOURseGdKaUVtby1CRmx3SXYyMXN6VjJmVjBVbktOemtBVVBQZVhOelB0ZmFuUDRTYmpwR1lnZFN6d3FMMVdaS01fSjdfMXFEVVJaX3hkc1NXcjc1S3hkSFYxNGtaVmJIempuNDYxeHFqd0hBMTNLNFk4MmN6X0NlOHkxd0xyUmp0MzBhQUViSi1KNjUwSjN5QUNUS25NTGNHcXcwX1lJcTVHX1hBUy0yNkF3QjNEaUlyOWpEZko2VTl1VTlkaUZ3bFRKMGFKUFBfWDdkR0dRWm1YNkxvUmpzbnhlTXVLWUJHeXFDYjZWeF93?oc=5"
     }
   ],
   "dealsFeed": [
@@ -197,6 +173,18 @@
       "link": "https://news.google.com/rss/articles/CBMisgNBVV95cUxPZHJua3FWM1FmTlUzMGo2cXNrZUVYR1Y3SjJ5MXA3bmRnVmVaTzhYd3JtTjN4WXgwblRkN09xdXUxSXpQVEY3MTJ2MmRRcGZtTWwwMmVHZzAyOElmVzNCMnNpVEF6TU5LSEY2V2FWVGpsRUVnTjZxRXBiUXE5S2M2SXBRbzJ5bl9QcWpjXzhkWFZrdXdoT3U2RTUzU2V2YXllU0o5Q2t0NEN3OGFfLUdLXzI0Q0tOOUE3WWhtZHZiVWlaV1FNalFURUZVT2Z1NGp5b200VFc2TUZCQ2NVRXc3aGlrYjhzRlRZZ2pxeVhiUFhEQnZ4cENzSGZxMS15U19vSV8zRmM3MldNQmV3VXozR2d4NlZiNDFUaTZMb0hEQXJoRXlKbGlYUTgwTml4UnJCYTlqTHJXcWtWQTYxdUpNV09zZmlDWDh6b3BJNWdtNkdXU3lmbVZuVk84aHBTcFdYb1JqQ3ROLXFuSk10Y285XzhSckF1YXNjUVNSNkpid3VMU0hZM3JFOUU5ckx2d3dpNHYzYVpxNUl1dWV4Y09EanNrbmFfMlgtdTFmUGtLVFlSUQ?oc=5"
     },
     {
+      "id": "ghd_6YeM56iL5o-b",
+      "airline": "CX",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "isBigSale": false,
+      "title": "里程換機票新制即將上路？華航、國泰兌換門檻調漲，最高增87.5%！行李箱聰明投資",
+      "priceEst": null,
+      "publisher": "女人我最大",
+      "time": "18/12 09:55",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE52MnNsc2Y2elZyS05HM1BTaWcxdjNtWkZpcHA2OFV5aE1IOG1UX0FpYVdkNUxaS1RsUHlERVNKXzM2WnhucEZqSHlsdHVRZEx3?oc=5"
+    },
+    {
       "id": "ghd_SEsgRXhwcmVz",
       "airline": "UO",
       "dest": "KIX",
@@ -245,6 +233,18 @@
       "link": "https://news.google.com/rss/articles/CBMi9gNBVV95cUxQWl9kZ191RmUycnRTYkxXcGpaNVl0bU13cDQwSFVrbERxN0xTZG5nOWdGdnN2clFkRGxjZnU4anRHMTFyMlVJT0tiZWgwNy13bTdLZ2xOdkZVZDFwRHExLTlQOV9qV0IxX1UyZFBtQVhnYkh6RXVMY1FuaWxoaXlKN0VMWFltZW81cVVaQmprOTRKLTVuSlBDSG0zVWZCSVdoVURWOG02OTBsUWdfZm01eEIxWHp5LUFxbzVBTlFCT0VoUW13M0lkSUE3Mk1TTG1VT2J2Wk8tTGtZa0FBdDJzSDctU0cteFc4VmFnMjhLOG42cm9UNXdrTXZpQ1VGczd3bWhBR2tUa1lRdDdNNTQzVnBvclFuTXRuMC0tTDlGSG4wenBaT082akhCNnlOSDROTGxNcmlfMXF6OEU0OUhJTS16NkVUSXRySlFfY2MwQXIwbURnNzlKSkgxX3lvdWoyRm9EbkF6NzFQdU9KbW5GR0JoYTRpTDJSVzJyTjBJSmFYWnJpOV9BSVhWQUJRNE1yS21lU0F3cy1SYkRiTXJBYXdLRnRLWElzNVV0SE1FNDRXTl9nWERJTldDenpKZHltOHB3MzI2Tmhwc1ltTnF1ZnVsekNjNjJfbTVnOWpXVlAzZVpqSHpaVHpoX1BqZ0JiT1JzT3B3?oc=5"
     },
     {
+      "id": "ghd_5ZyL5rOw6Iiq",
+      "airline": "CX",
+      "dest": "NRT",
+      "month": "2027 - 11",
+      "isBigSale": true,
+      "title": "國泰航空機票優惠｜尊尚逍遙通限時開搶！一個價錢自選兩程商務艙/特選經濟艙來回出發期至2027年11月",
+      "priceEst": null,
+      "publisher": "U Travel",
+      "time": "11/12 16:00",
+      "link": "https://news.google.com/rss/articles/CBMivwRBVV95cUxOOFNud0ttd2tBWV9ZZWUtTjJUQ1JXU1dlay03WjhSdlhsRHJoUmRYZC1nXzNwT0FMdHFhd1BQMWFRMXNnMUJ6bVJsTFliUngtZGFPdnJFcFJqVTY3eXJ5dWt3SGVTZ1JIM2YtaVNVQVlTSUtzZEZPUEhwUUVZNF9kNEdPenV2ZGxvek96eHlPdWVReDMtUmNpLXlMcEVIMmtXcXVYRV9PU1FWejJtWHZjVUhMQlhqeDU1ZGdWa09BMUFpYnh0bk94LTdQMWNZYjl5ZXYxZy12M1d3eGp2OHg5aWtabTlUV2xIbDlCTG5kOHZkNWlCdDIzY0hQUk1SbVNlQ1VJRWRkbENZcWZDcks0dGszemE1SzV1dkFWREQ5Ni1YZG1SaDhvUjdSRTdnbl93M0p3Vy1fa2xnVkFfZkZVSDREREhSRkQ3VXQyWHVqRDcwT2VJenZBOW95cUVDTW9hVVN3Q21KVURoLXRKeTJBTVRHUk85TXUzNnRQLWc5YXhTUDZBTVVxb1FxQ1BDeldDWlZicTZIRFNKQjRFc1ZmQUVtQzlHQW5nOXREOVVJNVZUSVJncW9Ma1o0MUpqMDhtWXhZbVRpX2VHS1g2RnJIOU9sa0FtTEpLOVRONkRyOWxiY01pSXNtQnZxN2NsWFFhem1UY3BFQ1hHVHhUdlU2TzBSdzU3WUt5WlJqeTZpbTcwRkVUUmFSRm81dklCUWFCLVpPZzFsX19VMlpKNjk4WU5zNndxRXc2RkFpMEhRQQ?oc=5"
+    },
+    {
       "id": "ghd_5aSn54Gj5Y2A",
       "airline": "HB",
       "dest": "FUK",
@@ -253,7 +253,7 @@
       "title": "大灣區航空聖誕優惠！飛福岡來回低至$1,972起 附送20kg寄艙行李",
       "priceEst": 1972,
       "publisher": "www.5news.com.hk",
-      "time": "11/12 17:08",
+      "time": "11/12 16:00",
       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBPZU1TdXN4eEVNb0d0MXRVUXBHN08tZzdaWmdXdzlEU0tLand0dnQ1VEJDYzIxYXJVeWZNVm1QR2F6cVJmckV4NXlJMzVEZlQ5T2VaZ2dHeE5HVGlfYnM5UzlEcF9ydzU3NC1ya3JqelFGTEFCUWhIemE1ZHpaQ3M?oc=5"
     },
     {
@@ -269,5 +269,8 @@
       "link": "https://news.google.com/rss/articles/CBMipwRBVV95cUxPZmF4a2UzWTNxOGd6MExXUkIwOHpiUzVJdzk2NjJJb3o4TU1MV3RlYVJFQnV0Y0gwM3RDLTNBNWNPTEZSRlM0b2cyUzV3d0UxUUU4R1ZNLXUzZkV3VE5hZVVodWQwbDNvR1ZTdDhnaG5pVEo5dno1Zl9FSDFqR0pGWEZPNFF3empaTjJseU0tY2RyTGdrS3dfZHJsckZ2bTlRQU5hMzBGUTVWdFA0WkE5N3E1SThWQjhnblJDNXA5dEM5amJjZnpKbzBick5FbHl4aWVncjR5ck0xSEg5Q3gwRXhLOUZjZmhVWDVIR3IwVHExcjg4V2JXR2JoRHBLZ3lPMWZzN2xERDQ4VWdibm4tV1lJYk1JczBWZTJqZEx4RXlGM0dCMXJGTFp6MnFESnZxdTZHcFpSeXUxdkJUNkRnS3MtbHNxSHZSR2MzbS13UW9wN1VMNTJGaTFja0lZSWRVM2RZcHZfYmdEbWFMcXkyUi1adUd5NHhLSjlMOGg5dUVQaEUzZUZmZ0pWWWdiTDlTdlktRXF4VmNZdU9vY29hTWhDSjNfY2xUV0s4TUpVblFmTklrM2xWLVlKTkxvYjVnTE5VaG9DWGNHZWVVR055RDY4MElnaS1fVU01ekdDSlNXSUlGNEgxLVdIT29qOHB3YmJHY2tlVHp6cU5vc1YyZElOdlYtTHFxelRBMlMwLUYwb2hmemM1Rk5qMzhtTWl6Yl9ybm0wZw?oc=5"
     }
   ],
-  "errors": []
+  "errors": [
+    "Asia Miles 日本放位: HTTP 429",
+    "國泰里數換日本機票: HTTP 429"
+  ]
 }
