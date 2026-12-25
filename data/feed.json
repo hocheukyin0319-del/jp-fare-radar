@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T12:39:46.677Z",
-  "updatedAtHK": "25/12/2026 20:39",
+  "updatedAt": "2026-12-25T14:40:15.485Z",
+  "updatedAtHK": "25/12/2026 22:40",
   "milesFeed": [
     {
       "id": "ghm_5rij5omT5ZyL",
@@ -64,6 +64,18 @@
     }
   ],
   "dealsFeed": [
+    {
+      "id": "ghd_5aSn54Gj5Y2A",
+      "airline": "HB",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "isBigSale": false,
+      "title": "大灣區航空x Citi卡85折機票優惠！涵蓋東京、大阪等12航點來回福岡連稅最平2千起即睇優惠碼",
+      "priceEst": null,
+      "publisher": "U Travel",
+      "time": "25/12 18:17",
+      "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxObC1LU0RFbzNCclljRnZuelRNVWNwTnlsMDJhMUh2NWNlYjk1amZvbnZyTFdOUEFkdE9YZEltdm1PX2tUTDdFUXlUeTN6SVFJakpTSXVOUVM1QUxkRTNsMnlZOHNJaC1ZUlpjRktOOFk2TkVYYkRYS2VUa21zY3hvcEtudGJNUHVnMWFLcWd2c3dNM2xsZDNld3Q2UjlsMzI3VWFQS3R6YXkwY0Q2TXBoODdSQlRfR2lmSjF2UUdvNXNEa09xWHA2RkhGWWR1eE5RY3RfWEFoT1J1SFdFc1NrTi1yUmR5U3FMdndWZjM5MkJCZFNJb0dPRk9VTE9CMklyQTF2YzdkZXJHOXh6dGUwcWtBeFVTR0c3SF9GbmZNZmJTR2xWVHVnOG5SUDFmTHkyb3ozNHFDVktBU2tGN1Vrb3RZbEJBMjd2YTh3a3NMM2tCQVFKQXNlaTVQYUF2bkpNV2VFTUJvRmtqVnl2Nml0QlFQR3QtRUhFUEx1Slpoa0Jzck9GNm05S1U1elY3VWdrUVRIeVVFRUpSSktMWVJDLTZwNDVKM1RyTFpvWVZxQlozb19rdFpwR0RWRXJGZUxLZl95U0Z6eXIzRzN6UlY2WlMyQXpxQzdQZTh3MEtKZzh5RzFROEJYN2FXd2dWNGpZZ3ZSMFgxelBfYlA0NDV0RkNSQzdtcGI4bTRxTnVR?oc=5"
+    },
     {
       "id": "ghd_5ZyL5rOw54eD",
       "airline": "CX",
