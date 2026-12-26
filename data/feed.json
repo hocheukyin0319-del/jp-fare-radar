@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T20:25:10.472Z",
-  "updatedAtHK": "27/12/2026 04:25",
+  "updatedAt": "2026-12-26T22:26:03.101Z",
+  "updatedAtHK": "27/12/2026 06:26",
   "milesFeed": [
     {
       "id": "ghm_5rij5omT5ZyL",
@@ -64,18 +64,6 @@
     }
   ],
   "dealsFeed": [
-    {
-      "id": "ghd_5ZyL5rOw54eD",
-      "airline": "CX",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "isBigSale": false,
-      "title": "國泰燃油附加費下周五再減價 長途機慳216元 短途機降至210元",
-      "priceEst": 216,
-      "publisher": "堅料網",
-      "time": "23/12 17:51",
-      "link": "https://news.google.com/rss/articles/CBMimARBVV95cUxQTzhRQWplQ19nMm5ndDVWYXdvTlVLM3IyUUJiUkFQMnhBaUlYUW9BRWRYWEVfcHBnUkM1RG9GMlplbVNLQ2x5WVlQbkxzWkcxSzNhdEFScFRQWElmWW5ZMzBuckVIMmUzQnJyaWJVQWRWT200aFRqQ2FYalpjVTc3UVR2dHA5cnd0Y0J5QjdfVUZySTFBdXhHSEEzLVgyZWJmSUN1SEZkRTdTWlpSNnlWNFRRSEFLamdOSW41YXFQVG1pYm5MX2JZRUVqcElzMFhJY2VUWFBFUWZZa3hZNGd1UThXQXAxT0ljOVEyZVBObngwRnFKeVNNbFVEd1lXUkhlSnhJYTJpdG9wSkFHYmVpU0JOZ2hQMFNjRzBQQ2JCa2czZ1h5a3lWTHVScXBjaWhwNF93R0pldk9jSXVVNHExVU1ZcW9GNjVRMWZDd1hhMTBhV3FUV2hXS1VvNG9ldTlKbzgwd2Z6UzEycE9TclBfdDlxVnB4Qzhzakw4VVpobno5NGl0bXBzLV9jSGFXX1pjcmJGclk0dkUtRFU2OVBBY1JrNTUxeEg0Mkw5V3k0aFo5UkJZSlJHUUxhNXZCRjRicThQVXhmSUtNQ0NMUF9xSXhrS0ZoMWpPWEdxTm5PMElFZ0ZZMTRZLUpEZ0l0OVN4d1c2WkR0OE1nRU9vUTYyRGNNOF85QnFsMXRTR2pxaEt0UkFFUlh5Xw?oc=5"
-    },
     {
       "id": "ghd_5qiC5qGD6Iiq",
       "airline": "MM",
