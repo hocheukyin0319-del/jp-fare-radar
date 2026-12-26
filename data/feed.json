@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T12:35:49.307Z",
-  "updatedAtHK": "26/12/2026 20:35",
+  "updatedAt": "2026-12-26T14:26:48.368Z",
+  "updatedAtHK": "26/12/2026 22:26",
   "milesFeed": [
     {
       "id": "ghm_5rij5omT5ZyL",
@@ -45,10 +45,10 @@
       "cabin": "Y",
       "status": "有位",
       "taxEst": 420,
-      "source": "GitHub 自動同步 • 報新聞 Mega News",
+      "source": "GitHub 自動同步 • 蕃新聞",
       "time": "8/12 16:00",
       "note": "國泰航空日本推耶誕紅利里數 前1,400名訂票最多送1萬8千里",
-      "link": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNR1hxUkNqVzdJdmVhd28ySG00eUoxaThHcXoydzVpVjRlX18yU2tEMkNCY1l2OXBOQjVxRllGUUJtUkQzejlIcUVhUWdsM21VSWlVSnNIeUhOM3NYNElCc1VOM1cyRHBERjcxM2pJUzNvb3ZKYXdOR0ppWDhielRLT0hseG9JU3Rib0U3dVlqQkxXaFRxSEJkRUJRbHZFRnB0cUIxNXd6TENEV3pyb014U3p0T1kwQTVua3VnRjNRTkZjMkZ0bUpiNFhMcUlWUnlTN0s0c2k3ZFYwekJfN2g5RXlEdkV1MXRoczB2cktUWjFPTkRWRzQ2RmN5Y2Vtc0JVYnRsR29jRi15bkE0dUU4ajZVY2ZGTjFJSFlYVkV4LWc3dmU3S1NKSnVVSERocHhTeDNXZERoTWg0OUJldHBYaEI5Sl81RllvY1JrcGZDdWN6R1JkeEg5VlpRMDU3SU56cHc?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TRUhxQ2lLTFdlYThIbG4xWnVpaUJyVFlQMzVrekFYM2JWai05LWhEZXM3YnVsWmRNTzhWczFzQ0hIampWTFRwVTNEOTJwRlBzZVE?oc=5"
     },
     {
       "id": "ghm_SEsgRXhwcmVz",
@@ -64,18 +64,6 @@
     }
   ],
   "dealsFeed": [
-    {
-      "id": "ghd_5ZyL5rOw54eD",
-      "airline": "CX",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "isBigSale": false,
-      "title": "國泰燃油附加費下周五再減價 長途機慳216元 短途機降至210元",
-      "priceEst": 216,
-      "publisher": "堅料網",
-      "time": "23/12 17:51",
-      "link": "https://news.google.com/rss/articles/CBMimARBVV95cUxQTzhRQWplQ19nMm5ndDVWYXdvTlVLM3IyUUJiUkFQMnhBaUlYUW9BRWRYWEVfcHBnUkM1RG9GMlplbVNLQ2x5WVlQbkxzWkcxSzNhdEFScFRQWElmWW5ZMzBuckVIMmUzQnJyaWJVQWRWT200aFRqQ2FYalpjVTc3UVR2dHA5cnd0Y0J5QjdfVUZySTFBdXhHSEEzLVgyZWJmSUN1SEZkRTdTWlpSNnlWNFRRSEFLamdOSW41YXFQVG1pYm5MX2JZRUVqcElzMFhJY2VUWFBFUWZZa3hZNGd1UThXQXAxT0ljOVEyZVBObngwRnFKeVNNbFVEd1lXUkhlSnhJYTJpdG9wSkFHYmVpU0JOZ2hQMFNjRzBQQ2JCa2czZ1h5a3lWTHVScXBjaWhwNF93R0pldk9jSXVVNHExVU1ZcW9GNjVRMWZDd1hhMTBhV3FUV2hXS1VvNG9ldTlKbzgwd2Z6UzEycE9TclBfdDlxVnB4Qzhzakw4VVpobno5NGl0bXBzLV9jSGFXX1pjcmJGclk0dkUtRFU2OVBBY1JrNTUxeEg0Mkw5V3k0aFo5UkJZSlJHUUxhNXZCRjRicThQVXhmSUtNQ0NMUF9xSXhrS0ZoMWpPWEdxTm5PMElFZ0ZZMTRZLUpEZ0l0OVN4d1c2WkR0OE1nRU9vUTYyRGNNOF85QnFsMXRTR2pxaEt0UkFFUlh5Xw?oc=5"
-    },
     {
       "id": "ghd_5qiC5qGD6Iiq",
       "airline": "MM",
