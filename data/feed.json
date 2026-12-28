@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T12:46:31.436Z",
-  "updatedAtHK": "28/12/2026 20:46",
+  "updatedAt": "2026-12-28T14:47:11.597Z",
+  "updatedAtHK": "28/12/2026 22:47",
   "milesFeed": [
     {
       "id": "ghm_5rij5omT5ZyL",
@@ -45,10 +45,10 @@
       "cabin": "Y",
       "status": "有位",
       "taxEst": 420,
-      "source": "GitHub 自動同步 • 報新聞 Mega News",
+      "source": "GitHub 自動同步 • 蕃新聞",
       "time": "8/12 16:00",
       "note": "國泰航空日本推耶誕紅利里數 前1,400名訂票最多送1萬8千里",
-      "link": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNR1hxUkNqVzdJdmVhd28ySG00eUoxaThHcXoydzVpVjRlX18yU2tEMkNCY1l2OXBOQjVxRllGUUJtUkQzejlIcUVhUWdsM21VSWlVSnNIeUhOM3NYNElCc1VOM1cyRHBERjcxM2pJUzNvb3ZKYXdOR0ppWDhielRLT0hseG9JU3Rib0U3dVlqQkxXaFRxSEJkRUJRbHZFRnB0cUIxNXd6TENEV3pyb014U3p0T1kwQTVua3VnRjNRTkZjMkZ0bUpiNFhMcUlWUnlTN0s0c2k3ZFYwekJfN2g5RXlEdkV1MXRoczB2cktUWjFPTkRWRzQ2RmN5Y2Vtc0JVYnRsR29jRi15bkE0dUU4ajZVY2ZGTjFJSFlYVkV4LWc3dmU3S1NKSnVVSERocHhTeDNXZERoTWg0OUJldHBYaEI5Sl81RllvY1JrcGZDdWN6R1JkeEg5VlpRMDU3SU56cHc?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TRUhxQ2lLTFdlYThIbG4xWnVpaUJyVFlQMzVrekFYM2JWai05LWhEZXM3YnVsWmRNTzhWczFzQ0hIampWTFRwVTNEOTJwRlBzZVE?oc=5"
     },
     {
       "id": "ghm_SEsgRXhwcmVz",
@@ -161,18 +161,6 @@
       "link": "https://news.google.com/rss/articles/CBMigwNBVV95cUxQdGZzRVV5UEJXVFBTak10RXNqU3hkVE15c3NIbGNLcTJVWUhXMVppUVVqTWhKcGdpZTlUM18wenVUNWItTWRaMUU0OHNITkM3OFJlVFNGYTIxNEZDdFpybXpQSTAtTW9UMHZCYk9DVnF6Ti1WX0lXMjVMQU5LOTJyR09UZWREOEt3dmpzX3lRQWlJSDA1QkhCN0luOHAwN0ZXT0poYVBXczJwWG11eldoTkJxVy1ySGVDd0czQm1sVTYxbUgxbm1lc21RZ0owTldfUEEzYVNBZ1F3WEtoV2lkQklBODVNZTBjejZXM0k4aHBUcm9uRXZxRGRsYm14RjVsMGxWaGxGTjRqbUt1ZUdsbFFoNkpaWlFkdFJsZTRENU5LRkV3NEEtYWtVZlNFblRsMXlQWW13SHRvTlBhNExzY3l1aGdrV0dsak92alVDN194a1hUZlhLNWo0OTMtczMzNkw4cHhvRXJQRTNBOEJ0X2VqTTdlMjRVQVc2c3QyeDVFQms?oc=5"
     },
     {
-      "id": "ghd_5ZyL5rOwL-a4",
-      "airline": "CX",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "isBigSale": true,
-      "title": "國泰/港航都有！航空公司學生機票優惠7大懶人包 低至8折兼送額外行李 商務艙都有折",
-      "priceEst": null,
-      "publisher": "U Travel",
-      "time": "20/12 17:00",
-      "link": "https://news.google.com/rss/articles/CBMigwRBVV95cUxPakJJSnJzWm9CM1dKckxkcjV6SXNYUVA3VF9jaVFrcEVaVlhnV1RZYnJIWUZrSmMtTllBcVotXzdtQ0c1UUh0QXN3TUpiYk1Sa0VEMFF2UVRScC0wUXpQSllqOGFTSjNEUG9PRGswdUZrY0hNdXhVaFBKVU53Q093TGtoeElNOFBNWWlzU0lGNUwxaE1LSVdjanJxNXZINDQ0bVRsa3VKVlZCTFpYWXZiTUxLeEZqT0I5a24yUnc2N01XVVo2bWk4YWhoVC0tLUEzLU0zNjByLVVMLVAxUDlQci1jenA3S3NoYVBKQVJoV1NtbUVvV1lXNTNzeWJXSmVOZWx3WXFhZE9jd1Ytb2tQVXVlNEVLYkx2UVpOdE1LRjRQbDlqNDB5R2JnRGQ3NUVQdnpqQUhDOHFPX1JFTHY2bDZQbWY1dTNmc0RaY3RMS0ZxR3dFN0dEcE12ZnNmcU5oeGFSbnREbzg2akxWTDBBU0plZkJ6UnBDMlZ0MEdtZ3RGeUJXamdJaURlVmwtVFcwc0drVHU3X0xwSEpMMk5GM3BjNXNQQ1l3X1ZrcTVPbkliU0pvaEJTM1pON3l6b3hrTUZqaHNQRC1ONjdaS0hZNjNObEMwTzdOSC1pR3BqR1R5RG80Y3FLallnalVoMGlvS2EyUnM1Z2plNW1fbGIxT0V2NA?oc=5"
-    },
-    {
       "id": "ghd_5aSn54Gj5Y2A",
       "airline": "HB",
       "dest": "NRT",
@@ -183,6 +171,18 @@
       "publisher": "U Travel",
       "time": "20/12 16:00",
       "link": "https://news.google.com/rss/articles/CBMi4wNBVV95cUxQVk9nV3p3TmVsYV94dEtkNHlRdEROV2Q5Sm1YLXJQYmVmWElYcHpZYkNvYjlYUURoSmdkMU5KOUdoMHhsRDhQMDRLbmY1OEhNLXpJMDNXVXlPNXJxdjNDT0w2T0R4TXdFMkJfdTRVNGlJNGxNQjd4QndhVHEyckNUXzhCUHd1VVc4SmNOamNwMHRiakNOUFhJeGZUSGswSWQ2azRqWFBpYlhad0dqVFhVQlhvbUZYY0lSMm5XdTU5WEd1dTJOOS04YS1kejZqVU5ER1NEdzdWYThFaXNJNnpXWDhKbkhKbmhiUTU2aWxWR2tTM1B2R1NjVHpBbFdlLXNEdmZTWjBBY1BNUVRUakZWUWFTVU9vb3lVczJDUllkLW04bUFWd3pRY0E3aUY1OERyelZfYS10dWZoQ1F2UnJxLWlnRDNsdnp2VmVub3hVcFFacDl2QVY3cmxRSzBpNGNwem1veWtqU0d1Q3R2LUJhVDRPQm4zN21MaUhEbXh1STB3LVg5UUlYZ25KLVVoMnNfT3RQYU9yc1VZTkJzM3lsVHhnbVpvalBBS29SVmJUcjFrV3VQTDQ0RWZxZkdORUZxdjJOUEs2bWhkZzNnWGFOaWR3OW1fUWNObVZJUkVkNXJfS2s?oc=5"
+    },
+    {
+      "id": "ghd_5ZyL5rOwL-a4",
+      "airline": "CX",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "isBigSale": true,
+      "title": "國泰/港航都有！航空公司學生機票優惠7大懶人包 低至8折兼送額外行李 商務艙都有折",
+      "priceEst": null,
+      "publisher": "U Travel",
+      "time": "20/12 16:00",
+      "link": "https://news.google.com/rss/articles/CBMigwRBVV95cUxPakJJSnJzWm9CM1dKckxkcjV6SXNYUVA3VF9jaVFrcEVaVlhnV1RZYnJIWUZrSmMtTllBcVotXzdtQ0c1UUh0QXN3TUpiYk1Sa0VEMFF2UVRScC0wUXpQSllqOGFTSjNEUG9PRGswdUZrY0hNdXhVaFBKVU53Q093TGtoeElNOFBNWWlzU0lGNUwxaE1LSVdjanJxNXZINDQ0bVRsa3VKVlZCTFpYWXZiTUxLeEZqT0I5a24yUnc2N01XVVo2bWk4YWhoVC0tLUEzLU0zNjByLVVMLVAxUDlQci1jenA3S3NoYVBKQVJoV1NtbUVvV1lXNTNzeWJXSmVOZWx3WXFhZE9jd1Ytb2tQVXVlNEVLYkx2UVpOdE1LRjRQbDlqNDB5R2JnRGQ3NUVQdnpqQUhDOHFPX1JFTHY2bDZQbWY1dTNmc0RaY3RMS0ZxR3dFN0dEcE12ZnNmcU5oeGFSbnREbzg2akxWTDBBU0plZkJ6UnBDMlZ0MEdtZ3RGeUJXamdJaURlVmwtVFcwc0drVHU3X0xwSEpMMk5GM3BjNXNQQ1l3X1ZrcTVPbkliU0pvaEJTM1pON3l6b3hrTUZqaHNQRC1ONjdaS0hZNjNObEMwTzdOSC1pR3BqR1R5RG80Y3FLallnalVoMGlvS2EyUnM1Z2plNW1fbGIxT0V2NA?oc=5"
     },
     {
       "id": "ghd_5pel6Iiq44CB",
