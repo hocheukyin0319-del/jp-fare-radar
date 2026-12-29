@@ -1,7 +1,19 @@
 {
-  "updatedAt": "2026-12-29T01:07:25.171Z",
-  "updatedAtHK": "29/12/2026 09:07",
+  "updatedAt": "2026-12-29T03:55:30.647Z",
+  "updatedAtHK": "29/12/2026 11:55",
   "milesFeed": [
+    {
+      "id": "ghm_VHJpcC5jb20g",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "cabin": "Y",
+      "status": "有位",
+      "taxEst": 420,
+      "source": "GitHub 自動同步 • vocus",
+      "time": "29/12 10:45",
+      "note": "Trip.com 也能累積亞洲萬里通？Asia Miles 里數回饋完整使用教學",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1xZEtMN2MybFl4Y3NHQmEyRzVEcG1PTzQ1a3VsTVhwZ194Z1IxaHRJRXAyVDhUbTNIcDVFeUNBOHlndG9qM0IyWnBSTUZRWlpjVE9nMVZVcFdROUZXWFHSAWNBVV95cUxOdk1ZMTJUbUNjWUpDNzNlM0cxd29WOFNkaHNIV1hKSEdIOFlDa2txcUN3c05ZeG45WEFfMlNpS21YV3RWRUJVRzdnQ0QtdTdwQ01ZaV9semQtbWg0WGVEd2R0Sms?oc=5"
+    },
     {
       "id": "ghm_5ZyL5rOw6Iiq",
       "dest": "NRT",
@@ -207,18 +219,6 @@
       "publisher": "U Travel",
       "time": "18/12 18:51",
       "link": "https://news.google.com/rss/articles/CBMisgNBVV95cUxPZHJua3FWM1FmTlUzMGo2cXNrZUVYR1Y3SjJ5MXA3bmRnVmVaTzhYd3JtTjN4WXgwblRkN09xdXUxSXpQVEY3MTJ2MmRRcGZtTWwwMmVHZzAyOElmVzNCMnNpVEF6TU5LSEY2V2FWVGpsRUVnTjZxRXBiUXE5S2M2SXBRbzJ5bl9QcWpjXzhkWFZrdXdoT3U2RTUzU2V2YXllU0o5Q2t0NEN3OGFfLUdLXzI0Q0tOOUE3WWhtZHZiVWlaV1FNalFURUZVT2Z1NGp5b200VFc2TUZCQ2NVRXc3aGlrYjhzRlRZZ2pxeVhiUFhEQnZ4cENzSGZxMS15U19vSV8zRmM3MldNQmV3VXozR2d4NlZiNDFUaTZMb0hEQXJoRXlKbGlYUTgwTml4UnJCYTlqTHJXcWtWQTYxdUpNV09zZmlDWDh6b3BJNWdtNkdXU3lmbVZuVk84aHBTcFdYb1JqQ3ROLXFuSk10Y285XzhSckF1YXNjUVNSNkpid3VMU0hZM3JFOUU5ckx2d3dpNHYzYVpxNUl1dWV4Y09EanNrbmFfMlgtdTFmUGtLVFlSUQ?oc=5"
-    },
-    {
-      "id": "ghd_5aSn54Gj5Y2A",
-      "airline": "HB",
-      "dest": "CTS",
-      "month": "2026 - 12",
-      "isBigSale": true,
-      "title": "大灣區航空GBA突發日本平機票！來回連稅2千5起飛札幌 包20KG行李",
-      "priceEst": null,
-      "publisher": "U Travel",
-      "time": "15/12 16:00",
-      "link": "https://news.google.com/rss/articles/CBMihANBVV95cUxQZ050Wm5rakNpNHFLV3laZnlKMEpCekpRM2JBWHNTZGQ3TnZPTl91UVBvdzVMYkgyZ0hSYkFQb0ZoSFBINkZvd3RtNjdtdFA0SzNSZjB4WDRidlA4Y3dGSVlPN3RSdm1JeXJpa1FOaXN2TFBhQ3BwQlA0WmpfRlBiVi0xelh2bTc2VHR5LVlhb2VGUWlLcGJhZUVsSGlPNHVGWDd5ck5hYXRFazF6OHc0RkZFM3RGYk9RSnhTdlJlN3ZoYVJXUkVpcHR5UEJRRkZGdzg3dks3N1c2MXFsM04zM3JuRlFWU19DeUFleDRybzMzb3I2TEpSVzc2OWJjNF9ycXY2dTlRRHdMRExWSXNxZnA1ek83dmwzUTVqV0kxWl9zVFF1NUNHWFo2enM3dk5GRHNLSzRUVkZXcXcyTW9GX3RtNFRNUWJhaWtPMlFVMmc5ZGpmMjJFY05jZndEaGFCNG81NUtIdFNZTlp3cGZNMWYtMUxudnh6RmxVTE5rRWlkOWpY?oc=5"
     }
   ],
   "errors": []
