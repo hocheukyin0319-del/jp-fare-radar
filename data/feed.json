@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T22:27:53.325Z",
-  "updatedAtHK": "30/12/2026 06:27",
+  "updatedAt": "2026-12-30T00:40:37.718Z",
+  "updatedAtHK": "30/12/2026 08:40",
   "milesFeed": [
     {
       "id": "ghm_VHJpcC5jb20g",
@@ -15,18 +15,6 @@
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1xZEtMN2MybFl4Y3NHQmEyRzVEcG1PTzQ1a3VsTVhwZ194Z1IxaHRJRXAyVDhUbTNIcDVFeUNBOHlndG9qM0IyWnBSTUZRWlpjVE9nMVZVcFdROUZXWFHSAWNBVV95cUxOdk1ZMTJUbUNjWUpDNzNlM0cxd29WOFNkaHNIV1hKSEdIOFlDa2txcUN3c05ZeG45WEFfMlNpS21YV3RWRUJVRzdnQ0QtdTdwQ01ZaV9semQtbWg0WGVEd2R0Sms?oc=5"
     },
     {
-      "id": "ghm_5rij5omT5ZyL",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "cabin": "Y",
-      "status": "有位",
-      "taxEst": 420,
-      "source": "GitHub 自動同步 • 香港01",
-      "time": "16/12 16:00",
-      "note": "渣打國泰Mastercard｜免簽賬賺5,000里數！買機票減高達HK$1萬",
-      "link": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxOeXNWbFR0UFFuVEw3ckZIdlNOTWxLOWRNUGx3V3hNcXZxbUVkcmwwTzhnTnl6R1czLXJ0dVNTanZpekNmNWlmaTJrOW1jZFFPWVZNdGxYSFJwZ3hvLURPTXZ5WEMySnQ5NWxYSzVWeXVzOXVJanRJV3dwS21OYW0xV3VOUl95Yzh6c3BCcWtyeEhjd05tdXRmYVdOOWhmdXVuME1feFhwVzNLc2FSeWhYM0FFMnJYZ2xpNFBVQUxpajc0Y1dGYUlrVTF2N2w4akxlaEFDc3U2S3N4ODFqZk9NQTV5cklFRDg4aE1JM3lBUzJEODUxQjl0eHhfWU5nbFZXQlBCaWVxdy1TbDlGT01SN2ZKeUtNSlVEaGIxUlJDMjNXazUyb0dhVU1wZm1KQk11QzdtUkhyQWlPM2UyYjc0Z2ctWkdyRFdRejJEVE5TLVo5dw?oc=5"
-    },
-    {
       "id": "ghm_5ZyL5rOw6Iiq",
       "dest": "NRT",
       "month": "2026 - 12",
@@ -37,6 +25,18 @@
       "time": "16/12 16:00",
       "note": "國泰航空推聖誕限時機票優惠！預訂機票賺雙倍里數 兌換機票享高達35%回贈",
       "link": "https://news.google.com/rss/articles/CBMizwNBVV95cUxOVnVfVmk0S3JDWGFhMFRVa0taenUxM3NQZnN3Z0N0MHV2dDdEQ1NLUWRzcnp1S1lnaTZKTmJDeWNPaEUxXzVKZDRvV3MzekF4NTl2MUNJREN3WWVoaDljYU9OejMxbXN1WFRmLUZXZWN1UDJIb0xSZ3lFSWNxU21wS1o3c2xVX3pNRHdOZTNqcTJkdE5hZ0xrUVRXblNJZW5obFFZVkhJNlkwcFFYNi1mQzJHMEZGV19Fd0VDUEdCeksteW4yTVpEWHZUWkdDZmZvTEdzV2thSnJDbUlucDA2eGFSRTZfckJFa3FDSTlHU01FUmk0cGwtZ19wZHZEN19ia2psMmJ6N0lzbFZxTF9yTU13TjlfTVdwZm9hbFR4T1RySFFkQlJTek1HdEJubTNzRndkSEZ4UGZhQl9DMEQwMFcyY3hfTlQ1N3BjUTZ3dkxObFRsWk9UdGNBbGI3emI2ZEtnak1leU9xNUhDUS1OM3RkdjRmZjhQQjJxNWw5ZmVDVUVYTzloN21DY2UwckxsQlhzSzFYalA4RTlyZWstVlVfTGw2WlFWR3JoemU2YWZXRzdnV1ZsNFBncXFtTjQxaDVIeHpaV0QtUUQ0YVBN?oc=5"
+    },
+    {
+      "id": "ghm_5rij5omT5ZyL",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "cabin": "Y",
+      "status": "有位",
+      "taxEst": 420,
+      "source": "GitHub 自動同步 • 香港01",
+      "time": "16/12 16:00",
+      "note": "渣打國泰Mastercard｜免簽賬賺5,000里數！買機票減高達HK$1萬",
+      "link": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxOeXNWbFR0UFFuVEw3ckZIdlNOTWxLOWRNUGx3V3hNcXZxbUVkcmwwTzhnTnl6R1czLXJ0dVNTanZpekNmNWlmaTJrOW1jZFFPWVZNdGxYSFJwZ3hvLURPTXZ5WEMySnQ5NWxYSzVWeXVzOXVJanRJV3dwS21OYW0xV3VOUl95Yzh6c3BCcWtyeEhjd05tdXRmYVdOOWhmdXVuME1feFhwVzNLc2FSeWhYM0FFMnJYZ2xpNFBVQUxpajc0Y1dGYUlrVTF2N2w4akxlaEFDc3U2S3N4ODFqZk9NQTV5cklFRDg4aE1JM3lBUzJEODUxQjl0eHhfWU5nbFZXQlBCaWVxdy1TbDlGT01SN2ZKeUtNSlVEaGIxUlJDMjNXazUyb0dhVU1wZm1KQk11QzdtUkhyQWlPM2UyYjc0Z2ctWkdyRFdRejJEVE5TLVo5dw?oc=5"
     },
     {
       "id": "ghm_MjAyNue0r-ep",
@@ -133,7 +133,7 @@
       "title": "國泰航空限時機票優惠！指定信用卡減高達$800 全線航點任揀！即睇優惠碼",
       "priceEst": 800,
       "publisher": "U Travel",
-      "time": "29/12 14:19",
+      "time": "29/12 14:28",
       "link": "https://news.google.com/rss/articles/CBMitwNBVV95cUxPMDJtanB4UGwyYTVHZXRfU3F0N0wxOGFjZWItelFJaldlUVBmNGcxelZYdll5UUd2NExzNkpJWFpDZVdkallFMHhjRzdvZzdoU3k3UWs5V0JUbTlNVXM1SEZzb3RmR1p6X2tpN0tOZ0R3d1JHdk5UcDlSd0RxbjFoMi1JUXI2TklfLWItaW85V1hxNjNlcmJON3lMZXEzdHhsNFU3aWFTNzU1cnYtV082S0J2RDNzUEhYVmtJMjhWSDFNVW5MUVN3VTg3MWMyYWpETDZ0dXhFSXRyRmx5eE1YWGRSWGhpZHROU25MVS1DcVpfT3EzZlB6Zm5lT1cyTURnc0JaNEJld3FJSmc2bXAyZFJtUjRZVHl2ZXlVTXhkS0MzNVM3SnI3cEw5RVVHT2p6OW1faUprOTRFYzhnWEZ4MGxyaXdKZl8xME1oQ2xEdWIyVFVXZUZnb0xwY0lLVHNwaHVQWW5kRlFJUHlpR3FpQThDT044blV6cXFiU2ZrTVUxMHNoQUhxVy1ha09ERnZCM0thVkpUVWhaSUFMMHlHQXFBQ1dRclpXODNCUFdvN0Q0Vkt6SzBr?oc=5"
     },
     {
@@ -147,6 +147,18 @@
       "publisher": "www.5news.com.hk",
       "time": "27/12 23:08",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4yeFpieUdzTDF6X0drQnk1bW9CdDZ6WkZzWTd5NmFLck5reGVGZ2pNRElJMTJwVFVWakxsenExOTJFeTByV3B0U0lMcjFNUTd6MHFrUlhpUTQyeVk2T1dfeV9VRFZvR0RSeXRSaVotdGFYNkJ5eVloQkVXOA?oc=5"
+    },
+    {
+      "id": "ghd_5aSn54Gj5Y2A",
+      "airline": "HB",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "isBigSale": false,
+      "title": "大灣區航空x Citi卡85折機票優惠！涵蓋東京、大阪等12航點來回福岡連稅最平2千起即睇優惠碼",
+      "priceEst": null,
+      "publisher": "U Travel",
+      "time": "25/12 16:00",
+      "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxObC1LU0RFbzNCclljRnZuelRNVWNwTnlsMDJhMUh2NWNlYjk1amZvbnZyTFdOUEFkdE9YZEltdm1PX2tUTDdFUXlUeTN6SVFJakpTSXVOUVM1QUxkRTNsMnlZOHNJaC1ZUlpjRktOOFk2TkVYYkRYS2VUa21zY3hvcEtudGJNUHVnMWFLcWd2c3dNM2xsZDNld3Q2UjlsMzI3VWFQS3R6YXkwY0Q2TXBoODdSQlRfR2lmSjF2UUdvNXNEa09xWHA2RkhGWWR1eE5RY3RfWEFoT1J1SFdFc1NrTi1yUmR5U3FMdndWZjM5MkJCZFNJb0dPRk9VTE9CMklyQTF2YzdkZXJHOXh6dGUwcWtBeFVTR0c3SF9GbmZNZmJTR2xWVHVnOG5SUDFmTHkyb3ozNHFDVktBU2tGN1Vrb3RZbEJBMjd2YTh3a3NMM2tCQVFKQXNlaTVQYUF2bkpNV2VFTUJvRmtqVnl2Nml0QlFQR3QtRUhFUEx1Slpoa0Jzck9GNm05S1U1elY3VWdrUVRIeVVFRUpSSktMWVJDLTZwNDVKM1RyTFpvWVZxQlozb19rdFpwR0RWRXJGZUxLZl95U0Z6eXIzRzN6UlY2WlMyQXpxQzdQZTh3MEtKZzh5RzFROEJYN2FXd2dWNGpZZ3ZSMFgxelBfYlA0NDV0RkNSQzdtcGI4bTRxTnVR?oc=5"
     },
     {
       "id": "ghd_5qiC5qGD6Iiq",
