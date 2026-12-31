@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T02:43:20.561Z",
-  "updatedAtHK": "31/12/2026 10:43",
+  "updatedAt": "2026-12-31T04:47:53.672Z",
+  "updatedAtHK": "31/12/2026 12:47",
   "milesFeed": [
     {
       "id": "ghm_VHJpcC5jb20g",
@@ -76,6 +76,18 @@
     }
   ],
   "dealsFeed": [
+    {
+      "id": "ghd_5aSn54Gj5Y2A",
+      "airline": "HB",
+      "dest": "KIX",
+      "month": "2026 - 12",
+      "isBigSale": true,
+      "title": "大灣區航空GBA限時機票優惠！88折飛大阪、福岡等7大熱門航點 包20kg行李",
+      "priceEst": null,
+      "publisher": "U Travel",
+      "time": "31/12 12:28",
+      "link": "https://news.google.com/rss/articles/CBMinANBVV95cUxPc0lWUGhlT1BqeWlyVm1XQlRCRjRLaVd4UUVnaVlOR2FSSGlaaEIyUnQyMW9sZUI4N25RQUxtLVVpd1lCT01SVG1rUkdXVWllX0IteDJ6Nk9xR09GdFNiY3dkbVRTUnVoOHo3LVdEaG1fdk12TS1QS2xJN3FlWS1BTFBhczB5REVUMlRDTnEyS3l1VVhVdnF4VFRnMGNDZ3l6dGhLR2ZEOG9OWFhqTFdlWFV4czlHTFNqeXFkd1ZkbFlrUDFSZzg4N0VKMjZrRWpBeEJaSnFaenVEZjE3S0FCT00zNXdXeEk4X0UtYzBSX1hNN0o5VndidVlLS0NJeGg0bWFtNW44b296T2lkbVdhV2tYcEpWbTk3STI2Um1oU1BfZy15cm5jbDNXb2NoQlNJTUhGelpZaXprSHRsaWkwTVJnOEtmRGxnQTY5cG9NWVVsaVNndTJKeThqRTB4X3BiXzlPTjNTN004blUtNzZpVlJsZ3FfS3RuTE9XVGctUFZTaEdwdkVnRm9lanFXRG54cEhZLUk1d285aHoz?oc=5"
+    },
     {
       "id": "ghd_6aaZ5riv5b-r",
       "airline": "UO",
