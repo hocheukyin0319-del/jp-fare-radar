@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T04:47:53.672Z",
-  "updatedAtHK": "31/12/2026 12:47",
+  "updatedAt": "2026-12-31T06:54:59.546Z",
+  "updatedAtHK": "31/12/2026 14:54",
   "milesFeed": [
     {
       "id": "ghm_VHJpcC5jb20g",
@@ -57,10 +57,10 @@
       "cabin": "Y",
       "status": "有位",
       "taxEst": 420,
-      "source": "GitHub 自動同步 • 蕃新聞",
+      "source": "GitHub 自動同步 • 報新聞 Mega News",
       "time": "8/12 16:00",
       "note": "國泰航空日本推耶誕紅利里數 前1,400名訂票最多送1萬8千里",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TRUhxQ2lLTFdlYThIbG4xWnVpaUJyVFlQMzVrekFYM2JWai05LWhEZXM3YnVsWmRNTzhWczFzQ0hIampWTFRwVTNEOTJwRlBzZVE?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNR1hxUkNqVzdJdmVhd28ySG00eUoxaThHcXoydzVpVjRlX18yU2tEMkNCY1l2OXBOQjVxRllGUUJtUkQzejlIcUVhUWdsM21VSWlVSnNIeUhOM3NYNElCc1VOM1cyRHBERjcxM2pJUzNvb3ZKYXdOR0ppWDhielRLT0hseG9JU3Rib0U3dVlqQkxXaFRxSEJkRUJRbHZFRnB0cUIxNXd6TENEV3pyb014U3p0T1kwQTVua3VnRjNRTkZjMkZ0bUpiNFhMcUlWUnlTN0s0c2k3ZFYwekJfN2g5RXlEdkV1MXRoczB2cktUWjFPTkRWRzQ2RmN5Y2Vtc0JVYnRsR29jRi15bkE0dUU4ajZVY2ZGTjFJSFlYVkV4LWc3dmU3S1NKSnVVSERocHhTeDNXZERoTWg0OUJldHBYaEI5Sl81RllvY1JrcGZDdWN6R1JkeEg5VlpRMDU3SU56cHc?oc=5"
     },
     {
       "id": "ghm_SEsgRXhwcmVz",
@@ -161,18 +161,6 @@
       "link": "https://news.google.com/rss/articles/CBMikwNBVV95cUxNMXlwQ1d4Q1ppeEFuZEJSRTV1b3V4QjlkSXFtZVJ4MjV3UmNpVW53djVDMHJobXZremhTWU5ZeVBCM3N2NF9hNHF0b2lhNnhOVGJ3NU91VktKdzJiM3hKb01YMURVNURlbzNoZmZ0TFhoYk9TRWZXb085clNrcnNtQ181NVBIb0kzZVY1bDFSS2JYekdEOUx5WDRuWVZrY2lLcm5GSFhKMWlnOGlvS0hITEFGOE52QUd2MURNOGhLLXRqN2pESnpWUzUwNERVR21COU9GeUVXTUhHZGp6WVZKcFJVZ1J5bXJySzBQTkJRQWNOa2M3Y2tYQ0xYQ0pERmd1dWREYjNFRFFxd2dUak5tcGx4SXdBZXRTdkJTYVRIOUhGM0NhMUxULWhJUlRrSTdvZ0poRWc1ZE1pYU55T2s4d29oX3dxTHZSc05mNnNpQUpkUTZyb2ZuSU1OcXdJY1pRQUg3VE9QRFc5RkFZaWJLb05yaWpMN2dpYlpSVXhodTNJTnp4TzdrY05IVTdLeU0wakdR?oc=5"
     },
     {
-      "id": "ghd_5aSn54Gj5Y2A",
-      "airline": "HB",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "isBigSale": true,
-      "title": "大灣區航空GBA限時台灣機票優惠！來回連稅1千起飛台北 包20KG行李",
-      "priceEst": null,
-      "publisher": "U Travel",
-      "time": "22/12 15:24",
-      "link": "https://news.google.com/rss/articles/CBMijwNBVV95cUxNYmNQcF8wUTAxd2pUZWp3WlNmT2dvRW91cFNmelRNUWN4NUxVeG9qTmtSRzhtc3cwcThBM0RxbTQyNlBKU3J0Z19WNERQUWMwRjVqdklPUGdVaHI3cDZxTVZCSTBhRUx6Skx1UENiakJ0SjFFTDhfU2hNUjItTFZNRDhYeDRFeDRRRTgxVWpyUjdGZjI5M19mWll3THhGNXlCY1pYTGRqVjFrSWgyNFFJcEp1QVphb0NaMVpEc0w2S0VqRGVDcGJlZ1Q2X0lGNnp1UEZkdEhYRndkUDZhMjBYREFaTFN5V1VVd0pYZUVjSEt2Wk9hYjF6X1IyZDhvcUk0cHBNcFBwWkJYLW10U01FZERzWl91RlkyanJMLTcyMmNBU0FjV2pNR0Q2cjBqbTJVeGdxcXV4SmpUSERlREhENUJmb3dkLXdIczd2ZmtGOFVPb01McU1DbDY2VUI3UEpRRkZ3b0dVSGg3SWVGb0RKaXBWMUxXOXF3c0hZeTJwR2ZGVVRnWG5nTmV0WnBRMTQ?oc=5"
-    },
-    {
       "id": "ghd_SEsgRXhwcmVz",
       "airline": "UO",
       "dest": "NRT",
@@ -219,18 +207,6 @@
       "publisher": "U Travel",
       "time": "21/12 16:00",
       "link": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxNTVUyYWR5a2luY1RfMFBkUkN2WVVuUTlkVFRaREZDRFpWX3lvc1hza210SFZyaUZqMnJVZ3NfMEE1Y0kzTTRHS0lSbDVOZEFLNXl3MWxHRTF1Q2NuWHZTQXpEYXhFRjNQRlNnYkJLTFlrcm9fSTZ3Vlh1N2s0WTdaRktRZ21idzA5RWFSVWlVWHcxcVVUR2xoeFNzalJpbm5TT3lVaUlwbjUyNXZ0T2tzNi15S001VFFVdjIwZ2x3cThCWG8yd3dyQ2tkWnVhYkprbmxSYjJaaTBpckZGOGJWNlhSMXVhcnZMSEY5Q3pGd3VPUHlUOUpQR3JxdFRzSEF3eEhxTGU4bEE0Y1FxaVZxRG85ZU00U243aHVCbkZ3OElnMlpkWGlIUUVhXzZSQmZCSHZFaHlydy0zUW5tcTNEemxHUHNaZlFPTEdrRmE3Q0E2S3FLUDNueHp3?oc=5"
-    },
-    {
-      "id": "ghd_5aSn54Gj5Y2A",
-      "airline": "HB",
-      "dest": "NRT",
-      "month": "2026 - 12",
-      "isBigSale": true,
-      "title": "大灣區航空GBA限時日本機票優惠！來回連稅千9起飛東京 包20KG行李",
-      "priceEst": null,
-      "publisher": "U Travel",
-      "time": "21/12 13:50",
-      "link": "https://news.google.com/rss/articles/CBMijwNBVV95cUxPVzJfb2k2T1dIc2dHZUJqcUtGWDZ4SGtwZGtvN3dSellXakJtWkd1Q3R1dFdvR3FhUHF2MHNYM3ZLZTZEdHRKaFV6ZFdnVXBsc3pMM3JyWWVKYWsxeFQ5TnJ2dW9relVKNHY0cEpaR2lZZWNwQWNPSDhHYkwxRHRZUFc1cmw4RzJXWjBWaUFXdTg3Sjk3dHFNWWV1NkdtV2tPelU5LTNYY01OMWZTSmVmZ3JaODRIc21aN1BLdWpmMlJveUpYZFlySGFrZmdhcHdJMnJYYXVGaVhyWVBoZHlhLThGQjhXTXl3cWNzSVotdmhzbm8wQ2JSSkJ5R1ZwZDRMckJmYW9Md3FBY3o5TzhoVHpKTDFDVHpXMktxaGo0UEZJV2FERDBTQ2J2MTBDSHdMcUE3OWVFTjlXcEFIM083S0JhWVEwRlVMaXlzN0xyUFIta0s0NTRvYUluZ2Jlck9SRHdYUGFaNEN3Y0J4ZFFNT2dON3F3RzJUUnBiTXJBU0lhX1ozZHIwYnVCTmhISm8?oc=5"
     },
     {
       "id": "ghd_5aSn54Gj5Y2A",
