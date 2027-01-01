@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T20:29:35.550Z",
-  "updatedAtHK": "02/01/2027 04:29",
+  "updatedAt": "2027-01-01T22:28:30.927Z",
+  "updatedAtHK": "02/01/2027 06:28",
   "milesFeed": [
     {
       "id": "ghm_VHJpcC5jb20g",
@@ -25,6 +25,42 @@
       "time": "16/12 16:00",
       "note": "渣打國泰Mastercard｜免簽賬賺5,000里數！買機票減高達HK$1萬",
       "link": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxOeXNWbFR0UFFuVEw3ckZIdlNOTWxLOWRNUGx3V3hNcXZxbUVkcmwwTzhnTnl6R1czLXJ0dVNTanZpekNmNWlmaTJrOW1jZFFPWVZNdGxYSFJwZ3hvLURPTXZ5WEMySnQ5NWxYSzVWeXVzOXVJanRJV3dwS21OYW0xV3VOUl95Yzh6c3BCcWtyeEhjd05tdXRmYVdOOWhmdXVuME1feFhwVzNLc2FSeWhYM0FFMnJYZ2xpNFBVQUxpajc0Y1dGYUlrVTF2N2w4akxlaEFDc3U2S3N4ODFqZk9NQTV5cklFRDg4aE1JM3lBUzJEODUxQjl0eHhfWU5nbFZXQlBCaWVxdy1TbDlGT01SN2ZKeUtNSlVEaGIxUlJDMjNXazUyb0dhVU1wZm1KQk11QzdtUkhyQWlPM2UyYjc0Z2ctWkdyRFdRejJEVE5TLVo5dw?oc=5"
+    },
+    {
+      "id": "ghm_5ZyL5rOw6Iiq",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "cabin": "Y",
+      "status": "有位",
+      "taxEst": 420,
+      "source": "GitHub 自動同步 • U Travel",
+      "time": "16/12 16:00",
+      "note": "國泰航空推聖誕限時機票優惠！預訂機票賺雙倍里數 兌換機票享高達35%回贈",
+      "link": "https://news.google.com/rss/articles/CBMizwNBVV95cUxOVnVfVmk0S3JDWGFhMFRVa0taenUxM3NQZnN3Z0N0MHV2dDdEQ1NLUWRzcnp1S1lnaTZKTmJDeWNPaEUxXzVKZDRvV3MzekF4NTl2MUNJREN3WWVoaDljYU9OejMxbXN1WFRmLUZXZWN1UDJIb0xSZ3lFSWNxU21wS1o3c2xVX3pNRHdOZTNqcTJkdE5hZ0xrUVRXblNJZW5obFFZVkhJNlkwcFFYNi1mQzJHMEZGV19Fd0VDUEdCeksteW4yTVpEWHZUWkdDZmZvTEdzV2thSnJDbUlucDA2eGFSRTZfckJFa3FDSTlHU01FUmk0cGwtZ19wZHZEN19ia2psMmJ6N0lzbFZxTF9yTU13TjlfTVdwZm9hbFR4T1RySFFkQlJTek1HdEJubTNzRndkSEZ4UGZhQl9DMEQwMFcyY3hfTlQ1N3BjUTZ3dkxObFRsWk9UdGNBbGI3emI2ZEtnak1leU9xNUhDUS1OM3RkdjRmZjhQQjJxNWw5ZmVDVUVYTzloN21DY2UwckxsQlhzSzFYalA4RTlyZWstVlVfTGw2WlFWR3JoemU2YWZXRzdnV1ZsNFBncXFtTjQxaDVIeHpaV0QtUUQ0YVBN?oc=5"
+    },
+    {
+      "id": "ghm_MjAyNue0r-ep",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "cabin": "Y",
+      "status": "有位",
+      "taxEst": 420,
+      "source": "GitHub 自動同步 • 樂吃購！日本",
+      "time": "10/12 16:00",
+      "note": "2026累積「亞洲萬里通」里數攻略：國泰航空的國泰會員於日本購物享最高「三倍」里數",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9TaWlXLUNmVUZubDk4eWhQQzNPaS1TYVcxU3RFdDJHTEhLUjdsdHBuMnZhcWJHVHZPZ2ZFOFNBV2x2ZVZlLWFoMndtNFpiNnNJdFZV?oc=5"
+    },
+    {
+      "id": "ghm_5ZyL5rOw6Iiq",
+      "dest": "NRT",
+      "month": "2026 - 12",
+      "cabin": "Y",
+      "status": "有位",
+      "taxEst": 420,
+      "source": "GitHub 自動同步 • 蕃新聞",
+      "time": "8/12 16:00",
+      "note": "國泰航空日本推耶誕紅利里數 前1,400名訂票最多送1萬8千里",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TRUhxQ2lLTFdlYThIbG4xWnVpaUJyVFlQMzVrekFYM2JWai05LWhEZXM3YnVsWmRNTzhWczFzQ0hIampWTFRwVTNEOTJwRlBzZVE?oc=5"
     }
   ],
   "dealsFeed": [
